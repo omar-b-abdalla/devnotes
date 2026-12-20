@@ -1,3 +1,7 @@
+---
+status: "draft"
+---
+
 # Chapter 7: Learn the Modern ES6+ JS Syntax
 
 ## Advanced JS Features introduced in ES6+

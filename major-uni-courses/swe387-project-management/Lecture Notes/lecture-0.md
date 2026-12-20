@@ -1,3 +1,7 @@
+---
+status: "draft"
+---
+
 # An Introduction to Project Management
 
 - Project management can include maximizing returns, reducing costs, planning & tracking, determining structure, choosing the right process, and any other activity that help us create a successful project.

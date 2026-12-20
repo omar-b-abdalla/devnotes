@@ -1,3 +1,7 @@
+---
+status: "published"
+---
+
 # Lecture 01: Introduction to Software Design
 
 ## Table of Contents

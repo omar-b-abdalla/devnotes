@@ -1,3 +1,7 @@
+---
+status: "published"
+---
+
 # Lecture 12: State Design Pattern
 
 ## Table of Contents
@@ -69,7 +73,21 @@ If we isolate them, it will be a much better design.
 
 Note the class diagram below:
 
-<img src="images/lecture12-img01.png" alt="Structure"  style="display: block; margin: 0 auto; width: 400px;"/>
+```mermaid
+classDiagram
+    class Context {
+        state : State
+        +request()
+    }
+    class State {
+        <<interface>>
+        +handle()
+    }
+    Context o--> State : state
+    State <|.. ConcreteStateA
+    State <|.. ConcreteStateB
+    note for Context "request() calls state.handle()"
+```
 
 So, we introduce an upper interface layer to our 4 states. We will use an instance of that interface layer inside our main context class.
 

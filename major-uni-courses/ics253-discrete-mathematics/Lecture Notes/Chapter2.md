@@ -1,3 +1,7 @@
+---
+status: "published"
+---
+
 # Chapter 2: Proofs
 
 ## Table Of Contents
@@ -38,9 +42,10 @@ Theorems and proofs establish facts about various mathematical objects such as g
 
 ### Even and odd integers
 
-<img src="images/even-and-odd.png" alt="Even and Odd Integers"  style="display: block; margin: 0 auto; width: 400px;"/>
+- An integer $x$ is **even** if $x = 2k$ for some integer $k$.
+- An integer $x$ is **odd** if $x = 2k + 1$ for some integer $k$.
 
-<img src="images/parity.png" alt="Parity"  style="display: block; margin: 0 auto; width: 400px;"/>
+- The **parity** of a number is whether it is even or odd. Two numbers have the **same parity** if both are even or both are odd, and **opposite parity** otherwise.
 
 ### Rational Numbers
 
@@ -48,15 +53,20 @@ A number $r$ is **rational** if there exist integers $x$ and $y$ such that $y$ â
 
 ### Divides
 
-<img src="images/divides.png" alt="Divides"  style="display: block; margin: 0 auto; width: 400px;"/>
+- An integer $x$ **divides** an integer $y$ if $x \neq 0$ and $y = kx$ for some integer $k$. We write $x \mid y$, and $x \nmid y$ if it doesn't.
+- If $x \mid y$, then $y$ is a **multiple** of $x$, and $x$ is a **factor** (or **divisor**) of $y$.
 
 ### Prime and Composite Numbers
 
-<img src="images/prime-and-composite.png" alt="Divides"  style="display: block; margin: 0 auto; width: 400px;"/>
+- An integer $n$ is **prime** if $n > 1$ and its only positive divisors are $1$ and $n$.
+- An integer $n$ is **composite** if $n > 1$ and some integer $m$ with $1 < m < n$ divides $n$.
+- So $1$ is neither prime nor composite.
 
 ### Inequalities
 
-<img src="images/inequalities.png" alt="Inequalities"  style="display: block; margin: 0 auto; width: 400px;"/>
+- For any two real numbers $x$ and $c$, exactly one of $x < c$, $x = c$, $x > c$ is true.
+- $x \ge c$ ("$x$ is **at least** $c$") means $x > c$ or $x = c$.
+- $x \le c$ ("$x$ is **at most** $c$") means $x < c$ or $x = c$.
 
 ">" implies >=
 "<" implies <=
@@ -75,7 +85,12 @@ A primary goal in math is prove theorems.
 A **proof** consists of a series of steps that follow logically from assumptions or from previously proven statements, with a final step that results in the statement of the theorem being proven.
 The proof may use **axioms**, which are statements assumed to be true, or previously proven theorems.
 
-<img src="images/proof-example1.png" alt="Proof Example 1"  style="display: block; margin: 0 auto; width: 400px;"/>
+**Example.** Every positive integer is less than or equal to its square.
+
+*Proof.* Let $x$ be a positive integer. Since $x$ is an integer and $x > 0$, we have $x \ge 1$. Multiplying both sides by $x$, which is positive, gives $x \cdot x \ge 1 \cdot x$, so $x^2 \ge x$. $\blacksquare$
+
+- A proof starts with "Proof" and ends with a symbol like $\blacksquare$, so the reader knows where it begins and ends.
+- Every step is a full sentence, and the first step names the object and what we assume about it.
 
 ### Theorems that are universal or existential statements
 
@@ -121,15 +136,33 @@ Analogous to proving universal statements.
 
 ### Allowed Assumptions
 
-<img src="images/allowed-assumptions.png" alt="Allowed Assumptions"  style="display: block; margin: 0 auto; width: 400px;"/>
+Things you can use in a proof without proving them again:
+
+- The rules of algebra, e.g. if $x = y$ then $x + z = y + z$.
+- Sums, products and differences of integers are integers.
+- Every integer is either even or odd.
+- There is no integer strictly between $x$ and $x + 1$ when $x$ is an integer.
+- The order of any two real numbers, e.g. $\frac{1}{2} < 1$.
+- The square of a real number is at least $0$.
 
 ### Common Keywords
 
-<img src="images/common-keywords-in-proofs.png" alt="Common Keywords in Proofs" style="display: block; margin: 0 auto; width: 400px;"/>
+- **Thus / therefore / hence / it follows that**: this step follows from what came before.
+- **Let**: introduces a new variable, e.g. "Let $x$ be a positive integer."
+- **Suppose**: also introduces a variable or an assumption, e.g. "Suppose $x$ is odd."
+- **Since / because we know that**: points back to a fact that was already established.
+- **We will show / we must show**: tells the reader where the proof is going.
+- **By definition / by assumption**: says why a fact holds, e.g. "By definition, $m = 2k$ for some integer $k$."
+- **In other words**: restates something in a form that is easier to use.
+- **Gives / yields**: says what an algebra step produces, e.g. "Substituting $m = 2k$ into $m^2$ yields $4k^2$." 
 
 ### Best Practices
 
-<img src="images/best-practices-in-proofs.png" alt="Best Practices in Proofs"  style="display: block; margin: 0 auto; width: 400px;"/>
+- Say clearly where the proof starts and ends.
+- Write in complete sentences. Formulas are part of the sentence.
+- Give the reader a roadmap: what is assumed, what has been shown so far, and what is still left.
+- Introduce every variable the first time it is used ("Let $s = \frac{x+y}{2}$").
+- Introduce a block of equations with words, and justify every step that is not plain algebra, either on the same line or right after the block.
 
 **Existential Instantiation**: a rule of logic that says if an object is known to exist, then it can be given a name, as long as the name is not currently in use.
 

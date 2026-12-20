@@ -1,3 +1,7 @@
+---
+status: "draft"
+---
+
 # Chapter 6: Gain Competency with Asynchronous Programming
 
 ## Asynchronous JS with promises and async/await

@@ -1,3 +1,7 @@
+---
+status: "published"
+---
+
 # Chapter 1: The Role of Statistics in Engineering (Outside the Syllabus)
 
 ---

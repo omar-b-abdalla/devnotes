@@ -1,3 +1,7 @@
+---
+status: "published"
+---
+
 # Chapter 3: Discrete Random Variables & Probability Distributions
 
 ## Table of Contents
@@ -82,7 +86,25 @@ $\sigma_x = \sqrt{Var(X)}$
 
 ### Properties of Expected Value and Variance
 
-<img src="images/properties-expected-variance.png" alt="Properties of Mean and Variance" style="display: block; margin: 0 auto; width: 400px;"/>
+1. If $Y = aX \pm b$, where $a \neq 0$ and $b$ are real numbers, then
+
+$$
+\mu_Y = E(aX \pm b) = aE(X) \pm b = a\mu_X \pm b
+\qquad
+\sigma_Y^2 = Var(aX \pm b) = a^2 Var(X) = a^2 \sigma_X^2
+$$
+
+   Adding a constant shifts the mean but doesn't change the spread.
+
+2. If $X$ and $Y$ are **independent** and $Z = aX \pm bY$, then
+
+$$
+\mu_Z = a\mu_X \pm b\mu_Y
+\qquad
+\sigma_Z^2 = a^2 \sigma_X^2 + b^2 \sigma_Y^2
+$$
+
+   The variances add even when we subtract, because $(-b)^2 = b^2$.
 
 ---
 

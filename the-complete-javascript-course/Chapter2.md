@@ -1,3 +1,7 @@
+---
+status: "draft"
+---
+
 # Chapter 2: Syntax & Concepts
 
 ## General Info About Javascript

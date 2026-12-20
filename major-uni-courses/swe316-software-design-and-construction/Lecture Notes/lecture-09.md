@@ -1,3 +1,7 @@
+---
+status: "published"
+---
+
 # Lecture 9: Singleton Pattern
 
 ## Table of Contents

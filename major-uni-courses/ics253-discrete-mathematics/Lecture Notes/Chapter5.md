@@ -1,3 +1,7 @@
+---
+status: "published"
+---
+
 # Chapter 5: Sequences and Summations
 
 ## Table of Contents
@@ -62,9 +66,9 @@ A sequence can be specified by an **explicit formula** showing how the value of 
 
 A rule that defines a term as a function of the previous terms in the sequence.
 
-<img src="images/recurrence-arithmetic.png" alt="Recurrence Arithmetic"  style="display: block; margin: 0 auto; width: 400px;"/>
+- **Arithmetic**: $a_0 = a$ (initial value), and $a_n = a_{n-1} + d$ for $n \ge 1$, where $d$ is the common difference.
 
-<img src="images/recurrence-geometric.png" alt="Recurrence Geometric"  style="display: block; margin: 0 auto; width: 400px;"/>
+- **Geometric**: $a_0 = a$ (initial value), and $a_n = r \cdot a_{n-1}$ for $n \ge 1$, where $r$ is the common ratio.
 
 Fibonacci sequence is also an example of this.
 
@@ -91,9 +95,19 @@ In **discrete time dynamical systems**, the time is divided into discrete time i
 
 --
 
-<img src="images/closed-form-arithmetic.png" alt="Closed Form Arithmetic"  style="display: block; margin: 0 auto; width: 400px;"/>
+**Sum of an arithmetic sequence.** For any integer $n \ge 1$:
+
+$$
+\sum_{k=0}^{n-1} (a + kd) = an + \frac{d(n-1)n}{2}
+$$
+
+(Each of the $n$ terms has an $a$, and the $d$'s add up to $d(0 + 1 + \ldots + (n-1)) = d\frac{(n-1)n}{2}$.)
 
 --
 
-<img src="images/recurrence-arithmetic.png" alt="Closed Form Geometric"  style="display: block; margin: 0 auto; width: 400px;"/>
+**Sum of a geometric sequence.** For any real $r \neq 1$ and any integer $n \ge 1$:
+
+$$
+\sum_{k=0}^{n-1} a \cdot r^{k} = \frac{a(r^{n} - 1)}{r - 1}
+$$
 

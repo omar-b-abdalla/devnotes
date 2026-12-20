@@ -1,3 +1,7 @@
+---
+status: "published"
+---
+
 # ICS 253 - Discrete Structures
 
 ## Table of Contents

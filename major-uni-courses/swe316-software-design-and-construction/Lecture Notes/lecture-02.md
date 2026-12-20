@@ -1,3 +1,7 @@
+---
+status: "draft"
+---
+
 # Lecture 02: Object Oriented Design
 
 ## Table Of Contents

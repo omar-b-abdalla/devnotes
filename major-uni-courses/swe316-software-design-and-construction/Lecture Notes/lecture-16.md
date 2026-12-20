@@ -1,3 +1,7 @@
+---
+status: "published"
+---
+
 # Lecture 16: Architectures
 
 ## Table of Contents
@@ -107,7 +111,16 @@ The observer design pattern is of potential use in independent component archite
 
 #### Example
 
-![1747494490949](image/lecture-16/1747494490949.png)
+A media library on a network:
+
+```mermaid
+flowchart TB
+    c1[Client 1] & c2[Client 2] & c3[Client 3] & c4[Client 4] --- net[Wide-bandwidth network]
+    net --- s1["Catalogue server<br/>(catalogue)"]
+    net --- s2["Video server<br/>(film clip files)"]
+    net --- s3["Picture server<br/>(digitized photographs)"]
+    net --- s4["Hypertext server<br/>(hypertext web)"]
+```
 
 ### 4. Layered Architecture
 
@@ -117,5 +130,16 @@ Building applications layer by layer simplifies the implementation process.
 
 #### Example
 
-![1747494518557](image/lecture-16/1747494518557.png)
+A role-playing game, where each layer only uses the one below it:
+
+```mermaid
+flowchart TB
+    above[Layer above] -- uses --> rpg
+    subgraph rpg [Role-playing game layer]
+        characters[Characters]
+        game[RolePlayingGame]
+        layout[Layout]
+    end
+    rpg -- uses --> below[Layer below]
+```
 

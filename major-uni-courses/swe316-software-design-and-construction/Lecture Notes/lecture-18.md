@@ -1,3 +1,7 @@
+---
+status: "published"
+---
+
 # Lecture 18: Software Construction
 
 ## Table of Contents
@@ -24,7 +28,17 @@ As we discussed before, class diagrams are the most important and useful diagram
 
 After the design phase, we now shift focus to construction, which is the detailed creation of working software through a combination of coding (programming), debugging, testing, and integration. The output in this phase is code.
 
-![1747556507183](image/lecture-18/1747556507183.png)
+<div align="center">
+
+| Software design | Software construction |
+| --- | --- |
+| Architecture and how components relate | The details of the code |
+| Abstract, high-level | Concrete, low-level |
+| Answers "what" and "how" for the whole system | Answers "how" for each piece of code |
+| Produces models, diagrams and specifications | Produces working code |
+| Often technology-agnostic | Technology-specific |
+
+</div>
 
 The smoothness of this phase depends on the design phase.
 In order to maintain efficiency, the code should be written in the same way by all the developer team, hence the next point of coding standards and conventions.
@@ -48,23 +62,49 @@ We use them to illustrate concepts and share ideas.
 
 ### Primitive Values
 
-![1747557458666](image/lecture-18/1747557458666.png)
+- A primitive value is drawn as the bare value, with an arrow from the variable that holds it: `3`, `5.0`, `'c'`, `null`.
+
+```mermaid
+flowchart LR
+    i[int i] --> v1(3)
+    d[double d] --> v2(5.0)
+    c[char c] --> v3("'c'")
+    p[Point p] --> v4(null)
+```
 
 ### Object Values
 
-![1747557488171](image/lecture-18/1747557488171.png)
+- An object is drawn as a circle with its type, and its fields inside, each with an arrow to its value. You can add the field types if they matter.
+
+```mermaid
+flowchart LR
+    pt[pt] --> obj(("Point<br/>x, y"))
+    obj -- x --> x(5)
+    obj -- y --> y("-3")
+```
 
 ### Immutable and Mutable Values
 
 These diagrams allow us to visualize reassignment and immutable values.
-The photo below shows how strings are immutable.
+The diagram below shows how strings are immutable.
 
-![1747557578187](image/lecture-18/1747557578187.png)
+```mermaid
+flowchart LR
+    s[s] -. old arrow, crossed out .-> a[["String 'a'"]]
+    s --> ab[["String 'ab'"]]
+```
+
+- `String s = "a"; s = s + "b";` doesn't change the `"a"` object. It makes a new `"ab"` object and moves the arrow.
 
 As shown above, immutable objects are denoted in a snapshot diagram by a double border.
 A StringBuilder object in Java represents a mutable string to allow for better and more efficient memory management.
 
-![1747557689904](image/lecture-18/1747557689904.png)
+```mermaid
+flowchart LR
+    sb[sb] --> obj(("StringBuilder<br/>'a' changed to 'ab'"))
+```
+
+- Here the arrow stays and the object itself changes.
 
 ```java
 StringBuilder sb = new StringBuilder("a");
@@ -79,15 +119,33 @@ final int n =5;
 
 It is denoted by a double arrow.
 
-![1747557863891](image/lecture-18/1747557863891.png)
+```mermaid
+flowchart LR
+    p[p] --> obj(("Person<br/>id, age"))
+    obj == "id (final)" ==> id(9208484)
+    obj -- age --> age(19)
+```
+
+- `id` is `final`, so its arrow is drawn double (thick here) and can never point anywhere else. `age` can change.
 
 ## Specifications
 
 It makes communication easier for anyone using the functions or code components created.
 
-Compare between the 2 photos below and see for yourself how specifications are easier to read than pure code.
+See for yourself how a specification is easier to read than the code behind it.
 
-![1747558089055](image/lecture-18/1747558089055.png)
+The specification of `BigInteger.add` in the Java API docs:
+
+```java
+/**
+ * Returns a BigInteger whose value is (this + val).
+ * @param val value to be added to this BigInteger.
+ * @return this + val
+ */
+public BigInteger add(BigInteger val)
+```
+
+Its implementation, on the other hand, is about fifteen lines of sign checks, magnitude comparisons and subtractions. You need none of them to use the method.
 
 Also, the one who wrote the method could change the implementation as long as it follows the same specification.
 
@@ -125,38 +183,73 @@ In order to know if methods are behaviorally equivalent, a specification is need
 
 In our case, the specification could be:
 
-![1747563126044](image/lecture-18/1747563126044.png)
+```text
+static int find(int[] arr, int val)
+  requires: val occurs exactly once in arr
+  effects:  returns index i such that arr[i] = val
+```
 
 A specification consists of a *requires* keyword indicating a precondition and an *effects* keyword indicating a postcondition.
 
-![1747563514072](image/lecture-18/1747563514072.png)
+```mermaid
+flowchart LR
+    client["Client<br/>input satisfies the precondition"] -- input --> impl["Implementor<br/>computation"]
+    impl -- output satisfies the postcondition --> client
+```
+
+- The specification sits between the two like a firewall: the client only has to meet the precondition, and the implementor only has to deliver the postcondition.
 
 The precondition is an obligation on the client (the caller of the method).
 The postcondition is an obligation on the implementer of the method.
 
 If the precondition does NOT hold when the method is called, the implementation is NOT bound by the postcondition. It is free to do anything.
 
-![1747563814737](image/lecture-18/1747563814737.png)
+- If the input breaks the precondition, the output is unconstrained: the method may return anything, throw, or loop.
 
 ### Java Specifications
 
 Convention: @param for parameters, @return for return, and @throws.
 The preconditions are in @param and the postconditions into @return and @throws.
 
-![1747563996091](image/lecture-18/1747563996091.png)
+```java
+/**
+ * Find a value in an array.
+ * @param arr array to search, requires that val occurs exactly once in arr
+ * @param val value to search for
+ * @return index i such that arr[i] = val
+ */
+static int find(int[] arr, int val)
+```
 
 Which is shown as this
 
-![1747564014384](image/lecture-18/1747564014384.png)
+```text
+static int find(int[] arr, int val)
+  requires: val occurs exactly once in arr
+  effects:  returns index i such that arr[i] = val
+```
 
 Below are a couple of examples:
 
 ### Mutating Methods
 
-![1747564120459](image/lecture-18/1747564120459.png)
+```text
+static boolean addAll(List<T> list1, List<T> list2)
+  requires: list1 != list2
+  effects:  modifies list1 by adding the elements of list2 to the end of it,
+            and returns true if list1 changed as a result of the call
+```
 
-![1747564136326](image/lecture-18/1747564136326.png)
+```text
+static void sort(List<String> lst)
+  requires: nothing
+  effects:  puts lst in sorted order, i.e. lst[i] <= lst[j] for all 0 <= i < j < lst.size()
+```
 
 ### Non-mutating Method
 
-![1747564143981](image/lecture-18/1747564143981.png)
+```text
+static List<String> toLowerCase(List<String> lst)
+  requires: nothing
+  effects:  returns a new list t where t[i] = lst[i].toLowerCase()
+```

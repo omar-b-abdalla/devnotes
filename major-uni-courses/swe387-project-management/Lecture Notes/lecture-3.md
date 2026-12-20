@@ -1,3 +1,7 @@
+---
+status: "published"
+---
+
 # Chapter 3: Project Life Cycles and Initiating Projects
 
 ## Table of Contents
@@ -53,12 +57,22 @@ Before initiating a project, it is important to determine what development appro
 
 An important aspect of dev approaches is **cadence**, which is a rhythm of activities conducted throughout the project. Projects could have single deliveries, multiple deliveries, periodic deliveries, or continuous delivery.
 
-<img src="images/dev-approaches-continuum.png" alt="Dev Approaches Contiuum" style="display: block; margin: 0 auto; width: 400px;"/>
+<div align="center">
+
+| | Predictive | Iterative / Incremental | Agile |
+| --- | --- | --- | --- |
+| Requirements | Defined up front, before development | Elaborated at intervals during delivery | Elaborated often during delivery |
+| Delivery | One final product at the end | Divided into subsets of the product | Frequent, customer-valued subsets |
+| Change | Constrained as much as possible | Built in at periodic intervals | Built in, in real time |
+| Key stakeholders | Involved at specific milestones | Regularly involved | Continuously involved |
+| Risk and cost | Controlled by detailed planning of what is knowable | Controlled by elaborating the plans as new information comes | Controlled as requirements and constraints emerge |
+
+</div>
 
 **Iterative**: feedback after every iteration
 **Incremental**: completing small sections and building on top of them
 
-<img src="images/iterative-vs-incremental.png" alt="Iterative vs Incremental" style="display: block; margin: 0 auto; width: 400px;"/>
+- Picture drawing a portrait. **Iterative**: sketch the whole portrait roughly, then refine all of it in every pass. **Incremental**: finish one part completely, then the next part, until it's whole.
 
 ### Project Life Cycles
 
@@ -66,13 +80,27 @@ A series of phases that a project passes through from its start to its completio
 
 A **project phase** is a collection of logically related project activities that culminates in the completion of one or more deliverables.
 
-<img src="images/sample-project-life-cycles.png" alt="Sample Project Life Cycles" style="display: block; margin: 0 auto; width: 400px;"/>
+```mermaid
+flowchart LR
+    subgraph predictive [Predictive]
+        direction LR
+        f[Feasibility] --> de[Design] --> b[Build] --> t[Test] --> dp[Deploy] --> c[Close]
+    end
+    subgraph incremental [Incremental]
+        direction LR
+        concept[Concept] --> i1["Plan, design, build"] --> i2["Plan, design, build"] --> i3["Plan, design, build"] --> close2[Close]
+    end
+    subgraph adaptive [Adaptive]
+        direction LR
+        vision["Define project and<br/>product vision"] --> it1[Iteration 1] --> fb1["Feedback, backlog<br/>prioritization"] --> it2[Iteration 2] --> fb2["Feedback, backlog<br/>prioritization"] --> it3[Iteration 3]
+    end
+```
 
 ### Product Life Cycles
 
 Products often involve programs and projects.
 
-<img src="images/sample-product-life-cycles.png" alt="Sample Product Life Cycles" style="display: block; margin: 0 auto; width: 400px;"/>
+- e.g. a product goes through **introduction, growth, maturity and decline/retirement**. Along the way it can need several projects: one to create it, others to add features or revise it, and a last one to retire it. Some of these projects may be grouped into programs, all under one portfolio.
 
 ## Project Management Process Groups
 
@@ -101,13 +129,13 @@ A **process** is a series of actions directed toward a particular result.
 
 These are NOT isolated events. The level of activity and length of each group varies for every project.
 
-<img src="images/procees-group-interaction-example.png" alt="Process Group Interactions Example" style="display: block; margin: 0 auto; width: 400px;"/>
+- Over a project, initiating effort comes first and is small, planning peaks early, executing takes the most effort and peaks in the middle, monitoring and controlling runs the whole time, and closing comes at the end. They overlap.
 
 ### Mapping the Process Groups to Knowledge Areas
 
 There are 49 processes.
 
-<img src="images/process-knowledge-mapping.png" alt="Process Knowledge Mapping" style="display: block; margin: 0 auto; width: 400px;"/>
+- They are spread over the process groups like this: initiating 2, planning 24, executing 10, monitoring and controlling 12, closing 1. Planning has the most because every knowledge area needs its own plan.
 
 The main outputs of initiation include a stakeholder register, project charter, an assumptions log, and a kick-off meeting.
 
@@ -151,7 +179,8 @@ Possible goals:
 
 ## Pre-initiating And Initiating Process
 
-<img src="images/pre-initiation-and-initiation.png" alt="Pre-initiaition and Initiating" style="display: block; margin: 0 auto; width: 400px;"/>
+- **Pre-initiating** (senior management, after the project is approved): set scope, schedule and cost constraints, find the project sponsor, choose the project manager, develop the business case, review processes and expectations, and decide whether to split the project into smaller ones.
+- **Initiating** (led by the project manager): identify and understand the stakeholders, create the project charter and the assumption log, and hold the kick-off meeting.
 
 ### Preparing a business case
 
@@ -192,7 +221,15 @@ A register includes details about project stakeholders and contains the followin
 
 No sensitive info since this document is available to other people.
 
-<img src="images/sample-stakeholder-register.png" alt="Sample Register" style="display: block; margin: 0 auto; width: 400px;"/>
+<div align="center">
+
+| Name | Position | Internal/External | Project role | Contact |
+| --- | --- | --- | --- | --- |
+| (name) | VP of HR | Internal | Project champion | (email) |
+| (name) | Training director | Internal | Project sponsor | (email) |
+| (name) | Senior HR staff member | Internal | Led the phase I project | (email) |
+
+</div>
 
 #### The Stakeholder Analysis
 
@@ -264,13 +301,24 @@ Physically is better or virtually with video and mic.
 
 ### Scrum Framework
 
-<img src="images/scrum-summary.png" alt="Scrum summary" style="display: block; margin: 0 auto; width: 400px;"/>
+```mermaid
+flowchart LR
+    po["1. Product owner creates the<br/>product backlog"] --> planning["Sprint planning<br/>(at most 8 hours)"]
+    planning --> sb["2. Developers create the<br/>sprint backlog"]
+    sb --> sprint["3. Sprint (at most 1 month)<br/>daily scrum, at most 15 minutes"]
+    sprint --> inc["4. Increment of value"]
+    inc --> review["Sprint review (at most 4 hours)<br/>Sprint retrospective (at most 3 hours)"]
+    review -- repeat until the product is done --> planning
+```
+
+- The team is 10 people or fewer. The **Scrum master** makes sure every event happens, is useful, and stays within its time box.
 
 Transparency, inspection, and adaptation
 
 5 values: commitment, focus, openness, respect, and courage
 
-<img src="images/pre-initiation-and-initiation-hybrid.png" alt="Pre-initiaition and Initiating Hybrid" style="display: block; margin: 0 auto; width: 400px;"/>
+- **Pre-initiating** (senior management): identify the product owner, project manager, Scrum master and development team, and create the product vision and strategy.
+- **Initiating** (project team): create the charter, the stakeholder register and analysis, and hold the kick-off; create the first product backlog, size its items to estimate the effort, and make a high-level release plan.
 
 ### Identifying Key Stakeholders
 
@@ -298,7 +346,15 @@ user story: a description of what customer or user would want from product or so
 
 A tactical doc that spans only a few months and is used internally for dev teams.
 
-<img src="images/sample-product-release-plan.png" alt="Sample Product Release Plan" style="display: block; margin: 0 auto; width: 400px;"/>
+<div align="center">
+
+| Team | Sprint 1 features | Sprint 2 features |
+| --- | --- | --- |
+| A. Incentives | Hiring assessment quiz, hiring days plan, retention survey, research summary, new policies draft (release 1) | Hiring days event, communicating the new policies, retention plan (release 2) |
+| B. Education | Two courses for new hires, education partner research (release 1) | Choosing the education partner, educational opportunities plan (release 2) |
+| C. Adoption | | Hiring website, course websites, advertising (release 1) |
+
+</div>
 
 ## Summary
 

@@ -1,3 +1,7 @@
+---
+status: "published"
+---
+
 # Lecture 17: Client-Server Architecture
 
 ## Table of Contents
@@ -40,7 +44,12 @@ Server also stores data and manages all data accesses and contains a lot of data
 Clients handle presentation (UI) and contain a lot of the application logic. SQL is used by clients to request subsets of data from server.
 Data returned by server is manipulated by the client for reporting.
 
-![1747501059419](image/lecture-17/1747501059419.png)
+```mermaid
+flowchart LR
+    client["Level 1: Client<br/>(HTTP requests, files, SQL...)"] -- sending requests --> server["Level 2: Server"]
+    server -- sending replies --> client
+    server <--> db[(Database)]
+```
 
 ### Example: HTTP Requests
 
@@ -70,7 +79,14 @@ Middle tier servers may be multithreaded and can be accessed by multiple clients
 
 RPCs (remote procedure calls) handle calling mechanism from client to server and from server to server. It is more general than the SQL calls used by 2-tier.
 
-![1747501069315](image/lecture-17/1747501069315.png)
+```mermaid
+flowchart LR
+    client["Level 1: Client<br/>(HTTP requests, files, SQL...)"] -- sending requests --> app["Level 2: Application server"]
+    app -- sending replies --> client
+    app <--> dbserver["Level 3: Database server"]
+    dbserver -- SQL query --> db[(Database)]
+    db --> dbserver
+```
 
 ### Advantages
 
@@ -92,6 +108,22 @@ In a thin model, all of the application processing and data management is carrie
 
 In a fat/thick model, the server is only responsible for data management. The software on the client implements the application logic and the interactions with the system user.
 
-![1747514767958](image/lecture-17/1747514767958.png)
+```mermaid
+flowchart LR
+    subgraph thin [Thin client model]
+        c1((Client)) --- s1["Server<br/>data management<br/>application processing"]
+    end
+    subgraph fat [Fat client model]
+        c2(("Client<br/>application processing")) --- s2["Server<br/>data management"]
+    end
+```
 
-![1747515119844](image/lecture-17/1747515119844.png)
+<div align="center">
+
+| Architecture | When to use it |
+| --- | --- |
+| Two-tier, thin clients | Legacy systems where you can't separate the processing from the data. Computation-heavy apps with little data (e.g. compilers). Data-heavy apps with little processing (browsing and querying). |
+| Two-tier, fat clients | The processing is off-the-shelf software on the client (e.g. Excel). Computation-heavy processing of data (e.g. visualization). Stable functionality in a well-managed environment. |
+| Three-tier or multi-tier | Large apps with hundreds or thousands of clients. Both the data and the application change often. Data comes from many sources. |
+
+</div>

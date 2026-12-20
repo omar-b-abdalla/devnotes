@@ -1,3 +1,7 @@
+---
+status: "published"
+---
+
 # Chapter 4: Continuous Random Variables & Probability Distributions
 
 ## Table of Contents

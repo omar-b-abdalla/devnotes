@@ -1,3 +1,7 @@
+---
+status: "draft"
+---
+
 # Chapter 8: Coding Best Practices & Algorithmic Programming
 
 ## Optimize JS for better performance and efficiency

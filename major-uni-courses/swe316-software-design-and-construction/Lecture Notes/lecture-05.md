@@ -1,3 +1,7 @@
+---
+status: "published"
+---
+
 # Lecture 5: Design Process
 
 ## Table of Contents

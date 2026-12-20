@@ -1,3 +1,7 @@
+---
+status: "published"
+---
+
 # Chapter 6: Descriptive Statistics
 
 ## Table of Contents
@@ -98,7 +102,13 @@
       - The deviations are squared to change the negative ones to nonnegative and hence avoid the sum of ZERO.
       - There is a difference in notation & formula between sample ($S$) and population ($\sigma$)
       - $\sigma^2 = \frac{\sum_{i=1}^{N} (X_i - \mu)^2}{N} = \frac{\sum_{i=1}^{N} X_i^2 - N \mu^2}{N}$
-      - <img src="images/variance-proof.png" alt="variance proof" style="display: block; margin: 0 auto; width: 400px;"/>
+      - Why the two forms are equal:
+
+        $$
+        \sigma^2 = \frac{\sum (X - \mu)^2}{N} = \frac{\sum (X^2 - 2\mu X + \mu^2)}{N} = \frac{\sum X^2}{N} - \frac{2\mu \sum X}{N} + \frac{N\mu^2}{N} = \frac{\sum X^2}{N} - 2\mu^2 + \mu^2 = \frac{\sum X^2}{N} - \mu^2
+        $$
+
+        (using $\sum X = N\mu$)
       - ${S}^2 = \frac{\sum_{i=1}^{n} (x_i - \bar{x})^2}{n-1} = \frac{\sum_{i=1}^{n} x_i^2 - n \bar{x}^2}{n-1} = \frac{\sum_{i=1}^{n} x_i^2 - \frac{(\sum_{i=1}^{n} x_i)^2}{n}}{n-1}$
       - Since we have a fewer number of points in the sample, observations tend to be closer to their means. Thus, we adjust it by using $n-1$ as the divisor.
       - Since the deviations always sum up to zero, specifying the values of any $n-1$ automatically determines the remaining one. Thus only the $n-1$ deviations are being freely determined, hence **degrees of freedom**.
@@ -153,7 +163,29 @@
 
 Below is an example from the book:
 
-<img src="images/stem-and-leaf-example.png" alt="Stem and Leaf Example" style="display: block; margin: 0 auto; width: 400px;" />
+Compressive strength (psi) of 80 specimens. Stem: tens and hundreds digits; leaf: ones digit.
+
+```text
+Stem | Leaf                     | Frequency
+   7 | 6                        |  1
+   8 | 7                        |  1
+   9 | 7                        |  1
+  10 | 5 1                      |  2
+  11 | 5 8 0                    |  3
+  12 | 1 0 3                    |  3
+  13 | 4 1 3 5 3 5              |  6
+  14 | 2 9 5 8 3 1 6 9          |  8
+  15 | 4 7 1 3 4 0 8 8 6 8 0 8  | 12
+  16 | 3 0 7 3 0 5 0 8 7 9      | 10
+  17 | 8 5 4 4 1 6 2 1 0 6      | 10
+  18 | 0 3 6 1 4 1 0            |  7
+  19 | 9 6 0 9 3 4              |  6
+  20 | 7 1 0 8                  |  4
+  21 | 8                        |  1
+  22 | 1 8 9                    |  3
+  23 | 7                        |  1
+  24 | 5                        |  1
+```
 
 ### 6.3: Frequency Distributions and Histograms
 
@@ -179,7 +211,23 @@ Below is an example from the book:
 - If it is not clear, point number 4 basically means that it does not make any sense if I am comparing between two samples, where one has 100 and the other has 10 values, and I say that both have 2 values in a certain class. Obviously, 2/100 is NOT equivalent to 2/10. Hence, the use of relative frequency or percentage.
 - A classic freq table consists of the classes column and the frequency column. This does not mean that other columns, like midpoints or cumulative frequency, could be added.
 
-<img src="images/frequency-table.png" alt="Frequency Table" style="display: block; margin: 0 auto; width: 400px;"/>
+The same 80 strengths grouped into classes of width 20:
+
+<div align="center">
+
+| Class | Frequency | Relative frequency | Cumulative relative frequency |
+| --- | --- | --- | --- |
+| $70 \le x < 90$ | 2 | 0.0250 | 0.0250 |
+| $90 \le x < 110$ | 3 | 0.0375 | 0.0625 |
+| $110 \le x < 130$ | 6 | 0.0750 | 0.1375 |
+| $130 \le x < 150$ | 14 | 0.1750 | 0.3125 |
+| $150 \le x < 170$ | 22 | 0.2750 | 0.5875 |
+| $170 \le x < 190$ | 17 | 0.2125 | 0.8000 |
+| $190 \le x < 210$ | 10 | 0.1250 | 0.9250 |
+| $210 \le x < 230$ | 4 | 0.0500 | 0.9750 |
+| $230 \le x < 250$ | 2 | 0.0250 | 1.0000 |
+
+</div>
 
 #### Frequency Histogram
 
@@ -196,7 +244,7 @@ Below is an example from the book:
 
 - The example below has the midpoints shown with 9 bins. It is actually the representation of the table above.
 
-<img src="images/frequency-histogram.png" alt="Frequency histogram" style="display: block; margin: 0 auto; width: 400px;"/>
+![Frequency histogram of the 80 compressive strengths, classes of width 20 from 70 to 250, peaking at 150 to 170](figures/strength-histogram.svg)
 
 #### Frequency Polygon
 

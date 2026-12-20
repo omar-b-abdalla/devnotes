@@ -1,3 +1,7 @@
+---
+status: "published"
+---
+
 # Lecture 3: Main OO Concepts - Part 1
 
 ## Table of Contents

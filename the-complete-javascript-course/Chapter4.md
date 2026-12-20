@@ -1,3 +1,7 @@
+---
+status: "draft"
+---
+
 # Chapter 4: Understanding DOM Manipulation & Event Handling
 
 ## Master the DOM

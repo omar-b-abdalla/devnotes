@@ -1,3 +1,7 @@
+---
+status: "published"
+---
+
 # Lecture 10: Composite Design Pattern
 
 ## Table of Content
@@ -95,7 +99,22 @@ Ok, let us restate the problem again. In design we need to be greedy, and we wou
 
 Our genius design pattern suggests the following: Hey container, you are sort of a widget. So, why don't we make you as a child of the interface `Widget`.
 
-<img src="images/composite-design-pattern.png" alt="Composite Design Pattern"  style="display: block; margin: 0 auto; width: 400px;"/>
+```mermaid
+classDiagram
+    class Widget {
+        <<abstract>>
+        +update()
+    }
+    class WidgetContainer {
+        widgets : List
+        +update()
+    }
+    Widget <|-- Button
+    Widget <|-- TextField
+    Widget <|-- Menu
+    Widget <|-- WidgetContainer
+    WidgetContainer o--> "many" Widget : widgets
+```
 
 Since a widget Container contains widgets, we will show this via the aggregation shown above. Note the code below
 
@@ -115,7 +134,32 @@ Note that logically, the Container class will have a for loop to draw its childr
 
 Here is the full graphic of the solution
 
-<img src="images/composite-design-pattern-full-graphic.png" alt="Composite Design Pattern Full Graphic"  style="display: block; margin: 0 auto; width: 400px;"/>
+```mermaid
+classDiagram
+    class Component {
+        <<interface>>
+        +execute()
+    }
+    class Leaf {
+        +execute()
+    }
+    class Composite {
+        -children : Component[]
+        +add(c : Component)
+        +remove(c : Component)
+        +getChildren() Component[]
+        +execute()
+    }
+    Client --> Component
+    Component <|.. Leaf
+    Component <|.. Composite
+    Composite o--> "many" Component : children
+```
+
+- **Component**: the operations that both simple and complex elements have.
+- **Leaf**: a simple element with no children. It usually does the real work.
+- **Composite**: an element with children. It doesn't know their concrete classes; it passes the work to each child and combines the results.
+- **Client**: talks to everything through `Component`, so it treats one leaf and a whole tree the same way.
 
 To understand how beautiful and elegant this solution is, let us talk about a very famous example, folders and files. A folder contains files or other folders. The file in this example is the leaf, and the folder is the composite that contains other components, be it leaves or other composites.
 
@@ -269,7 +313,17 @@ class Leaf : Component {
 
 Now, that we have our classes ready, let us build the example below in our App class.
 
-<img src="images/xomposite-example.png" alt="Composite Design Pattern Example"  style="display: block; margin: 0 auto; width: 400px;"/>
+The output:
+
+```text
+-root
+---Leaf A
+---Leaf B
+---Composite X
+-----Leaf XA
+-----Leaf XB
+---Leaf C
+```
 
 ```C#
 class MainApp {

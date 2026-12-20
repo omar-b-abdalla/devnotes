@@ -1,3 +1,7 @@
+---
+status: "draft"
+---
+
 # Chapter 3: Intermediate Skills with JS
 
 ## Arrays, Objects, and Manipulating Data

@@ -1,3 +1,7 @@
+---
+status: "published"
+---
+
 # Comprehensive Summary of SWE 216: Software Requirements Engineering
 
 ## Table of Contents

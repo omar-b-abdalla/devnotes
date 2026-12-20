@@ -1,3 +1,7 @@
+---
+status: "published"
+---
+
 # Lecture 15: Facade Design Pattern
 
 ## Table of Contents
@@ -16,9 +20,27 @@
 
 This time, we are not discussing a solution to a problem but rather an approach that exists in systems.
 
-Examine the image below:
+Examine the diagram below:
 
-![1747406410209](image/lecture-15/1747406410209.png)
+```mermaid
+flowchart TB
+    compiler["Compiler<br/>compile()"]
+    subgraph subsystem [compiler subsystem classes]
+        scanner[Scanner] -.-> token[Token]
+        parser[Parser] -.-> symbol[Symbol]
+        builder[ProgramNodeBuilder] -.-> node[ProgramNode]
+        node --> statement[StatementNode]
+        node --> expression[ExpressionNode]
+        node --> variable[VariableNode]
+        generator[CodeGenerator] --> stack[StackMachineCodeGenerator]
+        generator --> risc[RISCCodeGenerator]
+        generator --> bytecode[BytecodeStream]
+    end
+    compiler -.-> scanner
+    compiler -.-> parser
+    compiler -.-> builder
+    compiler -.-> generator
+```
 
 A compiler absorbs many different code files and indicates errors.
 As a user, you just have to click on the compile or run button, and it does everything under the hood.
@@ -62,7 +84,21 @@ By the way, we can choose some classes to be visible to the outside classes. Thi
 
 ## The Pattern
 
-![1747408051592](image/lecture-15/1747408051592.png)
+```mermaid
+flowchart TB
+    client[Client] --> facade[Facade]
+    subgraph subsystem [subsystem classes]
+        one[SubSystemOne]
+        two[SubSystemTwo]
+        three[SubSystemThree]
+        four[SubSystemFour]
+        two --- three
+        three --- four
+    end
+    facade --> one
+    facade --> two
+    facade --> four
+```
 
 When given a request, the facade delegates this task to the appropriate classes within the system.
 The system classes have no knowledge of the facade. They don't have any references to it.

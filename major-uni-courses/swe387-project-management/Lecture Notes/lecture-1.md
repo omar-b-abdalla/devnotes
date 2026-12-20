@@ -1,3 +1,7 @@
+---
+status: "published"
+---
+
 # Chapter 1: An Introduction to Project, Program, & Portfolio Management
 
 ## Table of Contents
@@ -91,7 +95,19 @@ software.
 
 ## Project Management Framework (Sixth Edition)
 
-<img src="images/pm-framework-sixth.png" alt="Project Management Framework Sixth Edition" style="display: block; margin: 0 auto; width: 400px;"/>
+```mermaid
+flowchart LR
+    stakeholders["Stakeholder needs<br/>and expectations"] --> pm
+    subgraph pm [Project management]
+        direction TB
+        groups["5 process groups<br/>initiating, planning, executing,<br/>monitoring and controlling, closing"]
+        areas["10 knowledge areas<br/>integration, scope, schedule, cost, quality,<br/>resource, communication, risk, procurement, stakeholder"]
+        tools[Tools and techniques]
+    end
+    pm --> project[Project success]
+    project --> portfolio["Project portfolio<br/>(projects 1, 2, 3...)"]
+    portfolio --> enterprise[Enterprise success]
+```
 
 - Key Elements:
   - **Stakeholders**
@@ -153,7 +169,16 @@ software.
 
 ## Project Management Framework (Seventh Edition)
 
-<img src="images/pm-framework-seventh.png" alt="Project Management Framework Seventh Edition" style="display: block; margin: 0 auto; width: 400px;"/>
+```mermaid
+flowchart TB
+    principles["12 principles of project management"] --> domains
+    subgraph domains [8 project performance domains]
+        direction LR
+        d1[Stakeholders] ~~~ d2[Team] ~~~ d3["Development approach<br/>and life cycle"] ~~~ d4[Planning]
+        d5[Project work] ~~~ d6[Delivery] ~~~ d7[Measurement] ~~~ d8[Uncertainty]
+    end
+    domains --> delivery["System for value delivery<br/>(tailored to the project context)"]
+```
 
 - A principle-centered approach that is structured around eight project performance domains and 2 other sections
   1. stakeholders
@@ -170,7 +195,19 @@ software.
 ### The Principles
 
 - They serve as foundational guidelines.
-- There are 12, shown above in the figure.
+- There are 12:
+  1. Be a diligent, respectful and caring steward.
+  2. Build a collaborative team environment.
+  3. Engage with stakeholders.
+  4. Focus on value.
+  5. Recognize and respond to how the parts of the system interact.
+  6. Show leadership.
+  7. Tailor the approach to the context.
+  8. Build quality into processes and deliverables.
+  9. Navigate complexity.
+  10. Optimize risk responses.
+  11. Embrace adaptability and resiliency.
+  12. Enable change to reach the future you want.
 
 ### Project Performance Domains
 
@@ -300,4 +337,3 @@ Remember **A fool with a tool is still just a fool.**
 - Portfolio management focuses on strategic goals, while project & product focus on tactical ones.
 - The profession continues to grow and requires a lot of skill sets and knowledge of tools to succeed in.
 
-<img src="images/chapter-1-mind-map.png" alt= "Chapter 1 MindMap" style="display: block; margin: 0 auto; width: 400px;"/>

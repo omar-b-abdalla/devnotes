@@ -1,3 +1,7 @@
+---
+status: "published"
+---
+
 # Lecture 8: Introduction to Design Patterns
 
 ## Table of Contents
@@ -38,19 +42,69 @@ Design patterns are class combinations and accompanying algorithms that fulfill 
 
 ### Example of Roles
 
-<img src="images/lecture08-img01.png" alt="Roles example"  style="display: block; margin: 0 auto; width: 400px;"/>
+```mermaid
+flowchart TB
+    client["1. Client role<br/>(classes that use the application)"]
+    app["3. Application of the design pattern<br/>static view: class model, abstract and concrete levels<br/>dynamic view: sequence or state diagram"]
+    setup["2. Setup role<br/>(classes that create and wire the objects)"]
+    client -.-> app
+    setup -.-> app
+    setup -.-> client
+```
+
+- The dashed arrows show which side holds a reference to which: the client and the setup both know the application, but the application doesn't know them.
 
 ### Example of Levels and Roles
 
-<img src="images/lecture08-img02.png" alt="Example"  style="display: block; margin: 0 auto; width: 400px;"/>
+For example, the Observer pattern grouped by levels and roles:
+
+```mermaid
+classDiagram
+    direction LR
+    class Source {
+        <<abstract>>
+        +notify()
+    }
+    class Observer {
+        <<abstract>>
+        +update()
+    }
+    class ConcreteSubject {
+        state
+    }
+    class ConcreteObserver {
+        observerState
+        +update()
+    }
+    Source o--> "1..n" Observer
+    Source <|-- ConcreteSubject
+    Observer <|-- ConcreteObserver
+    ConcreteObserver ..> ConcreteSubject
+    Initialize ..> ConcreteSubject
+    Initialize ..> ConcreteObserver
+    Trigger ..> ConcreteSubject
+```
+
+- **Abstract level**: `Source` and `Observer`. **Concrete level**: `ConcreteSubject` and `ConcreteObserver`.
+- **Setup role**: `Initialize` creates the objects and connects them. **Client role**: `Trigger` changes the subject's state.
 
 ## Tools
 
 We will not learn any new things. We will use the relationships we know in class diagrams, like generalization, aggregation, dependency, and association.
 
-<img src="images/lecture08-img03.png" alt="Class Diagram Tools"  style="display: block; margin: 0 auto; width: 400px;"/>
+- **Inheritance** (generalization): B inherits from A. Drawn as a solid line with a hollow triangle at A.
+- **Realization**: B implements the interface A. Drawn as a dashed line with a hollow triangle at A.
 
-<img src="images/lecture08-img04.png" alt="Relationships"  style="display: block; margin: 0 auto; width: 400px;"/>
+<div align="center">
+
+| Relationship | Meaning |
+| --- | --- |
+| Association (A — B) | A and B call and access each other's elements. |
+| One-way association (A → B) | A can call and access B's elements, but not the other way around. |
+| Aggregation (A ◇— B) | A has a B, and B can outlive A. |
+| Composition (A ◆— B) | A has a B, and B depends on A (it dies with A). |
+
+</div>
 
 ## Two Main Forms
 

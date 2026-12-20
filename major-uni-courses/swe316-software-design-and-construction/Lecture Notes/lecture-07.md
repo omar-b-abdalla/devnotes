@@ -1,3 +1,7 @@
+---
+status: "published"
+---
+
 # Lecture 7: Good Software Design
 
 ## Table of Contents

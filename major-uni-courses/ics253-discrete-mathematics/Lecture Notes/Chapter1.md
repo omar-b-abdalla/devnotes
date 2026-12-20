@@ -1,3 +1,7 @@
+---
+status: "published"
+---
+
 # Chapter 1: Logic
 
 ## Table of Contents
@@ -108,7 +112,7 @@ $(p \land q) \lor (\neg p \land r) = \text{False}$
 
 - A tricky thing might be is that conditional statements are ALWAYS true when the hypothesis is false.
 
-<img src="images/conditional-image.png" alt="conditional statement illustrated"  style="display: block; margin: 0 auto; width: 400px;" />
+- Think of it as a promise: *"If you finish the report, I will pay you."* The only way the promise is broken is if you finish the report ($p$ is T) and you don't get paid ($q$ is F). If you don't finish it, nothing was promised, so the statement is T no matter what happens.
 
 - The following are different ways to express conditional operations:
   - If $p$, then $q$.
@@ -166,7 +170,23 @@ $(p \land q) \lor (\neg p \land r) = \text{False}$
 
 The following table contains all the major laws. Be sure to know them
 
-<img src="images/proposition-laws.png" alt="Table of Propositional Laws"  style="display: block; margin: 0 auto; width: 400px;" />
+<div align="center">
+
+| Law | Using $\lor$ | Using $\land$ |
+| --- | --- | --- |
+| Idempotent | $p \lor p \equiv p$ | $p \land p \equiv p$ |
+| Associative | $(p \lor q) \lor r \equiv p \lor (q \lor r)$ | $(p \land q) \land r \equiv p \land (q \land r)$ |
+| Commutative | $p \lor q \equiv q \lor p$ | $p \land q \equiv q \land p$ |
+| Distributive | $p \lor (q \land r) \equiv (p \lor q) \land (p \lor r)$ | $p \land (q \lor r) \equiv (p \land q) \lor (p \land r)$ |
+| Identity | $p \lor \text{F} \equiv p$ | $p \land \text{T} \equiv p$ |
+| Domination | $p \lor \text{T} \equiv \text{T}$ | $p \land \text{F} \equiv \text{F}$ |
+| Double negation | $\neg \neg p \equiv p$ | |
+| Complement | $p \lor \neg p \equiv \text{T}$, $\ \neg \text{F} \equiv \text{T}$ | $p \land \neg p \equiv \text{F}$, $\ \neg \text{T} \equiv \text{F}$ |
+| De Morgan's | $\neg (p \lor q) \equiv \neg p \land \neg q$ | $\neg (p \land q) \equiv \neg p \lor \neg q$ |
+| Absorption | $p \lor (p \land q) \equiv p$ | $p \land (p \lor q) \equiv p$ |
+| Conditional | $p \rightarrow q \equiv \neg p \lor q$ | $p \leftrightarrow q \equiv (p \rightarrow q) \land (q \rightarrow p)$ |
+
+</div>
 
 ### 1.6 Predicates and Quantifiers
 
@@ -230,9 +250,22 @@ $$
 - A logical expression with more than one quantifier that binds different variables in the same predicate has **nested quantifiers**.
 - Nesting could be of the same type ($\forall \forall$, $\exists \exists$) or could be alternating ($\forall \exists$, $\exists \forall$)
 
-<img src="images/nested-quantifiers.png" alt="Nested Quantifiers"  style="display: block; margin: 0 auto; width: 400px;"/>
+- A nice way to think about nested quantifiers is a game between two players:
+  - The **$\exists$ player** picks the values of the variables bound by $\exists$ and wants the statement to be true.
+  - The **$\forall$ player** picks the values of the variables bound by $\forall$ and wants the statement to be false.
+  - They pick in the order the quantifiers appear. The statement is true if the $\exists$ player can always win.
+  - e.g. $\forall x \exists y (x + y = 0)$ over the integers is true: whatever $x$ the $\forall$ player picks, the $\exists$ player answers with $y = -x$.
 
-<img src="images/de-morgan-nested.png" alt="De Morgan Nested Quantifiers"  style="display: block; margin: 0 auto; width: 400px;"/>
+- De Morgan's law works the same way with nested quantifiers: push the negation in one quantifier at a time and flip each one.
+
+$$
+\begin{aligned}
+\neg \forall x \forall y P(x, y) &\equiv \exists x \exists y \neg P(x, y) \\
+\neg \forall x \exists y P(x, y) &\equiv \exists x \forall y \neg P(x, y) \\
+\neg \exists x \forall y P(x, y) &\equiv \forall x \exists y \neg P(x, y) \\
+\neg \exists x \exists y P(x, y) &\equiv \forall x \forall y \neg P(x, y)
+\end{aligned}
+$$
 
 ---
 
@@ -240,7 +273,9 @@ $$
 
 #### Using logic to express 'everyone else'
 
-<img src="images/nested-quantifiers-example-1.png" alt="De Morgan Nested Quantifiers Example 1"  style="display: block; margin: 0 auto; width: 400px;"/>
+- Let $M(x, y)$ mean "$x$ sent an email to $y$", where the domain is the people in a team.
+- "Everyone sent an email to everyone else" is $\forall x \forall y ((x \neq y) \rightarrow M(x, y))$.
+- Without the $(x \neq y)$ part, $\forall x \forall y M(x, y)$ would also need everyone to email themselves, so it can be false even when the first one is true.
 
 #### Expressing uniqueness
 
@@ -284,7 +319,20 @@ We can change English arguments into an argument **form** to prove validity of a
 
 ### 1.12: Rules of inference with propositions
 
-<img src="images/rules-of-inference.png" alt="Rules of Inference"  style="display: block; margin: 0 auto; width: 400px;"/>
+<div align="center">
+
+| Rule of inference | Name |
+| --- | --- |
+| $p,\ \ p \rightarrow q \ \ \therefore q$ | Modus ponens |
+| $\neg q,\ \ p \rightarrow q \ \ \therefore \neg p$ | Modus tollens |
+| $p \ \ \therefore p \lor q$ | Addition |
+| $p \land q \ \ \therefore p$ | Simplification |
+| $p,\ \ q \ \ \therefore p \land q$ | Conjunction |
+| $p \rightarrow q,\ \ q \rightarrow r \ \ \therefore p \rightarrow r$ | Hypothetical syllogism |
+| $p \lor q,\ \ \neg p \ \ \therefore q$ | Disjunctive syllogism |
+| $p \lor q,\ \ \neg p \lor r \ \ \therefore q \lor r$ | Resolution |
+
+</div>
 
 The validity of an argument could be established by applying the rules of inference and laws of propositional logic in a **logical proof**.
 If proposition is a hypothesis, the justification is 'Hypothesis'.
@@ -311,7 +359,18 @@ If introduced for first time in proof, the definition is labeled 'Element defini
 
 **Existential Generalization** and **Universal Generalization** replace an element of the domain with a quantified variable.
 
-<img src="images/rules-of-inference-for-quantified.png" alt="Rules of Inference For Quantified Statements"  style="display: block; margin: 0 auto; width: 400px;"/>
+<div align="center">
+
+| Rule | From | Conclude |
+| --- | --- | --- |
+| Universal instantiation | $\forall x P(x)$, and $c$ is any element | $P(c)$ |
+| Universal generalization | $P(c)$ for an **arbitrary** element $c$ | $\forall x P(x)$ |
+| Existential instantiation | $\exists x P(x)$ | $P(c)$ for a **new** particular element $c$ |
+| Existential generalization | $P(c)$ for some element $c$ | $\exists x P(x)$ |
+
+</div>
+
+- Every time you use existential instantiation, give the element a new name. You don't know anything else about it, so it can't be an element you already used.
 
 Be aware of mistakes in proofs.
 You should not assume that two variables introduced in the proof are the same unless there is a valid reason.

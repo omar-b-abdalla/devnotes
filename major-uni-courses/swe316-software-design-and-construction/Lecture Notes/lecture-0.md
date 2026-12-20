@@ -1,3 +1,7 @@
+---
+status: "draft"
+---
+
 # Software Design & Construction (Lecture #0)
 
 - In real life projects, it is normal to encounter a project with a lot of classes that may even reach to 100. 

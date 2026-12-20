@@ -1,3 +1,7 @@
+---
+status: "published"
+---
+
 # Lecture 11: Decorator Design Pattern
 
 ## Table of Contents
@@ -32,7 +36,23 @@ Recall, that we want to add properties (flavors) to those beverages. Why don't w
 
 This is a brief sketch of the Beverage class with this method:
 
-<img src="images/1741472313918.png" alt="Option 2 Sketch"  style="display: block; margin: 0 auto; width: 400px;"/>
+```mermaid
+classDiagram
+    class Beverage {
+        description
+        milk
+        caramel
+        vanilla
+        +getDescription()
+        +cost()
+        +hasMilk()
+        +setMilk()
+        +hasCaramel()
+        +setCaramel()
+        +hasVanilla()
+        +setVanilla()
+    }
+```
 
 Recall our open-closed principle. A class should be open for extension but not modification.
 In this solution, for every new flavor we will need to add properties and methods in the Beverage class. Thus, this option violates the open-closed principle.
@@ -43,7 +63,29 @@ Our elegant solution is this lecture's design pattern. Basically, we will enclos
 
 So, basically a Flavor Abstract class will be added as a child of the Beverage. The children of this Flavor will be the Caramel, Milk, Vanilla, and any flavors we would like to add in the future. Below is a sketch of our solution.
 
-<img src="images/1741475893144.png" alt="Option 2 Sketch"  style="display: block; margin: 0 auto; width: 400px;"/>
+```mermaid
+classDiagram
+    class Beverage {
+        <<abstract>>
+        description
+        +getDescription()
+        +cost()
+    }
+    class CondimentDecorator {
+        <<abstract>>
+        beverage : Beverage
+        +getDescription()
+    }
+    Beverage <|-- Espresso
+    Beverage <|-- Latte
+    Beverage <|-- CondimentDecorator
+    CondimentDecorator <|-- Caramel
+    CondimentDecorator <|-- Milk
+    CondimentDecorator <|-- Vanilla
+    CondimentDecorator o--> Beverage : wraps
+```
+
+- A flavor **is a** `Beverage` (so it can be used anywhere a beverage is) and **has a** `Beverage` (the drink it wraps). So `new Caramel(new Milk(new Espresso()))` is an espresso with milk and caramel, and its `cost()` adds up through the layers.
 
 Now, no modification required anymore. Whenever we want to add a new beverage or flavor, we add a new class.
 

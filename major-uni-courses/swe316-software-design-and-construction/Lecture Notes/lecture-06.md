@@ -1,3 +1,7 @@
+---
+status: "published"
+---
+
 # Lecture 6: Principles of Class Design
 
 ## Table of Contents

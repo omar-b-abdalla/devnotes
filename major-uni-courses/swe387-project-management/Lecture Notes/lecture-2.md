@@ -1,3 +1,7 @@
+---
+status: "published"
+---
+
 # Chapter 2: Project, Program, and Portfolio Selection
 
 ## Table of Contents
@@ -232,7 +236,11 @@ Project portfolio managers focus on how ALL projects fit together to help the en
 
 ### Sample Approach for Creating a Project Portfolio
 
-<img src="images/sample-project-portfolio.png" alt="events properties" style="display: block; margin: 0 auto; width: 400px;"/>
+- Split the overall portfolio into categories (e.g. marketing, materials, HR, IT).
+- Inside the IT portfolio, sort projects by how much they change the business:
+  - **Core** (run the business): nondiscretionary costs, lowest risk.
+  - **Growth** (grow the business): discretionary costs.
+  - **Venture** (transform the business): discretionary costs, highest risk and value, longest timing.
 
 ### Traditional Approach to Project Portfolio Management
 

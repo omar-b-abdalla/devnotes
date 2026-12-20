@@ -1,3 +1,7 @@
+---
+status: "published"
+---
+
 # Chapter 7: Sampling Distributions
 
 ## Table of Contents

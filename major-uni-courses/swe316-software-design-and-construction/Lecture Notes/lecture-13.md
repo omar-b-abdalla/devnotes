@@ -1,3 +1,7 @@
+---
+status: "published"
+---
+
 # Lecture 13: Strategy Design Pattern
 
 ## Table of Contents
@@ -40,7 +44,25 @@ Can we apply a similar logic here? Let us try.
 Every conditional will be removed to its separate class.
 Note the class diagram below:
 
-<img src="images/lecture13-img01.png" alt="Structure"  style="display: block; margin: 0 auto; width: 400px;"/>
+```mermaid
+classDiagram
+    class Context {
+        strategy : Strategy
+        +contextInterface()
+    }
+    class Strategy {
+        <<interface>>
+        +algorithmInterface()
+    }
+    Context o--> Strategy : strategy
+    Strategy <|.. ConcreteStrategyA
+    Strategy <|.. ConcreteStrategyB
+    Strategy <|.. ConcreteStrategyC
+```
+
+- **Strategy**: the interface that every version of the algorithm follows. `Context` calls the algorithm only through it.
+- **ConcreteStrategy**: one version of the algorithm.
+- **Context**: holds a reference to the strategy it was given, and may let the strategy read its data.
 
 Weird. Doesn't this look exactly like the State?
 Yes, but there are subtle differences we will discuss after looking at the code.

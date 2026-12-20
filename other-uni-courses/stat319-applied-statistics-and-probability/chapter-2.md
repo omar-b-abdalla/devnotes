@@ -1,3 +1,7 @@
+---
+status: "published"
+---
+
 # Chapter 2: Probability
 
 ## Table of Contents
@@ -48,7 +52,18 @@
     - e.g.: $S = \{x | x <= 4 \}$
 - You can represent a sample space graphically as a tree diagram.
 
-<img src="images/tree-diagram.png" alt="tree diagram" style="display: block; margin: 0 auto; width: 400px;"/>
+- e.g. three messages, each either on time (O) or late (L). Each message splits every branch in two, so the tree ends in $2^3 = 8$ outcomes:
+
+```mermaid
+flowchart LR
+    s(( )) --> O1[O] & L1[L]
+    O1 --> OO[O] & OL[L]
+    L1 --> LO[O] & LL[L]
+    OO --> OOO["O: OOO"] & OOL["L: OOL"]
+    OL --> OLO["O: OLO"] & OLL["L: OLL"]
+    LO --> LOO["O: LOO"] & LOL["L: LOL"]
+    LL --> LLO["O: LLO"] & LLL["L: LLL"]
+```
 
 ### Events
 
@@ -75,7 +90,10 @@
 
 #### Some properties
 
-<img src="images/events-properties.png" alt="events properties" style="display: block; margin: 0 auto; width: 400px;"/>
+- $(E')' = E$
+- Distributive laws: $(A \cup B) \cap C = (A \cap C) \cup (B \cap C)$ and $(A \cap B) \cup C = (A \cup C) \cap (B \cup C)$
+- De Morgan's laws: $(A \cup B)' = A' \cap B'$ and $(A \cap B)' = A' \cup B'$
+- Commutative: $A \cap B = B \cap A$ and $A \cup B = B \cup A$
 
 #### Assessing Probabilities
 

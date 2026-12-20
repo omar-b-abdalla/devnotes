@@ -1,3 +1,7 @@
+---
+status: "published"
+---
+
 # Lecture 14: Observer Design Pattern
 
 ## Table of Contents
@@ -49,7 +53,33 @@ The Data class uses instances of the Observer class and calls `notifyObserver()`
 
 Here is a general class diagram for the Observer Pattern:
 
-<img src="images/lecture14-img01.png" alt="Structure"  style="display: block; margin: 0 auto; width: 400px;"/>
+```mermaid
+classDiagram
+    class Subject {
+        <<abstract>>
+        +attach(o : Observer)
+        +detach(o : Observer)
+        +notify()
+    }
+    class Observer {
+        <<abstract>>
+        +update()
+    }
+    class ConcreteSubject {
+        -subjectState
+        +getState()
+    }
+    class ConcreteObserver {
+        -observerState
+        +update()
+    }
+    Subject --> "many" Observer : observers
+    Subject <|-- ConcreteSubject
+    Observer <|-- ConcreteObserver
+    ConcreteObserver --> ConcreteSubject : subject
+    note for Subject "notify(): for each o in observers, o.update()"
+    note for ConcreteObserver "update(): observerState = subject.getState()"
+```
 
 The Subject (it was the Data Class). It provides an interface for attaching and detaching Observers.
 The Observer defines and interface for objects (in the previous example they were graphs) that should be notified of change.
