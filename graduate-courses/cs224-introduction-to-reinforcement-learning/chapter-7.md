@@ -18,7 +18,7 @@ status: "published"
     - [Continuing Tasks: Truncation](#continuing-tasks-truncation)
   - [7.4 Action Values](#74-action-values)
   - [7.5 Monte Carlo Control and Exploring Starts](#75-monte-carlo-control-and-exploring-starts)
-  - [7.6 Control Without Exploring Starts: ε-Soft Policies](#76-control-without-exploring-starts-ε-soft-policies)
+  - [7.6 Control Without Exploring Starts: $\varepsilon$-Soft Policies](#76-control-without-exploring-starts-$\varepsilon$-soft-policies)
   - [7.7 On-Policy and Off-Policy Learning](#77-on-policy-and-off-policy-learning)
   - [7.8 Importance Sampling](#78-importance-sampling)
     - [Ratios for Whole Trajectories](#ratios-for-whole-trajectories)
@@ -33,7 +33,7 @@ status: "published"
 2. Decompose the mean squared error of an estimator into bias and variance.
 3. Run first-visit and every-visit Monte Carlo prediction by hand, and explain which is biased.
 4. Define action values and explain why control without a model needs them.
-5. Explain why exploration is required, and use ε-greedy policies.
+5. Explain why exploration is required, and use $\varepsilon$-greedy policies.
 6. Estimate one policy's values from another policy's data with importance sampling.
 
 ---
@@ -98,7 +98,7 @@ Returns after each visit (sum of rewards from that step to the end):
 
 ### Which One Is Unbiased?
 
-- **First-visit is unbiased.** Each episode contributes at most one return per state. By the Markov property, the return after the first visit to $s$ is a fresh sample of $G$ given "start in $s$", and episodes are independent. So the estimate is an ordinary sample mean.
+- **First-visit is unbiased.** Each episode contributes at most one return per state. By the Markov property, the return after the first visit to $s$ is a fresh sample of $G$ given "start in $s$”, and episodes are independent. So the estimate is an ordinary sample mean.
 - **Every-visit is biased, but consistent.** Returns from the same episode overlap (the later return is part of the earlier one), and the number of visits is random.
 - **Worked example: a looping state.** One state with a self-loop: each step pays $+1$, then with probability $1/2$ you stay and with probability $1/2$ the episode ends; $\gamma = 1$.
   - The true value is the expected number of steps, $v = 2$ (a geometric number of steps with success probability $1/2$).
@@ -161,31 +161,31 @@ $$
 
 ---
 
-## 7.6 Control Without Exploring Starts: ε-Soft Policies
+## 7.6 Control Without Exploring Starts: $\varepsilon$-Soft Policies
 
-- **ε-soft policy**: every action has probability at least $\varepsilon/|\mathcal{A}|$ in every state, for some $\varepsilon \in (0,1]$.
-- **ε-greedy policy** w.r.t. $q$:
+- **$\varepsilon$-soft policy**: every action has probability at least $\varepsilon/|\mathcal{A}|$ in every state, for some $\varepsilon \in (0,1]$.
+- **$\varepsilon$-greedy policy** w.r.t. $q$:
 
 $$
 \pi(a \mid s) = \begin{cases} 1 - \varepsilon + \dfrac{\varepsilon}{|\mathcal{A}|} & \text{if } a = \arg\max_{a'} q(s,a'), \\[2mm] \dfrac{\varepsilon}{|\mathcal{A}|} & \text{otherwise.} \end{cases}
 $$
 
   In words: with probability $1-\varepsilon$ act greedily, with probability $\varepsilon$ pick uniformly at random (which may also pick the greedy action).
-- **Improvement still works (within ε-soft policies)**. Let $\pi$ be ε-soft and $\pi'$ ε-greedy w.r.t. $q_\pi$. Then for every $s$:
+- **Improvement still works (within $\varepsilon$-soft policies)**. Let $\pi$ be $\varepsilon$-soft and $\pi'$ $\varepsilon$-greedy w.r.t. $q_\pi$. Then for every $s$:
 
 $$
 \sum_a \pi'(a\mid s)\,q_\pi(s,a) = \frac{\varepsilon}{|\mathcal{A}|}\sum_a q_\pi(s,a) + (1-\varepsilon)\max_a q_\pi(s,a) \;\ge\; \sum_a \pi(a\mid s)\,q_\pi(s,a).
 $$
 
-  *Why the inequality*: since $\pi$ is ε-soft, the weights $w_a = \frac{\pi(a\mid s) - \varepsilon/|\mathcal{A}|}{1-\varepsilon}$ are nonnegative and sum to 1. So $\max_a q_\pi \ge \sum_a w_a q_\pi(s,a)$ (max ≥ average). Multiply by $(1-\varepsilon)$ and add $\frac{\varepsilon}{|\mathcal{A}|}\sum_a q_\pi$; the right-hand side becomes $\sum_a\pi(a\mid s)q_\pi(s,a)$.
+  *Why the inequality*: since $\pi$ is $\varepsilon$-soft, the weights $w_a = \frac{\pi(a\mid s) - \varepsilon/|\mathcal{A}|}{1-\varepsilon}$ are nonnegative and sum to 1. So $\max_a q_\pi \ge \sum_a w_a q_\pi(s,a)$ (max $\ge$ average). Multiply by $(1-\varepsilon)$ and add $\frac{\varepsilon}{|\mathcal{A}|}\sum_a q_\pi$; the right-hand side becomes $\sum_a\pi(a\mid s)q_\pi(s,a)$.
   The left side is $(T_{\pi'}v_\pi)(s)$ and the right side is $v_\pi(s)$, so the policy improvement theorem (Chapter 6) gives $v_{\pi'} \ge v_\pi$.
-- **What you converge to**: the best policy **among ε-soft policies**, not the truly optimal one. Shrinking $\varepsilon$ over time (e.g. $\varepsilon_k = 1/k$) can remove this gap. The precise conditions are known as GLIE, "greedy in the limit with infinite exploration": every pair keeps being tried, and the policy becomes greedy in the limit.
+- **What you converge to**: the best policy **among $\varepsilon$-soft policies**, not the truly optimal one. Shrinking $\varepsilon$ over time (e.g. $\varepsilon_k = 1/k$) can remove this gap. The precise conditions are known as GLIE, "greedy in the limit with infinite exploration": every pair keeps being tried, and the policy becomes greedy in the limit.
 
 ---
 
 ## 7.7 On-Policy and Off-Policy Learning
 
-- **On-policy**: learn about the same policy you use to act (ε-greedy MC control above).
+- **On-policy**: learn about the same policy you use to act ($\varepsilon$-greedy MC control above).
 - **Off-policy**: act with a **behaviour policy** $b$, but learn about a different **target policy** $\pi$. Typical use: explore with $b$, learn the greedy $\pi$; or reuse old data collected by someone else.
 - **Requirement (coverage)**: if $\pi(a\mid s) > 0$ then $b(a\mid s) > 0$. You can't learn about actions you never see.
 - The **exploration–exploitation trade-off** is the reason for all of this: you must try actions that look worse in order to find out whether they really are.
@@ -264,7 +264,7 @@ $$
 ## 7.10 Where It Is Used
 
 - **MC evaluation** is used whenever a simulator exists but its probabilities are hard to write down: game AI evaluation, financial risk simulation, and the "rollouts" inside Monte Carlo tree search (Chapter 15).
-- **ε-greedy exploration** is the default in DQN-style agents (Chapter 11).
+- **$\varepsilon$-greedy exploration** is the default in DQN-style agents (Chapter 11).
 - **Importance sampling** underlies off-policy evaluation of recommendation and advertising policies from logged data, and the probability ratio inside PPO (Chapter 13).
 
 ---
@@ -272,8 +272,8 @@ $$
 ## Key Takeaways
 
 - **MC prediction**: average observed returns. First-visit is **unbiased**; every-visit is **biased but consistent**.
-- MSE = bias² + variance; returns are unbiased but high-variance.
+- MSE = bias$^2$ + variance; returns are unbiased but high-variance.
 - Compute returns backwards with $G \leftarrow R_t + \gamma G$.
-- Control without a model needs **action values** $q_\pi(s,a)$, and needs **exploration**: exploring starts or ε-soft policies.
-- ε-greedy improvement is guaranteed among ε-soft policies (max ≥ average again).
+- Control without a model needs **action values** $q_\pi(s,a)$, and needs **exploration**: exploring starts or $\varepsilon$-soft policies.
+- $\varepsilon$-greedy improvement is guaranteed among $\varepsilon$-soft policies ($\max \ge$ average again).
 - **Off-policy**: weight by $\rho = \prod_t \pi(A_t\mid S_t)/b(A_t\mid S_t)$; the dynamics cancel. Ordinary IS is unbiased with possibly infinite variance; weighted IS is biased with much lower variance.

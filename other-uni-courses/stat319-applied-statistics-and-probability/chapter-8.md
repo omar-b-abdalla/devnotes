@@ -75,9 +75,10 @@ $$
 - With $\sigma$ known, $Z = \frac{(\bar{x} - \mu)\sqrt{n}}{\sigma}$ is standard normal, so
 
 $$
-P\left(-z_{\alpha/2} \le \frac{(\bar{x} - \mu)\sqrt{n}}{\sigma} \le z_{\alpha/2}\right) = 1 - \alpha
-\quad \Longrightarrow \quad
-P\left(\bar{x} - z_{\alpha/2}\frac{\sigma}{\sqrt{n}} \le \mu \le \bar{x} + z_{\alpha/2}\frac{\sigma}{\sqrt{n}}\right) = 1 - \alpha
+\begin{aligned}
+& P\left(-z_{\alpha/2} \le \frac{(\bar{x} - \mu)\sqrt{n}}{\sigma} \le z_{\alpha/2}\right) = 1 - \alpha \\
+\Longrightarrow \quad & P\left(\bar{x} - z_{\alpha/2}\frac{\sigma}{\sqrt{n}} \le \mu \le \bar{x} + z_{\alpha/2}\frac{\sigma}{\sqrt{n}}\right) = 1 - \alpha
+\end{aligned}
 $$
 
 - So a $(1 - \alpha)100\%$ CI for $\mu$ is $\bar{x} \pm z_{\alpha/2} \frac{\sigma}{\sqrt{n}}$: the **point estimate** $\bar{x}$, plus or minus the **margin of error**, which is the **critical value** $z_{\alpha/2}$ times the **standard error** $\sigma/\sqrt{n}$. (Very important.)

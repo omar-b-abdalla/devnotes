@@ -56,13 +56,17 @@ Two ways to estimate $\theta$:
 
 **Method of moments estimator (MoM)**: the value $\hat\theta_n$ that solves the $k$ equations
 
-$$\alpha_j(\hat\theta_n) = \hat\alpha_j, \qquad j = 1, \dots, k.$$
+$$
+\alpha_j(\hat\theta_n) = \hat\alpha_j, \qquad j = 1, \dots, k.
+$$
 
 In words: choose the parameters so that the model's first $k$ moments match the data's.
 
 **Example (Gamma, scale convention).** For Gamma($\alpha, \beta$), $E(X) = \alpha\beta$ and $V(X) = \alpha\beta^2$. Matching the mean and the variance (equivalent to matching the first two moments):
 
-$$\alpha\beta = \bar X, \qquad \alpha\beta^2 = \hat\sigma^2, \qquad \hat\sigma^2 = \frac1n\sum_i (X_i - \bar X)^2.$$
+$$
+\alpha\beta = \bar X, \qquad \alpha\beta^2 = \hat\sigma^2, \qquad \hat\sigma^2 = \frac1n\sum_i (X_i - \bar X)^2.
+$$
 
 Divide the second by the first: $\hat\beta = \hat\sigma^2/\bar X$. Then $\hat\alpha = \bar X/\hat\beta = \bar X^2/\hat\sigma^2$.
 
@@ -76,7 +80,9 @@ If a sample has $\bar X = 4$ and $\hat\sigma^2 = 8$, then $\hat\beta = 2$ and $\
 
 **Likelihood function**: for observed data $x_1, \dots, x_n$,
 
-$$\mathcal{L}_n(\theta) = \prod_{i=1}^n f(x_i; \theta).$$
+$$
+\mathcal{L}_n(\theta) = \prod_{i=1}^n f(x_i; \theta).
+$$
 
 This is the joint density of the data, but read as a function of $\theta$ with the data held fixed. It is **not** a density in $\theta$, and it need not integrate to 1.
 
@@ -103,19 +109,27 @@ Step 5 is the one people skip. It matters whenever the support depends on $\thet
 
 **Poisson($\lambda$).** Server errors per hour: $3, 1, 4, 2$.
 
-$$\ell_n(\lambda) = \sum_i \big(x_i\log\lambda - \lambda - \log x_i!\big) = \Big(\sum_i x_i\Big)\log\lambda - n\lambda + \text{const}.$$
+$$
+\ell_n(\lambda) = \sum_i \big(x_i\log\lambda - \lambda - \log x_i!\big) = \Big(\sum_i x_i\Big)\log\lambda - n\lambda + \text{const}.
+$$
 
-$$\ell_n'(\lambda) = \frac{\sum_i x_i}{\lambda} - n = 0 \;\Longrightarrow\; \hat\lambda = \bar X.$$
+$$
+\ell_n'(\lambda) = \frac{\sum_i x_i}{\lambda} - n = 0 \;\Longrightarrow\; \hat\lambda = \bar X.
+$$
 
 $\ell_n''(\lambda) = -\sum x_i/\lambda^2 \lt 0$, so it is a maximum. Here $\hat\lambda = 10/4 = 2.5$.
 
 **Exponential($\beta$), scale convention.**
 
-$$\ell_n(\beta) = -n\log\beta - \frac{\sum_i x_i}{\beta}, \qquad \ell_n'(\beta) = -\frac{n}{\beta} + \frac{\sum_i x_i}{\beta^2} = 0 \;\Longrightarrow\; \hat\beta = \bar X.$$
+$$
+\ell_n(\beta) = -n\log\beta - \frac{\sum_i x_i}{\beta}, \qquad \ell_n'(\beta) = -\frac{n}{\beta} + \frac{\sum_i x_i}{\beta^2} = 0 \;\Longrightarrow\; \hat\beta = \bar X.
+$$
 
 **Normal($\mu, \sigma^2$).** Setting both partial derivatives to zero gives
 
-$$\hat\mu = \bar X, \qquad \hat\sigma^2 = \frac{1}{n}\sum_i (X_i - \bar X)^2.$$
+$$
+\hat\mu = \bar X, \qquad \hat\sigma^2 = \frac{1}{n}\sum_i (X_i - \bar X)^2.
+$$
 
 The MLE of the variance divides by $n$. It is biased, as in Chapter 5.
 
@@ -123,11 +137,15 @@ The MLE of the variance divides by $n$. It is biased, as in Chapter 5.
 
 **Uniform(0, $\theta$).** The density is $1/\theta$ on $[0, \theta]$. Every observation must lie below $\theta$, so
 
-$$\mathcal{L}_n(\theta) = \begin{cases} \theta^{-n} & \theta \ge x_{(n)} \\ 0 & \theta \lt x_{(n)} \end{cases}$$
+$$
+\mathcal{L}_n(\theta) = \begin{cases} \theta^{-n} & \theta \ge x_{(n)} \\ 0 & \theta \lt x_{(n)} \end{cases}
+$$
 
 where $x_{(n)} = \max_i x_i$. Setting a derivative to zero gives $-n\theta^{-n-1} = 0$, which has no solution. Look at the graph instead: the likelihood is 0 up to $x_{(n)}$, jumps up there, then decreases. So
 
-$$\hat\theta = X_{(n)}.$$
+$$
+\hat\theta = X_{(n)}.
+$$
 
 ![Likelihood that is zero up to the largest observation, jumps there, and then decreases](figures/uniform-likelihood.svg)
 
@@ -156,7 +174,9 @@ Under regularity, $E_\theta\big(s(X; \theta)\big) = 0$: at the true $\theta$, th
 
 **Fisher information**:
 
-$$I(\theta) = V_\theta\big(s(X; \theta)\big) = -E_\theta\Big(\frac{\partial^2}{\partial\theta^2}\log f(X; \theta)\Big).$$
+$$
+I(\theta) = V_\theta\big(s(X; \theta)\big) = -E_\theta\Big(\frac{\partial^2}{\partial\theta^2}\log f(X; \theta)\Big).
+$$
 
 For $n$ IID observations, $I_n(\theta) = n\,I(\theta)$.
 
@@ -168,7 +188,9 @@ For $n$ IID observations, $I_n(\theta) = n\,I(\theta)$.
 
 **Example (Poisson).** $\log f(x; \lambda) = x\log\lambda - \lambda - \log x!$, so
 
-$$\frac{\partial^2}{\partial\lambda^2}\log f = -\frac{x}{\lambda^2}, \qquad I(\lambda) = \frac{E(X)}{\lambda^2} = \frac{1}{\lambda}.$$
+$$
+\frac{\partial^2}{\partial\lambda^2}\log f = -\frac{x}{\lambda^2}, \qquad I(\lambda) = \frac{E(X)}{\lambda^2} = \frac{1}{\lambda}.
+$$
 
 **Example (Bernoulli).** $I(p) = \dfrac{1}{p(1-p)}$. Information is lowest at $p = 1/2$, where outcomes are least predictable.
 
@@ -176,15 +198,21 @@ $$\frac{\partial^2}{\partial\lambda^2}\log f = -\frac{x}{\lambda^2}, \qquad I(\l
 
 **Theorem.** Under regularity,
 
-$$\frac{\hat\theta_n - \theta}{\text{se}} \rightsquigarrow N(0, 1), \qquad \text{se} = \sqrt{\frac{1}{I_n(\theta)}}.$$
+$$
+\frac{\hat\theta_n - \theta}{\text{se}} \rightsquigarrow N(0, 1), \qquad \text{se} = \sqrt{\frac{1}{I_n(\theta)}}.
+$$
 
 The same holds with the estimated $\widehat{\text{se}} = \sqrt{1/I_n(\hat\theta_n)}$. So an approximate $1 - \alpha$ confidence interval is
 
-$$\hat\theta_n \pm z_{\alpha/2}\,\widehat{\text{se}}.$$
+$$
+\hat\theta_n \pm z_{\alpha/2}\,\widehat{\text{se}}.
+$$
 
 **Example (Poisson, continued).** $\widehat{\text{se}} = \sqrt{\hat\lambda/n} = \sqrt{2.5/4} \approx 0.791$. The 95% interval is
 
-$$2.5 \pm 1.96 \times 0.791 \approx (0.95,\; 4.05).$$
+$$
+2.5 \pm 1.96 \times 0.791 \approx (0.95,\; 4.05).
+$$
 
 With only 4 observations, "large sample" is a stretch. Treat this interval as rough.
 
@@ -196,11 +224,15 @@ With only 4 observations, "large sample" is a stretch. Treat this interval as ro
 
 Often we want $\tau = g(\theta)$, not $\theta$ itself. Equivariance gives the estimate $\hat\tau = g(\hat\theta_n)$. The delta method gives its standard error:
 
-$$\widehat{\text{se}}(\hat\tau) = |g'(\hat\theta_n)|\;\widehat{\text{se}}(\hat\theta_n), \qquad g'(\theta) \ne 0.$$
+$$
+\widehat{\text{se}}(\hat\tau) = |g'(\hat\theta_n)|\;\widehat{\text{se}}(\hat\theta_n), \qquad g'(\theta) \ne 0.
+$$
 
 **Example.** The probability of a quiet hour, $\tau = e^{-\lambda}$, from the Poisson data. $g'(\lambda) = -e^{-\lambda}$, so
 
-$$\widehat{\text{se}}(\hat\tau) = e^{-2.5} \times 0.791 \approx 0.082 \times 0.791 \approx 0.065.$$
+$$
+\widehat{\text{se}}(\hat\tau) = e^{-2.5} \times 0.791 \approx 0.082 \times 0.791 \approx 0.065.
+$$
 
 ---
 
@@ -210,27 +242,37 @@ For $\theta = (\theta_1, \dots, \theta_k)$ the MLE solves $\partial\ell_n/\parti
 
 **Fisher information matrix**: the $k \times k$ matrix
 
-$$I_n(\theta) = -\Big[E_\theta\Big(\frac{\partial^2\ell_n}{\partial\theta_j\,\partial\theta_m}\Big)\Big]_{j,m}.$$
+$$
+I_n(\theta) = -\Big[E_\theta\Big(\frac{\partial^2\ell_n}{\partial\theta_j\,\partial\theta_m}\Big)\Big]_{j,m}.
+$$
 
 Let $J_n = I_n^{-1}$. Then, approximately,
 
-$$\hat\theta_n \approx N(\theta, J_n).$$
+$$
+\hat\theta_n \approx N(\theta, J_n).
+$$
 
 The standard error of $\hat\theta_j$ is $\sqrt{J_n(j, j)}$, the square root of the $j$-th diagonal entry of the **inverse**. (Not 1 over the diagonal of $I_n$, unless $I_n$ is diagonal.)
 
 **Example (Normal).** For one observation with $\theta = (\mu, \sigma^2)$,
 
-$$I(\mu, \sigma^2) = \begin{pmatrix} 1/\sigma^2 & 0 \\ 0 & 1/(2\sigma^4) \end{pmatrix}.$$
+$$
+I(\mu, \sigma^2) = \begin{pmatrix} 1/\sigma^2 & 0 \\ 0 & 1/(2\sigma^4) \end{pmatrix}.
+$$
 
 So $\text{se}(\hat\mu) = \sigma/\sqrt n$ and $\text{se}(\hat\sigma^2) = \sigma^2\sqrt{2/n}$. The zero off-diagonal says the two estimates are asymptotically uncorrelated.
 
 **Multiparameter delta method.** For $\tau = g(\theta)$ with gradient $\nabla g$,
 
-$$\widehat{\text{se}}(\hat\tau) = \sqrt{(\widehat{\nabla g})^\top\,\hat J_n\,(\widehat{\nabla g})}.$$
+$$
+\widehat{\text{se}}(\hat\tau) = \sqrt{(\widehat{\nabla g})^\top\,\hat J_n\,(\widehat{\nabla g})}.
+$$
 
 **Example (a Normal percentile).** The 95th percentile of $N(\mu, \sigma^2)$ is $\tau = \mu + z\sigma$ with $z \approx 1.645$. Write it as $g(\mu, \sigma^2) = \mu + z\sqrt{\sigma^2}$, so $\nabla g = (1,\; z/(2\sigma))$. Then
 
-$$V(\hat\tau) \approx \frac{\sigma^2}{n} + \frac{z^2}{4\sigma^2}\cdot\frac{2\sigma^4}{n} = \frac{\sigma^2}{n}\Big(1 + \frac{z^2}{2}\Big).$$
+$$
+V(\hat\tau) \approx \frac{\sigma^2}{n} + \frac{z^2}{4\sigma^2}\cdot\frac{2\sigma^4}{n} = \frac{\sigma^2}{n}\Big(1 + \frac{z^2}{2}\Big).
+$$
 
 With $\hat\sigma = 2$ and $n = 50$: $\widehat{\text{se}} = 2\sqrt{(1 + 1.353)/50} \approx 0.43$.
 
@@ -242,11 +284,15 @@ For Uniform(0, $\theta$) the support depends on $\theta$, so the regularity cond
 
 **Its limiting distribution.** For $t \gt 0$ and $n \gt t$,
 
-$$P\Big(\frac{n(\theta - X_{(n)})}{\theta} \gt t\Big) = P\Big(X_{(n)} \lt \theta\big(1 - \tfrac{t}{n}\big)\Big) = \Big(1 - \frac{t}{n}\Big)^n \to e^{-t}.$$
+$$
+P\Big(\frac{n(\theta - X_{(n)})}{\theta} \gt t\Big) = P\Big(X_{(n)} \lt \theta\big(1 - \tfrac{t}{n}\big)\Big) = \Big(1 - \frac{t}{n}\Big)^n \to e^{-t}.
+$$
 
 The first step rearranges the inequality. The second uses the max CDF $(x/\theta)^n$ from Chapter 2. The limit is the Exponential(1) tail. So
 
-$$\frac{n(\theta - X_{(n)})}{\theta} \rightsquigarrow \text{Exponential}(1).$$
+$$
+\frac{n(\theta - X_{(n)})}{\theta} \rightsquigarrow \text{Exponential}(1).
+$$
 
 What is different:
 
@@ -260,7 +306,9 @@ What is different:
 
 If two estimators satisfy $\sqrt n(T_n - \theta) \rightsquigarrow N(0, t^2)$ and $\sqrt n(U_n - \theta) \rightsquigarrow N(0, u^2)$, the **asymptotic relative efficiency** of $U$ to $T$ is
 
-$$\text{ARE}(U, T) = \frac{t^2}{u^2}.$$
+$$
+\text{ARE}(U, T) = \frac{t^2}{u^2}.
+$$
 
 Read it as: $U$ needs about $1/\text{ARE}$ times as much data as $T$ to be equally precise.
 

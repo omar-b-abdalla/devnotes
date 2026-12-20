@@ -166,7 +166,7 @@ $$
 \theta \leftarrow \theta + \alpha\Big[R_t + \gamma\max_{a'}\theta^\top x(S_{t+1},a') - \theta^\top x(S_t,A_t)\Big]\,x(S_t,A_t).
 $$
 
-- Act ε-greedily w.r.t. $q_\theta$ as before.
+- Act $\varepsilon$-greedily w.r.t. $q_\theta$ as before.
 - **Warning**: unlike the tabular version, this **is not guaranteed to converge**, and can diverge. Next section.
 
 ---

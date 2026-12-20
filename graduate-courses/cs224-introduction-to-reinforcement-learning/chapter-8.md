@@ -138,10 +138,10 @@ $$
 
 - The name comes from the five quantities used: $(S_t, A_t, R_t, S_{t+1}, A_{t+1})$.
 - **Algorithm (SARSA)**:
-  1. In $S_t$, pick $A_t$ ε-greedily w.r.t. $q$.
-  2. Observe $R_t$, $S_{t+1}$; pick $A_{t+1}$ ε-greedily w.r.t. $q$.
+  1. In $S_t$, pick $A_t$ $\varepsilon$-greedily w.r.t. $q$.
+  2. Observe $R_t$, $S_{t+1}$; pick $A_{t+1}$ $\varepsilon$-greedily w.r.t. $q$.
   3. Update $q(S_t, A_t)$ as above. Move on with $A_{t+1}$ (it **is** the next action taken).
-- **On-policy**: it evaluates the very ε-greedy policy it follows, so it learns the values of "acting with exploration". Combined with greedy improvement, it is GPI with one-step sampled evaluation.
+- **On-policy**: it evaluates the very $\varepsilon$-greedy policy it follows, so it learns the values of "acting with exploration". Combined with greedy improvement, it is GPI with one-step sampled evaluation.
 - **Expected SARSA** [K]: replace $q(S_{t+1}, A_{t+1})$ by its average under the policy, $\sum_a\pi(a\mid S_{t+1})q(S_{t+1},a)$. Same mean, less variance.
 
 ---
@@ -166,7 +166,7 @@ q(S_t, A_t) \leftarrow q(S_t, A_t) + \alpha_t\Big[R_t + \gamma\max_{a'}q(S_{t+1}
 $$
 
 - **The target has the right mean**: if $q = q^\star$, then $\mathbb{E}[R_t + \gamma\max_{a'}q^\star(S_{t+1},a') \mid S_t = s, A_t = a]$ equals the right-hand side of the optimality equation, which is $q^\star(s,a)$. It is a sampled version of value iteration on $q$.
-- **Off-policy**: the target uses the greedy next action **whatever action is actually taken next**. So the behaviour policy can explore freely (ε-greedy, random, even a human), while $q$ learns about the greedy policy.
+- **Off-policy**: the target uses the greedy next action **whatever action is actually taken next**. So the behaviour policy can explore freely ($\varepsilon$-greedy, random, even a human), while $q$ learns about the greedy policy.
 - **Convergence (tabular)**: $q \to q^\star$ if every state–action pair is updated infinitely often with suitable step sizes (Watkins & Dayan, 1992).
 - **History**: Q-learning was introduced in Chris Watkins' 1989 PhD thesis.
 
@@ -185,14 +185,14 @@ Already, the greedy policy reads "Study in F, Rest in T" ($q(T,R) = 0.45 > 0 = q
 
 ## 8.6 SARSA vs Q-Learning
 
-- **Cliff path**: a grid where the shortest route from start to goal runs along the edge of a cliff; stepping off costs $-100$ and sends you back to the start; every step costs $-1$. The agent explores with a fixed ε.
+- **Cliff path**: a grid where the shortest route from start to goal runs along the edge of a cliff; stepping off costs $-100$ and sends you back to the start; every step costs $-1$. The agent explores with a fixed $\varepsilon$.
   - **Q-learning** learns the values of the greedy policy, so it learns the edge route (optimal **if you never explore**). While it is still exploring, random steps sometimes throw it off the cliff, so its **reward during learning** is worse.
-  - **SARSA** learns the values of the ε-greedy policy it actually follows, so it learns a safer route away from the edge, and earns more while exploring.
-  - If ε → 0, both converge to the optimal route.
+  - **SARSA** learns the values of the $\varepsilon$-greedy policy it actually follows, so it learns a safer route away from the edge, and earns more while exploring.
+  - If $\varepsilon \to 0$, both converge to the optimal route.
 
 ![A 4 by 12 grid with a cliff along the bottom and the routes learned by SARSA and Q-learning, and their reward per episode](figures/cliff-walk.svg)
 
-*Simulated: ε = 0.1, α = 0.5, γ = 1, averaged over 30 runs of 500 episodes. Q-learning's route is shorter, but with exploration switched on it falls off more often, so it earns less per episode.*
+*Simulated: $\varepsilon = 0.1$, $\alpha = 0.5$, $\gamma = 1$, averaged over 30 runs of 500 episodes. Q-learning's route is shorter, but with exploration switched on it falls off more often, so it earns less per episode.*
 - **Which to use**: Q-learning when you care about the final greedy policy and exploration mistakes are cheap (simulation). SARSA when mistakes during learning are costly.
 - **The GPI spectrum**: Monte Carlo control, SARSA and Q-learning all alternate evaluation and improvement. They differ in how much they sample (whole episode vs one step) and in which policy they evaluate (behaviour vs greedy).
 
@@ -201,7 +201,7 @@ Already, the greedy policy reads "Study in F, Rest in T" ($q(T,R) = 0.45 > 0 = q
 ## 8.7 Dyna: Learning a Model and Replaying It
 
 - **Problem**: in one-step TD and Q-learning, reward information travels **backward one step per visit**. In a long corridor with a reward at the end, it takes many episodes before the start state learns anything.
-- **Idea**: every real transition $(s, a, r, s')$ is also stored in a **model** (for a deterministic world, a table "from $(s,a)$ you get $r$ and $s'$"). Between real steps, **replay** transitions from the model as extra training data.
+- **Idea**: every real transition $(s, a, r, s')$ is also stored in a **model** (for a deterministic world, a table "from $(s,a)$ you get $r$ and $s'$”). Between real steps, **replay** transitions from the model as extra training data.
 - **Algorithm (Dyna-Q)**, after each real step:
   1. **Direct RL**: Q-learning update on the real transition.
   2. **Model learning**: record $(s,a) \mapsto (r, s')$.
@@ -214,7 +214,7 @@ Already, the greedy policy reads "Study in F, Rest in T" ($q(T,R) = 0.45 > 0 = q
 
 ## 8.8 Exploration Schedules
 
-- **ε-greedy with decay**: start with large ε (lots of exploration) and decay it, e.g. linearly from 1 to 0.05 over the first part of training, or as $\varepsilon_t = c/t$.
+- **$\varepsilon$-greedy with decay**: start with large $\varepsilon$ (lots of exploration) and decay it, e.g. linearly from 1 to 0.05 over the first part of training, or as $\varepsilon_t = c/t$.
 - **Optimistic initial values**: initialize $q$ high (above any achievable return). Every tried action then looks disappointing, which pushes the agent to try the others. Simple and effective in tabular problems; it fades out on its own.
 - **Softmax (Boltzmann) exploration**: choose $a$ with probability $\propto e^{q(s,a)/\tau}$. Better-looking actions are tried more often, and a temperature $\tau$ controls how random the choice is.
 - **Optimism with confidence bonuses** (UCB) is the principled version; it is developed in Chapter 15.
@@ -232,7 +232,7 @@ Already, the greedy policy reads "Study in F, Rest in T" ($q(T,R) = 0.45 > 0 = q
 
 ## Key Takeaways
 
-- Incremental form: **estimate ← estimate + α (target − estimate)**. $1/n$ gives the exact mean; constant α tracks drifting targets.
+- Incremental form: **estimate ← estimate + $\alpha$ (target − estimate)**. $1/n$ gives the exact mean; constant $\alpha$ tracks drifting targets.
 - **TD(0)**: target $R_t + \gamma v(S_{t+1})$. Its expectation is $T_\pi v$: a sampled policy-evaluation step. Biased while $v$ is wrong, but low variance, and it updates every step.
 - **SARSA** (on-policy): target $R_t + \gamma q(S_{t+1}, A_{t+1})$.
 - **Q-learning** (off-policy): target $R_t + \gamma\max_{a'}q(S_{t+1}, a')$, a sampled version of value iteration on $q^\star$.

@@ -91,7 +91,7 @@ In **discrete time dynamical systems**, the time is divided into discrete time i
 
 - Pulling out a final term from a summation is often useful.
 - Change of variables in summations is also a technique to know.
-- (New Lower Limit -> New Upper Limit -> Replace variable)
+- (New Lower Limit → New Upper Limit → Replace variable)
 
 --
 
@@ -101,7 +101,7 @@ $$
 \sum_{k=0}^{n-1} (a + kd) = an + \frac{d(n-1)n}{2}
 $$
 
-(Each of the $n$ terms has an $a$, and the $d$'s add up to $d(0 + 1 + \ldots + (n-1)) = d\frac{(n-1)n}{2}$.)
+(Each of the $n$ terms has an $a$, and the $d$'s add up to $d\big(0 + 1 + \cdots + (n-1)\big) = d\frac{(n-1)n}{2}$.)
 
 --
 

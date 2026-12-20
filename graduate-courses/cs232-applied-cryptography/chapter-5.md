@@ -274,7 +274,7 @@ To sign `10`, reveal $x_{1,1}$ and $x_{2,0}$. The verifier checks $H(x_{1,1}) = 
 
 ## Key takeaways
 
-- Hash properties: **preimage ⊂ second-preimage ⊂ collision** resistance (strength increasing).
+- Hash properties: **preimage $\subset$ second-preimage $\subset$ collision** resistance (strength increasing).
 - **Birthday bound**: collisions after about $2^{n/2}$ tries, so use 256-bit hashes.
 - **Merkle–Damgård** preserves collision resistance but allows **length extension**, so never MAC as $H(k \,\|\, m)$.
 - **HMAC** = hash with an inner key, then hash again with an outer key.

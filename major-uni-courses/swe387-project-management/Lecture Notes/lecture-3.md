@@ -383,25 +383,22 @@ approach to project management. After a project is approved, senior
 managers often meet to perform several pre-initiating activities, and
 then the team works together to perform the following as part of
 initiating:
-    Identifying stakeholders
-    Creating the project charter
-    Creating an assumptions log
-    Holding a kick-off meeting
+
+- Identifying stakeholders
+- Creating the project charter
+- Creating an assumptions log
+- Holding a kick-off meeting
 
 Global Construction’s Human Capital project demonstrates
 the process of initiating a project using a hybrid approach to project
 management. After a project is approved, senior managers often
 meet to perform several pre-initiating activities, and then the team
 works together to perform the following as part of initiating:
-    Creating a project charter, stakeholder register, stakeholder
-    analysis, and holding a kick-off meeting (as done in a
-    predictive approach)
 
-    Creating the initial product backlog
-    Estimating the implementation effort by sizing the product
-    backlog items
-
-    Creating a high-level product release plan
+- Creating a project charter, stakeholder register, stakeholder analysis, and holding a kick-off meeting (as done in a predictive approach)
+- Creating the initial product backlog
+- Estimating the implementation effort by sizing the product backlog items
+- Creating a high-level product release plan
 
 Descriptions of how each of these activities were accomplished and
 samples of related outputs are described in the chapter.

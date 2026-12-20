@@ -176,24 +176,24 @@ Each bucket has a **local depth** $\ell \le g$: the number of last bits that all
 
 Buckets hold 2 entries, and $h(k) = k$ (we look at the binary digits). Start with global depth 1:
 
-- directory `0` → bucket A = {4, 10}, local depth 1 (4 = 100₂ and 10 = 1010₂ both end in 0)
+- directory `0` → bucket A = {4, 10}, local depth 1 ($4 = 100_2$ and $10 = 1010_2$ both end in 0)
 - directory `1` → bucket B = {1}, local depth 1
 
-**Insert 6** (110₂, ends in 0): bucket A is full and its local depth equals the global depth, so the directory doubles to global depth 2. A splits on the last two bits:
+**Insert 6** ($110_2$, ends in 0): bucket A is full and its local depth equals the global depth, so the directory doubles to global depth 2. A splits on the last two bits:
 
 | directory | bucket | keys | local depth |
 |-----------|--------|------|------------:|
 | 00 | A  | {4}     | 2 |
 | 01 | B  | {1}     | 1 |
-| 10 | A′ | {10, 6} | 2 |
+| 10 | $A'$ | {10, 6} | 2 |
 | 11 | B  | {1}     | 1 |
 
 B was not split, so entries 01 and 11 both point to it.
 
-**Insert 14** (1110₂, ends in 10): A′ is full with local depth 2 = global depth, so the directory doubles again to 8 entries. A′ splits on the last three bits: 10 = 1010₂ ends in 010, while 6 = 110₂ and 14 = 1110₂ end in 110.
+**Insert 14** ($1110_2$, ends in 10): $A'$ is full with local depth 2 = global depth, so the directory doubles again to 8 entries. $A'$ splits on the last three bits: $10 = 1010_2$ ends in 010, while $6 = 110_2$ and $14 = 1110_2$ end in 110.
 
-- `010` → A′ = {10}, local depth 3
-- `110` → A″ = {6, 14}, local depth 3
+- `010` → $A'$ = {10}, local depth 3
+- `110` → $A''$ = {6, 14}, local depth 3
 - A (local depth 2) is shared by `000` and `100`, and B (local depth 1) by the four entries ending in 1.
 
 A lookup is always: one directory access (usually in memory) plus one bucket page.

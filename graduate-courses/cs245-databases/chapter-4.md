@@ -224,7 +224,7 @@ Dimensions route (r), day (d) and fare class (f), with view sizes in rows:
 |------|----:|---:|---:|---:|--:|--:|--:|--:|
 | size | 1,000,000 | 500,000 | 20,000 | 300,000 | 5,000 | 3,650 | 5 | 1 |
 
-Start with $S = \lbrace rdf \rbrace$, so every query costs 1,000,000 and the total is 8,000,000.
+Start with $S = \lbrace \text{rdf} \rbrace$, so every query costs 1,000,000 and the total is 8,000,000.
 
 **Round 1.** The benefit of `rf`: it can answer rf, r, f and ∅, and each saves $1{,}000{,}000 - 20{,}000 = 980{,}000$, so
 

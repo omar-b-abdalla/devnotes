@@ -128,8 +128,8 @@ Logically, the roadmap comes before the Gantt Chart.
 
 ### Focusing on competitive strategy and broad organizational needs
 
-    Competitive strategies, like cost or focus
-    Broad org needs: Three important criteria (need, funding, and will)
+- Competitive strategies, like cost or focus
+- Broad org needs: Three important criteria (need, funding, and will)
 
 ### Performing net present value analysis or other financial projections
 
@@ -155,7 +155,7 @@ To calculate it:
      2. Determine discount rate (rate used in discounting future cash flows) / aka capitalization rate or opportunity cost
      3. Calculate NPV. In excel, npv(discount rate, range of cash flows).
 
-$NPV = \sum_{t=0}^{n} \frac{A_t}{(1 + r)^t}$,
+$\text{NPV} = \sum_{t=0}^{n} \frac{A_t}{(1 + r)^t}$,
 where $t$ equals the year, $n$ is last year of cash flow, $A_t$ amount of cash flow in year $t$, and $r$ is discount rate.
 The fraction $\frac{1}{(1+r)^t}$ is called discount factor.
 

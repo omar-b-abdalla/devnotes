@@ -36,7 +36,7 @@ status: "published"
 - Probability of 0 means the event is impossible to occur, while 1 means the event is certain to occur.
 - **Random Experiment**: a process of obtaining outcomes for uncertain events, might lead to different results even though it is repeated in exactly the same way every time (measuring the current in a thin copper wire).
 - Our goal is to understand, quantify, model the types of variations (randomness) that we encounter while doing an experiment. We then can make informed judgments from the results that are not invalidated by the variation.
-- **Sample Space**: the set of all possible outcomes. ($S$ or $\omega$)
+- **Sample Space**: the set of all possible outcomes. ($S$ or $\Omega$)
 - **Elementary Events** OR **Sample Points** are the individual elements in the sample space.
 - **Events** are possible outcomes from simple experiments that are a subset of the sample space.
 - **Joint Events** are events that have two or more characteristics.
@@ -46,10 +46,10 @@ status: "published"
 - In general, there are 2 types of sample spaces:
   - Discrete sample space: 
     - the values are countable even if infinite
-    - e.g.: number of sand grains, $S = \{HH, HT, TH, TT\}$
+    - e.g.: number of sand grains, $S = \{\text{HH}, \text{HT}, \text{TH}, \text{TT}\}$
   - Continuous sample space:
     - the values are uncountable (interval)
-    - e.g.: $S = \{x | x <= 4 \}$
+    - e.g.: $S = \{x \mid x \le 4\}$
 - You can represent a sample space graphically as a tree diagram.
 
 - e.g. three messages, each either on time (O) or late (L). Each message splits every branch in two, so the tree ends in $2^3 = 8$ outcomes:
@@ -81,9 +81,9 @@ flowchart LR
 #### Concepts
 
 1. Mutually Exclusive Events
-   - cannot occur together ($A \cap B = \phi$) or ($P(A \cap B) = 0$)
+   - cannot occur together ($A \cap B = \emptyset$) or ($P(A \cap B) = 0$)
 2. Collectively Exhaustive Events
-   - contain the whole sample space ($A \cup B = \omega$) or ($P(A \cup B) = 1$)
+   - contain the whole sample space ($A \cup B = \Omega$) or ($P(A \cup B) = 1$)
 3. Independent and Dependent Events
    - independent: occurrence of one does not affect the other
    - dependent: occurrence of one affects the other
@@ -115,14 +115,12 @@ In this chapter, we introduce probability for discrete sample spaces.
 
 1. Rules for Possible Values & Sum
 
-   a. **Axiom 1** Individual Values:
-      $0 <= P(e_i) <= 1$, for any event $e_i$
-   b. **Axiom 2** Sum of All
-      $\sum_{i=1}^{k} P(e_i) = 1$, $k$ is number of elementary events and $e_i$ is $i^{th}$ elementary event.
+   - **Axiom 1** (individual values): $0 \le P(e_i) \le 1$ for any event $e_i$.
+   - **Axiom 2** (sum of all): $\sum_{i=1}^{k} P(e_i) = 1$, where $k$ is the number of elementary events and $e_i$ is the $i$-th elementary event.
 
 2. Addition Rules for Elementary Events
 
-   If $A = {e_1, e_2, \ldots, e_m}$, then $P(A) = P(e_1) + P(e_2) + \ldots + P(e_m)$
+   If $A = \{e_1, e_2, \ldots, e_m\}$, then $P(A) = P(e_1) + P(e_2) + \cdots + P(e_m)$
 
 3. Complement Rule
 
@@ -136,18 +134,30 @@ In this chapter, we introduce probability for discrete sample spaces.
 
 5. De Morgan's Law
 
-   $P(A' \cap B') = P(A \cup B)' = 1 - P(A \cup B)$
-   $P(A' \cup B') = P(A \cap B)' = 1 - P(A \cap B)$
+   $$
+   \begin{gathered}
+   P(A' \cap B') = P(A \cup B)' = 1 - P(A \cup B) \\
+   P(A' \cup B') = P(A \cap B)' = 1 - P(A \cap B)
+   \end{gathered}
+   $$
 
 6. Difference Rules
 
-   $P(A \cap B') = P(A) - P(A \cap B)$
-   $P(A' \cap B) = P(B) - P(A \cap B)$
+   $$
+   \begin{gathered}
+   P(A \cap B') = P(A) - P(A \cap B) \\
+   P(A' \cap B) = P(B) - P(A \cap B)
+   \end{gathered}
+   $$
 
 7. Conditional Probability
 
-   $P(A \mid B) = \frac{P(A \cap B)}{P(B)}$
-   $P(B \mid A) = \frac{P(A \cap B)}{P(A)}$
+   $$
+   \begin{gathered}
+   P(A \mid B) = \frac{P(A \cap B)}{P(B)} \\
+   P(B \mid A) = \frac{P(A \cap B)}{P(A)}
+   \end{gathered}
+   $$
 
 8. Multiplication Rule
 
@@ -156,7 +166,11 @@ In this chapter, we introduce probability for discrete sample spaces.
 9. Independent Events
 
    The events are independent if and only if their intersection's probability is the product of their individual probabilities.
-   $P(A \cap B) = P(A) P(B)$
+
+   $$
+   P(A \cap B) = P(A) P(B)
+   $$
+
    Note that conditional probability formula could be used to prove independence.
 
 10. Addition Rule for Mutually Exclusive Events (**Axiom 3**)
@@ -165,34 +179,46 @@ In this chapter, we introduce probability for discrete sample spaces.
 
 11. If $A$ and $B$ are independent then the following are also independent
 
-   $\bar{A}$ and $B$
-   $\bar{B}$ and $A$
-   $\bar{A}$ and $\bar{B}$
+   - $\bar{A}$ and $B$
+   - $\bar{B}$ and $A$
+   - $\bar{A}$ and $\bar{B}$
 
 12. If A, B, and C are three events, then
 
-   $P(A \cup B \cup C)$
-   $= P(A) + P(B) + P(C) - P(A \cap B) - P(A \cap C) - P(B \cap C) + P(A \cap B \cap C)$
+   $$
+   \begin{aligned}
+   P(A \cup B \cup C) &= P(A) + P(B) + P(C) \\
+   &\quad - P(A \cap B) - P(A \cap C) - P(B \cap C) + P(A \cap B \cap C)
+   \end{aligned}
+   $$
 
 13. If $E_1, E_2, \ldots E_k$ are mutually exclusive events, then
 
-   $P(E_1 \cup E_2 \cup \ldots \cup E_k) = P(E_1) + P(E_2) + \dots + P(E_k) = \sum_{i=1}^k P(E_i)$
+   $$
+   P(E_1 \cup E_2 \cup \cdots \cup E_k) = P(E_1) + P(E_2) + \cdots + P(E_k) = \sum_{i=1}^k P(E_i)
+   $$
 
 14. If $E_1, E_2, \ldots E_k$ are independent events, then
 
-   $P(E_1 \cap E_2 \cap \ldots \cap E_k) = P(E_1) P(E_2) \dots P(E_k) = \prod_{i=1}^k P(E_i)$
+   $$
+   P(E_1 \cap E_2 \cap \cdots \cap E_k) = P(E_1)\, P(E_2) \cdots P(E_k) = \prod_{i=1}^k P(E_i)
+   $$
 
 15. Marginal/ Total Probability for multiple events
 
-   $P(B)$
-   $= P(B \cap E_1) + P(B \cap E_2) + \ldots + P(B \cap E_k)$
-   $= P(B | E_1) P(E_1) + P(B | E_2) P(E_2) + \ldots + P(B | E_k) P(E_k)$
-   $= \sum_{i=1}^{k} P(B | E_i) P(E_i)$
+   $$
+   \begin{aligned}
+   P(B) &= P(B \cap E_1) + P(B \cap E_2) + \cdots + P(B \cap E_k) \\
+   &= P(B \mid E_1) P(E_1) + P(B \mid E_2) P(E_2) + \cdots + P(B \mid E_k) P(E_k) \\
+   &= \sum_{i=1}^{k} P(B \mid E_i) P(E_i)
+   \end{aligned}
+   $$
+
    where $E_1, E_2, \ldots E_k$ are mutually exclusive and collectively exhaustive (partitions)
 
 16. Total Probability Rule (for 2 events)
 
-   $P(B) = P(B \cap A) + P(B \cap A') = P(B | A) P(A) + P(B | A') P(A')$
+   $P(B) = P(B \cap A) + P(B \cap A') = P(B \mid A) P(A) + P(B \mid A') P(A')$
 
 The probability of only one is the union minus the intersection (XOR).
 
@@ -204,21 +230,24 @@ If the question does not mention the selection type, then assume it is without r
 
 Two events are **independent** if any of the following is true:
 
-   1. $P(A | B) = P(A)$
-   2. $P(B | A) = P(B)$
+   1. $P(A \mid B) = P(A)$
+   2. $P(B \mid A) = P(B)$
    3. $P(A \cap B) = P(A) P(B)$
 
 ## 2.7 Bayes' Theorem
 
 It is used to revise previously calculated probabilities based on new information.
 Assume that a collection of sets $E_1, E_2, E_3, \ldots, E_k$ such that
-$E_i = i^{th}$ event of $k$ mutually exclusive and collectively exhaustive events.
+$E_i$ is the $i$-th of $k$ mutually exclusive and collectively exhaustive events.
 $B$ = new event that might impact $P(E_i)$
 
 So,
 $$
-B = (B \cap E_1) \cup (B \cap E_2) \cup \ldots \cup (B \cap E_k) \\
-P(B) = P(B \cap E_1) + P(B \cap E_2) + \ldots + P(B \cap E_k) \\
-= P(B | E_1) P(E_1) + P(B | E_2) P(E_2) + \ldots + P(B | E_k) P(E_k) = \sum^k_{i=1} P(B | E_i) P(E_i) \\
-P(E_j | B) = \frac{P(E_j \cap B)}{P(B)} = \frac{P(B | E_j) P(E_j)}{\sum^k_{i=1} P(B | E_i) P(E_i)}
+\begin{aligned}
+B &= (B \cap E_1) \cup (B \cap E_2) \cup \cdots \cup (B \cap E_k) \\
+P(B) &= P(B \cap E_1) + P(B \cap E_2) + \cdots + P(B \cap E_k) \\
+&= P(B \mid E_1)\, P(E_1) + P(B \mid E_2)\, P(E_2) + \cdots + P(B \mid E_k)\, P(E_k) \\
+&= \sum_{i=1}^{k} P(B \mid E_i)\, P(E_i) \\
+P(E_j \mid B) &= \frac{P(E_j \cap B)}{P(B)} = \frac{P(B \mid E_j)\, P(E_j)}{\sum_{i=1}^{k} P(B \mid E_i)\, P(E_i)}
+\end{aligned}
 $$

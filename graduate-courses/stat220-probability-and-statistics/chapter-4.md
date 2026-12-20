@@ -51,19 +51,27 @@ Let $X_1, X_2, \dots$ be a sequence of random variables and $X$ another random v
 
 **Convergence in probability**, $X_n \xrightarrow{P} X$: for every $\varepsilon \gt 0$,
 
-$$P(|X_n - X| \gt \varepsilon) \to 0 \quad \text{as } n \to \infty.$$
+$$
+P(|X_n - X| \gt \varepsilon) \to 0 \quad \text{as } n \to \infty.
+$$
 
 **Convergence in distribution**, $X_n \rightsquigarrow X$: at every point $t$ where $F$ is continuous,
 
-$$F_n(t) \to F(t).$$
+$$
+F_n(t) \to F(t).
+$$
 
 **Convergence in quadratic mean** (in $L^2$), $X_n \xrightarrow{qm} X$:
 
-$$E\big[(X_n - X)^2\big] \to 0.$$
+$$
+E\big[(X_n - X)^2\big] \to 0.
+$$
 
 **Almost sure convergence**, $X_n \xrightarrow{as} X$:
 
-$$P\big(\lbrace \omega : X_n(\omega) \to X(\omega)\rbrace\big) = 1.$$
+$$
+P\big(\lbrace \omega : X_n(\omega) \to X(\omega)\rbrace\big) = 1.
+$$
 
 Reading the definitions in words:
 
@@ -78,13 +86,17 @@ Reading the definitions in words:
 
 ## 4.3 How the Modes Relate
 
-$$\text{qm} \;\Longrightarrow\; \text{P} \;\Longrightarrow\; \text{distribution}, \qquad \text{as} \;\Longrightarrow\; \text{P}.$$
+$$
+\text{qm} \;\Longrightarrow\; \text{P} \;\Longrightarrow\; \text{distribution}, \qquad \text{as} \;\Longrightarrow\; \text{P}.
+$$
 
 And one partial converse: if $X_n \rightsquigarrow c$ where $c$ is a **constant**, then $X_n \xrightarrow{P} c$.
 
 **Proof that qm implies P.** By Markov's inequality applied to $(X_n - X)^2$,
 
-$$P(|X_n - X| \gt \varepsilon) = P\big((X_n - X)^2 \gt \varepsilon^2\big) \le \frac{E\big[(X_n - X)^2\big]}{\varepsilon^2} \to 0. \quad \blacksquare$$
+$$
+P(|X_n - X| \gt \varepsilon) = P\big((X_n - X)^2 \gt \varepsilon^2\big) \le \frac{E\big[(X_n - X)^2\big]}{\varepsilon^2} \to 0. \quad \blacksquare
+$$
 
 **Idea of P implies distribution.** If $X_n$ is close to $X$ with high probability, then $\lbrace X_n \le t\rbrace$ is squeezed between $\lbrace X \le t - \varepsilon\rbrace$ and $\lbrace X \le t + \varepsilon\rbrace$ up to small probabilities. Let $\varepsilon \to 0$ at a continuity point of $F$.
 
@@ -121,7 +133,9 @@ Same histogram, completely different variables.
 
 **Slutsky's theorem.** The fix when one of the two goes to a **constant**: if $X_n \rightsquigarrow X$ and $Y_n \xrightarrow{P} c$, then
 
-$$X_n + Y_n \rightsquigarrow X + c, \qquad X_n Y_n \rightsquigarrow cX, \qquad X_n / Y_n \rightsquigarrow X/c \;\; (c \ne 0).$$
+$$
+X_n + Y_n \rightsquigarrow X + c, \qquad X_n Y_n \rightsquigarrow cX, \qquad X_n / Y_n \rightsquigarrow X/c \;\; (c \ne 0).
+$$
 
 Slutsky is used constantly to replace unknown quantities by consistent estimates of them (see 4.6).
 
@@ -131,11 +145,15 @@ Slutsky is used constantly to replace unknown quantities by consistent estimates
 
 **Weak Law of Large Numbers (WLLN).** If $X_1, X_2, \dots$ are IID with mean $\mu$, then
 
-$$\bar X_n \xrightarrow{P} \mu.$$
+$$
+\bar X_n \xrightarrow{P} \mu.
+$$
 
 **Proof (assuming a finite variance $\sigma^2$).** By Chebyshev,
 
-$$P(|\bar X_n - \mu| \gt \varepsilon) \le \frac{V(\bar X_n)}{\varepsilon^2} = \frac{\sigma^2}{n\varepsilon^2} \to 0. \quad \blacksquare$$
+$$
+P(|\bar X_n - \mu| \gt \varepsilon) \le \frac{V(\bar X_n)}{\varepsilon^2} = \frac{\sigma^2}{n\varepsilon^2} \to 0. \quad \blacksquare
+$$
 
 (The theorem is true with only $E|X_1| \lt \infty$, but that proof is harder.)
 
@@ -157,7 +175,9 @@ $$P(|\bar X_n - \mu| \gt \varepsilon) \le \frac{V(\bar X_n)}{\varepsilon^2} = \f
 
 **Central Limit Theorem (CLT).** If $X_1, X_2, \dots$ are IID with mean $\mu$ and finite variance $\sigma^2 \gt 0$, then
 
-$$Z_n = \frac{\bar X_n - \mu}{\sigma/\sqrt n} = \frac{\sqrt n(\bar X_n - \mu)}{\sigma} \rightsquigarrow N(0, 1).$$
+$$
+Z_n = \frac{\bar X_n - \mu}{\sigma/\sqrt n} = \frac{\sqrt n(\bar X_n - \mu)}{\sigma} \rightsquigarrow N(0, 1).
+$$
 
 Equivalent ways to write it: $\bar X_n \approx N(\mu, \sigma^2/n)$, or $\sqrt n(\bar X_n - \mu) \rightsquigarrow N(0, \sigma^2)$.
 
@@ -167,7 +187,9 @@ Read it carefully: the LLN says $\bar X_n - \mu \to 0$. The CLT zooms in by the 
 
 **Example.** Flip a fair coin 100 times. $\bar X$ has mean $0.5$ and standard deviation $\sqrt{0.25/100} = 0.05$. So
 
-$$P(\bar X \ge 0.6) \approx P\Big(Z \ge \frac{0.6 - 0.5}{0.05}\Big) = P(Z \ge 2) \approx 0.023.$$
+$$
+P(\bar X \ge 0.6) \approx P\Big(Z \ge \frac{0.6 - 0.5}{0.05}\Big) = P(Z \ge 2) \approx 0.023.
+$$
 
 The exact Binomial probability $P(\text{heads} \ge 60)$ is about $0.028$. The approximation is decent at $n = 100$ and improves with $n$.
 
@@ -181,7 +203,9 @@ The exact Binomial probability $P(\text{heads} \ge 60)$ is about $0.028$. The ap
 
 In practice $\sigma$ is unknown. Replace it with the sample standard deviation $S_n$:
 
-$$\frac{\sqrt n(\bar X_n - \mu)}{S_n} \rightsquigarrow N(0, 1).$$
+$$
+\frac{\sqrt n(\bar X_n - \mu)}{S_n} \rightsquigarrow N(0, 1).
+$$
 
 **Why it still works.** $S_n \xrightarrow{P} \sigma$ (by the LLN and continuous mapping), so $\sigma/S_n \xrightarrow{P} 1$. Write the statistic as $Z_n \times (\sigma/S_n)$ and apply Slutsky. This one line is the basis of most large-sample confidence intervals and tests.
 
@@ -193,7 +217,9 @@ $$\frac{\sqrt n(\bar X_n - \mu)}{S_n} \rightsquigarrow N(0, 1).$$
 
 **Delta method.** If $\sqrt n(Y_n - \mu) \rightsquigarrow N(0, \sigma^2)$ and $g$ is differentiable at $\mu$ with $g'(\mu) \ne 0$, then
 
-$$\sqrt n\big(g(Y_n) - g(\mu)\big) \rightsquigarrow N\big(0,\; g'(\mu)^2\,\sigma^2\big).$$
+$$
+\sqrt n\big(g(Y_n) - g(\mu)\big) \rightsquigarrow N\big(0,\; g'(\mu)^2\,\sigma^2\big).
+$$
 
 In words: $g(Y_n) \approx N\big(g(\mu),\; g'(\mu)^2\sigma^2/n\big)$.
 
@@ -201,11 +227,13 @@ In words: $g(Y_n) \approx N\big(g(\mu),\; g'(\mu)^2\sigma^2/n\big)$.
 
 ![A curve with its tangent at mu, a narrow bell on the horizontal axis and the stretched bell it maps to on the vertical axis](figures/delta-method-tangent.svg)
 
-*The bell on the horizontal axis is the distribution of the average. Pushed through the tangent line, it becomes the bell on the vertical axis, wider by the factor |g′(μ)|.*
+*The bell on the horizontal axis is the distribution of the average. Pushed through the tangent line, it becomes the bell on the vertical axis, wider by the factor $|g'(\mu)|$.*
 
 **Example (odds).** $X_1, \dots, X_n \sim$ Bernoulli($p$). The odds are $g(p) = p/(1 - p)$, estimated by $g(\bar X_n)$. We have $\sigma^2 = p(1-p)$ and $g'(p) = 1/(1 - p)^2$, so
 
-$$V\big(g(\bar X_n)\big) \approx \frac{1}{(1-p)^4}\cdot\frac{p(1-p)}{n} = \frac{p}{n(1-p)^3}.$$
+$$
+V\big(g(\bar X_n)\big) \approx \frac{1}{(1-p)^4}\cdot\frac{p(1-p)}{n} = \frac{p}{n(1-p)^3}.
+$$
 
 With $n = 400$ and $\bar X = 0.2$: estimated odds $0.25$, standard error $\approx \sqrt{0.2/(400 \times 0.8^3)} \approx 0.031$.
 
@@ -220,11 +248,15 @@ With $n = 400$ and $\bar X = 0.2$: estimated odds $0.25$, standard error $\appro
 
 **Multivariate CLT.** If $X_1, X_2, \dots$ are IID random vectors with mean $\mu$ and covariance matrix $\Sigma$, then
 
-$$\sqrt n(\bar X_n - \mu) \rightsquigarrow N(0, \Sigma).$$
+$$
+\sqrt n(\bar X_n - \mu) \rightsquigarrow N(0, \Sigma).
+$$
 
 **Multivariate delta method.** If $g : \mathbb{R}^k \to \mathbb{R}$ has gradient $\nabla g(\mu) \ne 0$, then
 
-$$\sqrt n\big(g(\bar X_n) - g(\mu)\big) \rightsquigarrow N\big(0,\; \nabla g(\mu)^\top \Sigma\, \nabla g(\mu)\big).$$
+$$
+\sqrt n\big(g(\bar X_n) - g(\mu)\big) \rightsquigarrow N\big(0,\; \nabla g(\mu)^\top \Sigma\, \nabla g(\mu)\big).
+$$
 
 **Example.** For a ratio $g(a, b) = a/b$ of two means (say revenue per visit, from total revenue and total visits), $\nabla g = (1/b,\; -a/b^2)$. Its variance needs the covariance between the two averages, which the univariate method cannot provide.
 

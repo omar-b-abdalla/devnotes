@@ -32,7 +32,7 @@ From earlier chapters: discrete logs and the two-clocks rule (Chapters 6, 8), ha
 
 ## 10.1 Proofs between two parties
 
-**Statement**: a claim such as "I know $x$ with $g^x = h$" or "these two graphs are the same graph with relabelled vertices".
+**Statement**: a claim such as "I know $x$ with $g^x = h$” or "these two graphs are the same graph with relabelled vertices".
 
 **Witness**: the secret that makes the statement easy to check: the $x$, or the relabelling.
 

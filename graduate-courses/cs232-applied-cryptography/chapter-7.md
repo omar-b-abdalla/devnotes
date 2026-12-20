@@ -95,7 +95,7 @@ $$
 
 *Example*: from $c = 212$ (encrypting 10), the attacker forms $c' = 212 \cdot 2^5 \bmod 247$, which decrypts to $20$, without ever learning 10. That breaks any protocol where the message is a price or an amount.
 
-**3. Small messages with small $e$.** If $e = 3$ and $m^3 < N$, the "mod $N$" never wraps around. The attacker takes an ordinary integer cube root: $c = 64$ gives $m = 4$.
+**3. Small messages with small $e$.** If $e = 3$ and $m^3 < N$, the "mod $N$” never wraps around. The attacker takes an ordinary integer cube root: $c = 64$ gives $m = 4$.
 
 **4. The same message to several recipients.** With $e = 3$ and three recipients, the CRT combines the three ciphertexts into $m^3$ over the integers (Håstad's attack).
 

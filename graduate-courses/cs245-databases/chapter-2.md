@@ -67,8 +67,8 @@ Constraints are rules that every legal instance must satisfy. The most important
 
 `Student(id, email, name, dob)`, where both `id` and `email` are unique.
 
-- Superkeys include $\lbrace id \rbrace$, $\lbrace email \rbrace$, $\lbrace id, name \rbrace$, $\lbrace id, email, name, dob \rbrace$, and many more.
-- Candidate keys: $\lbrace id \rbrace$ and $\lbrace email \rbrace$. $\lbrace id, name \rbrace$ is not a candidate key because $\lbrace id \rbrace$ alone already works.
+- Superkeys include $\lbrace \text{id} \rbrace$, $\lbrace \text{email} \rbrace$, $\lbrace \text{id}, \text{name} \rbrace$, $\lbrace \text{id}, \text{email}, \text{name}, \text{dob} \rbrace$, and many more.
+- Candidate keys: $\lbrace \text{id} \rbrace$ and $\lbrace \text{email} \rbrace$. $\lbrace \text{id}, \text{name} \rbrace$ is not a candidate key because $\lbrace \text{id} \rbrace$ alone already works.
 - We might choose `id` as the primary key and declare `email` `UNIQUE`.
 
 Every relation has at least one superkey, namely all of its attributes, because a set has no duplicates.
@@ -173,7 +173,7 @@ Read the formula from the inside out. $\pi_A(R) \times S$ lists every pairing th
 
 `Core(course)` = {DB, ML}.
 
-- $\pi_{student}(Took) \times Core$ = {(Ali,DB), (Ali,ML), (Mona,DB), (Mona,ML), (Omar,DB), (Omar,ML)}
+- $\pi_{\text{student}}(\text{Took}) \times \text{Core}$ = {(Ali,DB), (Ali,ML), (Mona,DB), (Mona,ML), (Omar,DB), (Omar,ML)}
 - minus `Took` leaves {(Omar, ML)}
 - projected onto student: {Omar}
 - all students minus {Omar} = **{Ali, Mona}**
@@ -226,28 +226,28 @@ To find the tuple with the largest value, first find every tuple that is *beaten
 | Dana | 192 |
 | Eyad | 175 |
 
-Make two copies, $P_1 = \rho_{P_1}(Player)$ and $P_2 = \rho_{P_2}(Player)$, and find the players who are shorter than someone:
+Make two copies, $P_1 = \rho_{P_1}(\text{Player})$ and $P_2 = \rho_{P_2}(\text{Player})$, and find the players who are shorter than someone:
 
 $$
-\text{Beaten} = \pi_{P_1.name}\big(P_1 \bowtie_{P_1.height < P_2.height} P_2\big) = \lbrace \text{Amal}, \text{Eyad} \rbrace
+\text{Beaten} = \pi_{P_1.\text{name}}\big(P_1 \bowtie_{P_1.\text{height} < P_2.\text{height}} P_2\big) = \lbrace \text{Amal}, \text{Eyad} \rbrace
 $$
 
 $$
-\text{Tallest} = \pi_{name}(Player) - \text{Beaten} = \lbrace \text{Badr}, \text{Dana} \rbrace
+\text{Tallest} = \pi_{\text{name}}(\text{Player}) - \text{Beaten} = \lbrace \text{Badr}, \text{Dana} \rbrace
 $$
 
 Ties come out naturally: both 192 cm players survive, because neither is strictly shorter than the other. Writing $\le$ instead of $<$ is a classic mistake. Every player would "beat" themselves, and the answer would be empty.
 
 ### Idiom 2: "for all" via division
 
-"Students who took **every** core course" is $Took \div Core$ (Example 2.3). Whenever a question says *every* or *all*, think division, or the double difference it stands for.
+"Students who took **every** core course" is $\text{Took} \div \text{Core}$ (Example 2.3). Whenever a question says *every* or *all*, think division, or the double difference it stands for.
 
 ### Idiom 3: "at least two" via self-join
 
 "Students who took at least two courses":
 
 $$
-\pi_{T_1.student}\big(T_1 \bowtie_{T_1.student = T_2.student \,\wedge\, T_1.course \ne T_2.course} T_2\big)
+\pi_{T_1.\text{student}}\big(T_1 \bowtie_{T_1.\text{student} = T_2.\text{student} \,\wedge\, T_1.\text{course} \ne T_2.\text{course}} T_2\big)
 $$
 
 This works for any *fixed* number $k$ (a self-join of $k$ copies with pairwise $\ne$). "Exactly two" is "at least two" minus "at least three".

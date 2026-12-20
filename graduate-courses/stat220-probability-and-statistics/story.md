@@ -61,7 +61,7 @@ To talk about chance precisely, we need three things:
 - **events**, which are subsets of $\Omega$ ("the user buys"),
 - a **probability** $P$, which gives each event a number between 0 and 1.
 
-The rules for $P$ are short. Probabilities are never negative, the whole space has probability 1, and for events that cannot happen together, probabilities add. Everything else follows from these three rules: the probability of "not $A$" is $1 - P(A)$, a bigger event never has a smaller probability, and so on.
+The rules for $P$ are short. Probabilities are never negative, the whole space has probability 1, and for events that cannot happen together, probabilities add. Everything else follows from these three rules: the probability of "not $A$” is $1 - P(A)$, a bigger event never has a smaller probability, and so on.
 
 **Small example.** Roll a fair die. $\Omega = \lbrace 1,2,3,4,5,6\rbrace$ and each face has probability $1/6$. The event "even" is $\lbrace 2,4,6\rbrace$, so its probability is $3/6 = 1/2$.
 
@@ -77,7 +77,9 @@ When all outcomes are equally likely, probability becomes counting, and counting
 
 Information changes probabilities. The probability of $A$ **given** that $B$ happened is
 
-$$P(A \mid B) = \frac{P(A \cap B)}{P(B)}.$$
+$$
+P(A \mid B) = \frac{P(A \cap B)}{P(B)}.
+$$
 
 Think of it as zooming in: we throw away every outcome outside $B$ and rescale what is left.
 
@@ -85,7 +87,9 @@ Flipping this around gives **Bayes' theorem**, which says how to update a belief
 
 **Small example.** Say 20% of emails are spam. The word "free" appears in 60% of spam emails and in 5% of normal ones. An email contains "free". What is the chance it is spam?
 
-$$P(\text{spam} \mid \text{free}) = \frac{0.2 \times 0.6}{0.2 \times 0.6 + 0.8 \times 0.05} = \frac{0.12}{0.16} = 0.75.$$
+$$
+P(\text{spam} \mid \text{free}) = \frac{0.2 \times 0.6}{0.2 \times 0.6 + 0.8 \times 0.05} = \frac{0.12}{0.16} = 0.75.
+$$
 
 Two events are **independent** when knowing one tells you nothing about the other: $P(A \cap B) = P(A)P(B)$. Independence is the assumption that makes most of what follows possible. When we say "1,000 users", we usually mean 1,000 people who do not influence each other.
 
@@ -117,7 +121,9 @@ The **expectation** $E(X)$ is the long-run average, the balance point of the dis
 
 Expectation has one property that makes it a workhorse: it is **linear**. $E(X + Y) = E(X) + E(Y)$ always, even when $X$ and $Y$ depend on each other. Variance adds for independent variables. Put these together and you get the single most important formula in this story. If $X_1, \dots, X_n$ are independent with mean $\mu$ and variance $\sigma^2$, their average $\bar X_n$ satisfies
 
-$$E(\bar X_n) = \mu, \qquad V(\bar X_n) = \frac{\sigma^2}{n}.$$
+$$
+E(\bar X_n) = \mu, \qquad V(\bar X_n) = \frac{\sigma^2}{n}.
+$$
 
 The average is centred on the truth, and its spread shrinks as $n$ grows.
 
@@ -161,7 +167,9 @@ The **Law of Large Numbers** says $\bar X_n$ converges to $\mu$ in probability. 
 
 The LLN says the average lands near $\mu$. The **Central Limit Theorem** says *how* it is scattered around $\mu$: approximately Normal, whatever the original distribution was.
 
-$$\frac{\bar X_n - \mu}{\sigma/\sqrt n} \approx N(0, 1) \quad \text{for large } n.$$
+$$
+\frac{\bar X_n - \mu}{\sigma/\sqrt n} \approx N(0, 1) \quad \text{for large } n.
+$$
 
 This is **convergence in distribution**. It is remarkable: buying decisions are 0s and 1s, nothing like a bell curve, yet their average is bell-shaped.
 
@@ -183,7 +191,7 @@ Now we turn around. We see the data and ask about the process.
 
 ### Models and estimators
 
-A **statistical model** is a family of possible distributions that might have produced the data. "Each user buys independently with some unknown probability $p$" is a model with one unknown number, a **parameter**. A model described by a few numbers is **parametric**. A model like "any distribution at all" is **nonparametric**.
+A **statistical model** is a family of possible distributions that might have produced the data. "Each user buys independently with some unknown probability $p$” is a model with one unknown number, a **parameter**. A model described by a few numbers is **parametric**. A model like "any distribution at all" is **nonparametric**.
 
 An **estimator** is a recipe that turns data into a guess, such as $\hat p = $ (buyers)/(users). The key mental picture: imagine re-running the experiment in many parallel worlds. Each world gives a different sample, so the recipe gives a different guess. The spread of those guesses across worlds is the estimator's **sampling distribution**. All of statistics is about understanding it from the one world we actually live in.
 
@@ -203,7 +211,9 @@ An estimator is **consistent** if it converges to the truth as $n$ grows. Unbias
 
 A single guess hides its own uncertainty. A **confidence interval** is a range built by a recipe that catches the true value in, say, 95% of the parallel worlds. Thanks to the CLT, many estimators are approximately Normal, which gives the all-purpose interval
 
-$$\hat\theta \pm 1.96\,\widehat{\text{se}}.$$
+$$
+\hat\theta \pm 1.96\,\widehat{\text{se}}.
+$$
 
 **Small example.** For the button, the difference in buying rates is $0.066 - 0.048 = 0.018$, with estimated standard error about $0.0104$. The 95% interval is roughly $(-0.002,\ 0.038)$. It includes 0, so the data are consistent with no difference at all.
 

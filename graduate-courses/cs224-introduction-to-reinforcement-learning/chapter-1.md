@@ -53,7 +53,7 @@ status: "published"
 - **State** $S_t$: a description of the situation at time $t$. Capital letter because it is **random**: before the game starts, we don't know which state we will be in at step 5.
 - **Action** $A_t$: what the agent chooses to do at time $t$.
 - **Reward** $R_t$: a single real number the environment returns after the agent takes $A_t$ in $S_t$. It says how good that step was.
-- **Policy** $\pi$: the agent's rule for choosing actions. It can be deterministic ("in state $s$ always do $a$") or random ("in state $s$ do $a$ with probability $0.7$").
+- **Policy** $\pi$: the agent's rule for choosing actions. It can be deterministic ("in state $s$ always do $a$”) or random ("in state $s$ do $a$ with probability $0.7$”).
 
 One run of the loop produces a sequence called a **trajectory**:
 

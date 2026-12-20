@@ -67,16 +67,16 @@ Same ideas for the single linear regression but more generalized.
 
 ### R2 and Adjusted R2 and test of overall significance (F test)
 
-- **Multiple coefficient of determination**: $R^2 = \dfrac{SSR}{SST}$, the share of the variation in $y$ explained by all the regressors together, $0 \le R^2 \le 1$.
-- Adding a regressor **always** increases $R^2$, even a useless one. But each new regressor costs one degree of freedom in $MSE = \dfrac{SSE}{n - k - 1}$. So when comparing models we need a measure that pays for that.
+- **Multiple coefficient of determination**: $R^2 = \dfrac{\text{SSR}}{\text{SST}}$, the share of the variation in $y$ explained by all the regressors together, $0 \le R^2 \le 1$.
+- Adding a regressor **always** increases $R^2$, even a useless one. But each new regressor costs one degree of freedom in $\text{MSE} = \dfrac{\text{SSE}}{n - k - 1}$. So when comparing models we need a measure that pays for that.
 
 - **Adjusted $R^2$** penalizes regressors that don't help, is always smaller than $R^2$, and is the one to use to compare models:
 
 $$
-R^2_{adj} = 1 - (1 - R^2) \frac{n - 1}{n - k - 1}
+R^2_{\text{adj}} = 1 - (1 - R^2) \frac{n - 1}{n - k - 1}
 $$
 
-- Example: pull strength of a wire bond from wire length and die height ($n = 25$, $k = 2$). R gives $R^2 = 0.9811$, so 98.11% of the variation in pull strength is explained by length and height. Then $R^2_{adj} = 1 - (1 - 0.9811)\frac{24}{22} = 0.979$: 97.9% once the sample size and the number of regressors are taken into account.
+- Example: pull strength of a wire bond from wire length and die height ($n = 25$, $k = 2$). R gives $R^2 = 0.9811$, so 98.11% of the variation in pull strength is explained by length and height. Then $R^2_{\text{adj}} = 1 - (1 - 0.9811)\frac{24}{22} = 0.979$: 97.9% once the sample size and the number of regressors are taken into account.
 
 ## 12.2: Inferences Concerning the Population Regression
 
@@ -87,7 +87,7 @@ $$
 3. Test statistic, with $d_1 = k$ and $d_2 = n - k - 1$ degrees of freedom:
 
 $$
-F_0 = \frac{MSR}{MSE} = \frac{SSR / k}{SSE / (n - k - 1)}
+F_0 = \frac{\text{MSR}}{\text{MSE}} = \frac{\text{SSR} / k}{\text{SSE} / (n - k - 1)}
 $$
 
 4. Reject $H_0$ if $F_0 > F_{\alpha, k, n-k-1}$, or if the p-value $< \alpha$. The rejection region is only in the upper tail.
@@ -96,9 +96,9 @@ $$
 
 | Source | df | SS | MS | $F_0$ |
 | --- | --- | --- | --- | --- |
-| Regression | $k$ | $SSR$ | $MSR = SSR / k$ | $MSR / MSE$ |
-| Residual | $n - k - 1$ | $SSE$ | $MSE = SSE / (n - k - 1)$ | |
-| Total | $n - 1$ | $SST$ | | |
+| Regression | $k$ | $\text{SSR}$ | $\text{MSR} = \text{SSR} / k$ | $\text{MSR} / \text{MSE}$ |
+| Residual | $n - k - 1$ | $\text{SSE}$ | $\text{MSE} = \text{SSE} / (n - k - 1)$ | |
+| Total | $n - 1$ | $\text{SST}$ | | |
 
 </div>
 
@@ -128,18 +128,18 @@ $$
 - This is the **general regression significance test**, or the **extra sum of squares** method. It asks whether a subset of the regressors, taken together, adds to the model.
 - With the full model $y = \beta_0 + \beta_1 x_1 + \cdots + \beta_k x_k + \varepsilon$, we test whether $x_1, \ldots, x_r$ ($r < k$) contribute, given that the others are already in.
 - $H_0: \beta_1 = \cdots = \beta_r = 0$ vs $H_1$: at least one of them $\neq 0$.
-- The contribution of the subset is the increase in $SSR$ when it is added:
+- The contribution of the subset is the increase in $\text{SSR}$ when it is added:
 
 $$
-SSR(\text{subset} \mid \text{rest}) = SSR(\text{full}) - SSR(\text{reduced})
+\text{SSR}(\text{subset} \mid \text{rest}) = \text{SSR}(\text{full}) - \text{SSR}(\text{reduced})
 $$
 
-  where the **reduced** model is the full model without the subset. Both $SSR$ values come from the ANOVA tables of the two fits.
+  where the **reduced** model is the full model without the subset. Both $\text{SSR}$ values come from the ANOVA tables of the two fits.
 
 - Example with two regressors: to test $H_0: \beta_1 = 0$ vs $H_1: \beta_1 \neq 0$ given that $x_2$ is in the model,
 
 $$
-SSR(x_1 \mid x_2) = SSR(\text{full: } x_1, x_2) - SSR(\text{reduced: } x_2 \text{ only})
+\text{SSR}(x_1 \mid x_2) = \text{SSR}(\text{full: } x_1, x_2) - \text{SSR}(\text{reduced: } x_2 \text{ only})
 $$
 
 #### The Partial F Test
@@ -149,10 +149,10 @@ $$
 - Test statistic:
 
 $$
-F_0 = \frac{SSR(\text{subset} \mid \text{rest}) / r}{MSE_{full}}
+F_0 = \frac{\text{SSR}(\text{subset} \mid \text{rest}) / r}{\text{MSE}_{\text{full}}}
 $$
 
-  where $r = k_{full} - k_{reduced}$, and $MSE_{full}$ has $n - k - 1$ degrees of freedom in the full model.
+  where $r = k_{\text{full}} - k_{\text{reduced}}$, and $\text{MSE}_{\text{full}}$ has $n - k - 1$ degrees of freedom in the full model.
 - Reject $H_0$ if $F_0 > F_{\alpha, r, n-k-1}$.
 
 ## 12.3 & 12.4: Confidence Intervals and Prediction of New Observation
@@ -161,13 +161,13 @@ $$
 - **Confidence interval** for the mean response $E(y \mid \mathbf{x}_0)$:
 
 $$
-\hat{\mu}_{y \mid \mathbf{x}_0} \pm t_{\alpha/2, n-p} \sqrt{Var(\hat{\mu}_{y \mid \mathbf{x}_0})}
+\hat{\mu}_{y \mid \mathbf{x}_0} \pm t_{\alpha/2, n-p} \sqrt{\operatorname{Var}(\hat{\mu}_{y \mid \mathbf{x}_0})}
 $$
 
 - **Prediction interval** for a new value $y$ at $\mathbf{x}_0$:
 
 $$
-\hat{\mu}_{y \mid \mathbf{x}_0} \pm t_{\alpha/2, n-p} \sqrt{Var(y \mid \mathbf{x}_0)}
+\hat{\mu}_{y \mid \mathbf{x}_0} \pm t_{\alpha/2, n-p} \sqrt{\operatorname{Var}(y \mid \mathbf{x}_0)}
 $$
 
 ## 12.5: Model Adequacy Checking

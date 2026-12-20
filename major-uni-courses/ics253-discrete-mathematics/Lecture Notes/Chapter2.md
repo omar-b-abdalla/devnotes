@@ -49,7 +49,7 @@ Theorems and proofs establish facts about various mathematical objects such as g
 
 ### Rational Numbers
 
-A number $r$ is **rational** if there exist integers $x$ and $y$ such that $y$ ≠ 0 and $r = \frac{x}{y}$.
+A number $r$ is **rational** if there exist integers $x$ and $y$ such that $y \ne 0$ and $r = \frac{x}{y}$.
 
 ### Divides
 
@@ -65,8 +65,8 @@ A number $r$ is **rational** if there exist integers $x$ and $y$ such that $y$ �
 ### Inequalities
 
 - For any two real numbers $x$ and $c$, exactly one of $x < c$, $x = c$, $x > c$ is true.
-- $x \ge c$ ("$x$ is **at least** $c$") means $x > c$ or $x = c$.
-- $x \le c$ ("$x$ is **at most** $c$") means $x < c$ or $x = c$.
+- $x \ge c$ (“$x$ is **at least** $c$”) means $x > c$ or $x = c$.
+- $x \le c$ (“$x$ is **at most** $c$”) means $x < c$ or $x = c$.
 
 ">" implies >=
 "<" implies <=
@@ -161,7 +161,7 @@ Things you can use in a proof without proving them again:
 - Say clearly where the proof starts and ends.
 - Write in complete sentences. Formulas are part of the sentence.
 - Give the reader a roadmap: what is assumed, what has been shown so far, and what is still left.
-- Introduce every variable the first time it is used ("Let $s = \frac{x+y}{2}$").
+- Introduce every variable the first time it is used ("Let $s = \frac{x+y}{2}$”).
 - Introduce a block of equations with words, and justify every step that is not plain algebra, either on the same line or right after the block.
 
 **Existential Instantiation**: a rule of logic that says if an object is known to exist, then it can be given a name, as long as the name is not currently in use.

@@ -106,7 +106,7 @@ In most real problems nobody hands you the probabilities. A robot does not know 
 
 **Monte Carlo methods** take the simplest route. To estimate the value of a state, play many episodes, record the return that followed each visit to the state, and average those returns. If three evenings starting fresh led to returns of 12, 15 and 16, your estimate is about 14.3. Averages of honest samples are unbiased, but returns are noisy, and you must wait until an episode ends before learning anything.
 
-To improve a policy without a model you need values of *actions*, not just states, because without a model you cannot look one step ahead to compare actions. These action values are called **q-values**. And you need **exploration**. If you always pick the action that currently looks best, you never learn whether the others are better. A common fix is **ε-greedy**: act greedily most of the time, but with small probability ε pick at random.
+To improve a policy without a model you need values of *actions*, not just states, because without a model you cannot look one step ahead to compare actions. These action values are called **q-values**. And you need **exploration**. If you always pick the action that currently looks best, you never learn whether the others are better. A common fix is **$\varepsilon$-greedy**: act greedily most of the time, but with small probability $\varepsilon$ pick at random.
 
 Sometimes you want to learn about one policy while behaving with another, for example learning the greedy policy while exploring. **Importance sampling** reweights each observed return by how much more or less likely the target policy was to produce it. It is correct on average, but its variance can be enormous.
 
@@ -211,6 +211,6 @@ Read back over the story and you'll see one equation and one tension running thr
 
 The equation is Bellman's: *the value of where you are equals what you get now plus the discounted value of where you go next.* Dynamic programming solves it exactly. Monte Carlo and TD sample it. Q-learning samples its optimal version. Function approximation and neural networks represent its solution compactly. Policy gradients use it to build critics and advantages.
 
-The tension is between **exploiting** what you know and **exploring** what you don't, from ε-greedy and exploring starts to UCB and tree search.
+The tension is between **exploiting** what you know and **exploring** what you don't, from $\varepsilon$-greedy and exploring starts to UCB and tree search.
 
 Everything else is about making these two ideas work when the world is large, noisy and unknown.

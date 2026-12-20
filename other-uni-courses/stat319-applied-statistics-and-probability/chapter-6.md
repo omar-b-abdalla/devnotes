@@ -69,11 +69,21 @@ status: "published"
       - $\mu$ for population, $\bar{x}$ for sample
       - comprehensive
       - heavily affected by outliers
-      - $\bar{x} = \frac{\sum_{i=1}^n x_i}{n} = \frac{x_1 + x_2 + \ldots + x_n}{n}$
+      - The sample mean:
+
+        $$
+        \bar{x} = \frac{\sum_{i=1}^n x_i}{n} = \frac{x_1 + x_2 + \cdots + x_n}{n}
+        $$
+
       - **The sum of deviation from the mean is ZERO**
       - This is the sample mean and is a reasonable estimate of the population mean.
     - Median
-      - $\tilde{x} = \begin{cases} x_{\left (\frac{n+1}{2} \right)} & \text{if } n \text{ is odd}, \\ \frac{1}{2} (x_{\left (\frac{n}{2} \right)} + \text{next}) & \text{if } n \text{ is even}\end{cases}$
+      - With the data sorted, $x_{(i)}$ is the $i$-th smallest value:
+
+        $$
+        \tilde{x} = \begin{cases} x_{((n+1)/2)} & \text{if } n \text{ is odd} \\[4pt] \dfrac{x_{(n/2)} + x_{(n/2 + 1)}}{2} & \text{if } n \text{ is even} \end{cases}
+        $$
+
       - Easy to calculate
       - Does not use all info from data
       - Not affected by outliers
@@ -87,7 +97,7 @@ status: "published"
     - Range
       - simplest
       - difference between the largest and smallest values
-      - $Range = X_{largest} - X_{smallest}$
+      - $\text{Range} = X_{\text{largest}} - X_{\text{smallest}}$
       - Used in quality control where sample sizes of 4 or 5 are fairly common
       - Disadvantages
         - Ignores data distribution
@@ -101,15 +111,28 @@ status: "published"
       - Average of squared deviations of values from the mean
       - The deviations are squared to change the negative ones to nonnegative and hence avoid the sum of ZERO.
       - There is a difference in notation & formula between sample ($S$) and population ($\sigma$)
-      - $\sigma^2 = \frac{\sum_{i=1}^{N} (X_i - \mu)^2}{N} = \frac{\sum_{i=1}^{N} X_i^2 - N \mu^2}{N}$
+      - Population variance:
+
+        $$
+        \sigma^2 = \frac{\sum_{i=1}^{N} (X_i - \mu)^2}{N} = \frac{\sum_{i=1}^{N} X_i^2 - N \mu^2}{N}
+        $$
+
       - Why the two forms are equal:
 
         $$
-        \sigma^2 = \frac{\sum (X - \mu)^2}{N} = \frac{\sum (X^2 - 2\mu X + \mu^2)}{N} = \frac{\sum X^2}{N} - \frac{2\mu \sum X}{N} + \frac{N\mu^2}{N} = \frac{\sum X^2}{N} - 2\mu^2 + \mu^2 = \frac{\sum X^2}{N} - \mu^2
+        \begin{aligned}
+        \sigma^2 &= \frac{\sum (X - \mu)^2}{N} = \frac{\sum (X^2 - 2\mu X + \mu^2)}{N} \\
+        &= \frac{\sum X^2}{N} - \frac{2\mu \sum X}{N} + \frac{N\mu^2}{N} = \frac{\sum X^2}{N} - 2\mu^2 + \mu^2 = \frac{\sum X^2}{N} - \mu^2
+        \end{aligned}
         $$
 
         (using $\sum X = N\mu$)
-      - ${S}^2 = \frac{\sum_{i=1}^{n} (x_i - \bar{x})^2}{n-1} = \frac{\sum_{i=1}^{n} x_i^2 - n \bar{x}^2}{n-1} = \frac{\sum_{i=1}^{n} x_i^2 - \frac{(\sum_{i=1}^{n} x_i)^2}{n}}{n-1}$
+      - Sample variance:
+
+        $$
+        S^2 = \frac{\sum_{i=1}^{n} (x_i - \bar{x})^2}{n-1} = \frac{\sum_{i=1}^{n} x_i^2 - n \bar{x}^2}{n-1} = \frac{\sum_{i=1}^{n} x_i^2 - \frac{1}{n}\left(\sum_{i=1}^{n} x_i\right)^2}{n-1}
+        $$
+
       - Since we have a fewer number of points in the sample, observations tend to be closer to their means. Thus, we adjust it by using $n-1$ as the divisor.
       - Since the deviations always sum up to zero, specifying the values of any $n-1$ automatically determines the remaining one. Thus only the $n-1$ deviations are being freely determined, hence **degrees of freedom**.
       - Disadvantages
@@ -135,9 +158,9 @@ status: "published"
 #### Percentiles & Quartiles
 
 - If we talk about percentile $P_x$, we mean that $x$% of the data lie before and $100-x$% lie after.
-- If you scored in a test in the $95^\text{th}$ percentile, then you are among the top 5 % scorers.
+- If you scored in a test in the 95th percentile, then you are among the top 5 % scorers.
 - The formulas to calculate the place (rank) of any percentile is found in the formula sheet of this course.
-- The minimum & max are not considered percentiles although R software considers them. In statistics, we have from $1^\text{st}$ to $99^\text{th}$ percentiles.
+- The minimum & max are not considered percentiles although R software considers them. In statistics, we have from the 1st to the 99th percentile.
 - We might use interpolate to find the exact location.
 
 - They split the data into 4 segments with an equal number of values between.
@@ -198,9 +221,9 @@ Stem | Leaf                     | Frequency
 
 - Steps:
     1. Sort if possible
-    2. Find range $(R \approx max - min)$
-    3. Find number of classes $(\lceil k \approx \sqrt{n} \rceil)$, where $n$ is num of observations.
-    4. Find the width of a class interval $(\lceil C.W \approx \frac{R}{k} \rceil)$
+    2. Find the range: $R = \max - \min$
+    3. Find the number of classes: $k \approx \lceil \sqrt{n}\, \rceil$, where $n$ is the number of observations.
+    4. Find the width of a class interval: $w \approx \lceil R / k \rceil$
 
 - Notes:
   - must be mutually exclusive (Each value is in only ONE class.)

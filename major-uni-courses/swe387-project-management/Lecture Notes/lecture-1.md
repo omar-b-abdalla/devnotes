@@ -164,7 +164,7 @@ flowchart LR
 - The bottom line is we need to define success objectively rather than subjectively.
 - Below are some of accepted measures:
   - Value (the worth, importance, or usefulness of sth. could be tricky to measure)
-  - Meeting the triple constraint ([STC](#stc))
+  - Meeting the triple constraint ([STC](#project-constraints))
   - Satisfying the customer/sponsor. (one method is **net promoter score**)
 
 ## Project Management Framework (Seventh Edition)

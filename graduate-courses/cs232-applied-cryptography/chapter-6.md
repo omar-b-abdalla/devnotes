@@ -67,7 +67,7 @@ Running Euclid backwards finds them. For the example, $(-9) \cdot 240 + 47 \cdot
 
 **Congruence**: $a \equiv b \pmod N$ means $N \mid (a - b)$, i.e. $a$ and $b$ leave the same remainder when divided by $N$.
 
-**$\mathbb{Z}_N$**: the set $\lbrace 0, 1, \dots, N-1 \rbrace$ with addition and multiplication done "mod $N$": compute normally, then take the remainder.
+**$\mathbb{Z}_N$**: the set $\lbrace 0, 1, \dots, N-1 \rbrace$ with addition and multiplication done "mod $N$”: compute normally, then take the remainder.
 
 Think of a clock with $N$ hours: $9 + 5$ on a 12-hour clock is $2$.
 

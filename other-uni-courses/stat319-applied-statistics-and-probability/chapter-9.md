@@ -36,12 +36,12 @@ status: "published"
 
 - The **null hypothesis** $H_0$ is the claim being tested. It is always about the population parameter, never the sample statistic: $H_0: \mu = 42$, not $H_0: \bar{x} = 42$.
 - We start by assuming $H_0$ is true, and keep it unless the evidence against it is strong enough.
-- It always contains "$=$", "$\le$" or "$\ge$". It may or may not be rejected.
+- It always contains “$=$”, “$\le$” or “$\ge$”. It may or may not be rejected.
 
 - The **alternative hypothesis** $H_1$ is the opposite of $H_0$, e.g. $H_1: \mu \neq 42$.
-- It never contains "$=$", "$\le$" or "$\ge$".
+- It never contains “$=$”, “$\le$” or “$\ge$”.
 - It is usually what the researcher is trying to show (the research hypothesis).
-- Wording: we say "reject $H_0$" or "do not reject $H_0$". Never "accept $H_0$".
+- Wording: we say "reject $H_0$” or "do not reject $H_0$”. Never "accept $H_0$”.
 
 ### Types of Errors
 

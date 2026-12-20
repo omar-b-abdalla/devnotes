@@ -182,13 +182,13 @@ Take $y^2 = x^3 + x + 6$ over $\mathbb{F}_{13}$, so $a = 1$, $b = 6$. Check that
 
 The curve has 12 affine points plus $\mathcal{O}$, so 13 points in total:
 
-$(2,4), (2,9), (3,6), (3,7), (4,3), (4,10), (9,4), (9,9), (11,3), (11,10), (12,2), (12,11)$.
+$(2,4)$, $(2,9)$, $(3,6)$, $(3,7)$, $(4,3)$, $(4,10)$, $(9,4)$, $(9,9)$, $(11,3)$, $(11,10)$, $(12,2)$, $(12,11)$.
 
 **Doubling** $P = (2, 4)$: $\lambda = (3 \cdot 4 + 1)/(2 \cdot 4) = 13/8 \equiv 0$. So $x = 0 - 4 = -4 \equiv 9$ and $y = 0 - 4 \equiv 9$, giving $2P = (9, 9)$.
 
 **Adding** $P = (2, 4)$ and $Q = (3, 6)$: $\lambda = (6 - 4)/(3 - 2) = 2$. So $x = 4 - 2 - 3 = -1 \equiv 12$ and $y = 2(2 - 12) - 4 = -24 \equiv 2$, giving $P + Q = (12, 2)$.
 
-**Multiples of $P$**: $P, 2P, \dots$ run through $(2,4), (9,9), (11,10), (12,11), (3,7), (4,3), (4,10), (3,6), (12,2), (11,3), (9,4), (2,9)$, then $13P = \mathcal{O}$. Since 13 is prime, every point except $\mathcal{O}$ generates the whole group.
+**Multiples of $P$**: $P, 2P, \dots$ run through $(2,4)$, $(9,9)$, $(11,10)$, $(12,11)$, $(3,7)$, $(4,3)$, $(4,10)$, $(3,6)$, $(12,2)$, $(11,3)$, $(9,4)$, $(2,9)$, then $13P = \mathcal{O}$. Since 13 is prime, every point except $\mathcal{O}$ generates the whole group.
 
 **Scalar multiplication** $kP$ means adding $P$ to itself $k$ times. It is computed by **double-and-add**, the curve version of square-and-multiply (Chapter 6).
 
@@ -198,7 +198,7 @@ $(2,4), (2,9), (3,6), (3,7), (4,3), (4,10), (9,4), (9,9), (11,3), (11,10), (12,2
 
 ## 8.7 Elliptic-curve Diffie–Hellman
 
-Diffie–Hellman works unchanged, with "$g^a$" replaced by "$aP$".
+Diffie–Hellman works unchanged, with “$g^a$” replaced by “$aP$”.
 
 **Worked example** (curve above, $P = (2, 4)$):
 
@@ -242,4 +242,4 @@ Smaller keys mean less bandwidth, faster operations and smaller certificates. Cu
 - **Diffie–Hellman**: $g^a, g^b \to g^{ab}$. Secure against eavesdroppers, but needs **authentication** against a man in the middle. Ephemeral keys give **forward secrecy**.
 - DDH fails in all of $\mathbb{Z}_p^\ast$ (QR parity leak), so use a **prime-order subgroup**.
 - **ElGamal**: $(g^r, m h^r)$. CPA-secure under DDH, randomized, malleable.
-- **Elliptic curves**: chord-and-tangent addition, double-and-add, ECDLP. A 256-bit curve ≈ 3072-bit RSA.
+- **Elliptic curves**: chord-and-tangent addition, double-and-add, ECDLP. A 256-bit curve $\approx$ 3072-bit RSA.

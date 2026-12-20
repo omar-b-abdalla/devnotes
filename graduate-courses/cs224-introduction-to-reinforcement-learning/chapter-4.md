@@ -55,7 +55,7 @@ $$
 a^\star(s) \in \arg\max_{a} r(s, a), \qquad v^\star(s) = \max_a r(s, a).
 $$
 
-- **Symbols**: $\arg\max_a f(a)$ is the **set** of maximizers (there may be ties, hence "$\in$"). $v^\star(s)$ is a number.
+- **Symbols**: $\arg\max_a f(a)$ is the **set** of maximizers (there may be ties, hence “$\in$”). $v^\star(s)$ is a number.
 - **With a terminal reward**: now an action also decides where you end up, so
 
 $$
@@ -204,7 +204,7 @@ $$
 $$
 
   So the deterministic choice "take an argmax" is at least as good.
-- **General result**: in a finite-horizon MDP with a known model, for every randomized (even history-dependent) policy there is a deterministic Markov policy that is at least as good from every starting state. The proof applies the same "average ≤ max" idea stage by stage with backward induction. The full multi-step proof is not written out here.
+- **General result**: in a finite-horizon MDP with a known model, for every randomized (even history-dependent) policy there is a deterministic Markov policy that is at least as good from every starting state. The proof applies the same "average $\le$ max" idea stage by stage with backward induction. The full multi-step proof is not written out here.
 - The same holds in the infinite-horizon discounted case (Chapter 5).
 - **Caution**: this is about *planning with a known model in a single-agent MDP*. Randomness is useful for **exploration** when learning (Chapters 7–8), and essential in **games against an opponent** (rock-paper-scissors), where a predictable policy can be exploited.
 

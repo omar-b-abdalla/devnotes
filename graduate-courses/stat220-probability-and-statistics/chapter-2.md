@@ -48,7 +48,7 @@ Why bother? Outcomes can be anything (people, emails, card hands). Numbers can b
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | $X(\omega)$ | 3 | 2 | 2 | 2 | 1 | 1 | 1 | 0 |
 
-So $P(X = 2) = P(\lbrace HHT, HTH, THH\rbrace) = 3/8$.
+So $P(X = 2) = P(\lbrace \text{HHT}, \text{HTH}, \text{THH}\rbrace) = 3/8$.
 
 Notation: $\lbrace X \le x\rbrace$ is shorthand for the event $\lbrace \omega : X(\omega) \le x\rbrace$.
 
@@ -62,7 +62,9 @@ The CDF works for every random variable: discrete, continuous or mixed. It conta
 
 **Example.** For $X$ = heads in 3 flips:
 
-$$F_X(x) = \begin{cases} 0 & x \lt 0 \\ 1/8 & 0 \le x \lt 1 \\ 4/8 & 1 \le x \lt 2 \\ 7/8 & 2 \le x \lt 3 \\ 1 & x \ge 3 \end{cases}$$
+$$
+F_X(x) = \begin{cases} 0 & x \lt 0 \\ 1/8 & 0 \le x \lt 1 \\ 4/8 & 1 \le x \lt 2 \\ 7/8 & 2 \le x \lt 3 \\ 1 & x \ge 3 \end{cases}
+$$
 
 ![Staircase CDF with jumps at 0, 1, 2 and 3](figures/cdf-three-flips.svg)
 
@@ -92,7 +94,9 @@ Right-continuity comes from continuity of probability (Chapter 1): the events $\
 
 **Continuous random variable**: has a **probability density function (PDF)** $f_X \ge 0$ with
 
-$$P(a \lt X \lt b) = \int_a^b f_X(x)\,dx, \qquad \int_{-\infty}^{\infty} f_X(x)\,dx = 1.$$
+$$
+P(a \lt X \lt b) = \int_a^b f_X(x)\,dx, \qquad \int_{-\infty}^{\infty} f_X(x)\,dx = 1.
+$$
 
 Then $F_X(x) = \int_{-\infty}^{x} f_X(t)\,dt$ and $f_X = F_X'$ wherever the derivative exists.
 
@@ -138,7 +142,9 @@ Means and variances are collected in Chapter 3.
 
 **Poisson as a limit.** Split an hour into $n$ tiny slots, each with an error with probability $\lambda/n$, independently. The number of errors is Binomial($n, \lambda/n$). As $n \to \infty$,
 
-$$\binom{n}{x}\Big(\frac{\lambda}{n}\Big)^x\Big(1 - \frac{\lambda}{n}\Big)^{n-x} \to \frac{e^{-\lambda}\lambda^x}{x!}.$$
+$$
+\binom{n}{x}\Big(\frac{\lambda}{n}\Big)^x\Big(1 - \frac{\lambda}{n}\Big)^{n-x} \to \frac{e^{-\lambda}\lambda^x}{x!}.
+$$
 
 That is why Poisson fits counts of many unlikely, independent events: typos per page, calls per minute.
 
@@ -195,11 +201,15 @@ Always check which one a problem uses before plugging into a formula.
 
 **Marginal**: the distribution of one variable alone. Sum or integrate the other one out:
 
-$$f_X(x) = \sum_y f(x, y) \quad \text{or} \quad f_X(x) = \int f(x, y)\,dy.$$
+$$
+f_X(x) = \sum_y f(x, y) \quad \text{or} \quad f_X(x) = \int f(x, y)\,dy.
+$$
 
 **Conditional**: the distribution of $Y$ once $X = x$ is known,
 
-$$f_{Y \mid X}(y \mid x) = \frac{f(x, y)}{f_X(x)}, \qquad f_X(x) \gt 0.$$
+$$
+f_{Y \mid X}(y \mid x) = \frac{f(x, y)}{f_X(x)}, \qquad f_X(x) \gt 0.
+$$
 
 For continuous variables, $P(X = x) = 0$, so this is defined by the formula rather than by Chapter 1's definition. Read it as a slice of the joint density at $X = x$, rescaled to area 1.
 
@@ -230,7 +240,9 @@ Margins are row and column sums. $P(Y = 1 \mid X = 1) = 0.3/0.4 = 0.75$.
 
 **Independent random variables**: $X$ and $Y$ are independent if $P(X \in A, Y \in B) = P(X \in A)\,P(Y \in B)$ for all sets $A, B$. Equivalently,
 
-$$f(x, y) = f_X(x)\,f_Y(y) \quad \text{for all } x, y.$$
+$$
+f(x, y) = f_X(x)\,f_Y(y) \quad \text{for all } x, y.
+$$
 
 **Factorization shortcut.** If the support is a rectangle (possibly infinite) and $f(x, y) = g(x)\,h(y)$ for some functions $g, h$, then $X$ and $Y$ are independent.
 
@@ -248,13 +260,17 @@ Everything above extends to random vectors $X = (X_1, \dots, X_k)$. Two named ca
 
 **Multinomial($n, p$)**: $n$ independent trials, each landing in one of $k$ categories with probabilities $p = (p_1, \dots, p_k)$. The counts $X = (X_1, \dots, X_k)$ have
 
-$$P(X = x) = \frac{n!}{x_1! \cdots x_k!}\, p_1^{x_1} \cdots p_k^{x_k}, \qquad x_1 + \cdots + x_k = n.$$
+$$
+P(X = x) = \frac{n!}{x_1! \cdots x_k!}\, p_1^{x_1} \cdots p_k^{x_k}, \qquad x_1 + \cdots + x_k = n.
+$$
 
 Each single count is Binomial($n, p_j$). It is the "Binomial with more than two outcomes", for example dice rolls or survey answers.
 
 **Multivariate Normal** $N(\mu, \Sigma)$: mean vector $\mu$ and covariance matrix $\Sigma$ (symmetric, positive definite), with density
 
-$$f(x) = \frac{1}{(2\pi)^{k/2}|\Sigma|^{1/2}} \exp\Big(-\frac12 (x - \mu)^\top \Sigma^{-1} (x - \mu)\Big).$$
+$$
+f(x) = \frac{1}{(2\pi)^{k/2}|\Sigma|^{1/2}} \exp\Big(-\frac12 (x - \mu)^\top \Sigma^{-1} (x - \mu)\Big).
+$$
 
 Facts to remember:
 
@@ -279,7 +295,9 @@ This method always works. Three steps:
 
 **Example (simulating an Exponential).** Let $U \sim \text{Uniform}(0, 1)$ and $Y = -\beta \log U$. For $y \gt 0$:
 
-$$F_Y(y) = P(-\beta \log U \le y) = P(\log U \ge -y/\beta) = P(U \ge e^{-y/\beta}) = 1 - e^{-y/\beta}.$$
+$$
+F_Y(y) = P(-\beta \log U \le y) = P(\log U \ge -y/\beta) = P(U \ge e^{-y/\beta}) = 1 - e^{-y/\beta}.
+$$
 
 So $Y \sim$ Exponential($\beta$). This is the **inverse transform method**: computers produce uniforms, and $F^{-1}(U)$ has CDF $F$.
 
@@ -287,7 +305,9 @@ So $Y \sim$ Exponential($\beta$). This is the **inverse transform method**: comp
 
 If $r$ is strictly increasing or strictly decreasing on the support of $X$, with inverse $s = r^{-1}$, then
 
-$$f_Y(y) = f_X(s(y))\,\Big|\frac{ds(y)}{dy}\Big|.$$
+$$
+f_Y(y) = f_X(s(y))\,\Big|\frac{ds(y)}{dy}\Big|.
+$$
 
 The absolute derivative accounts for stretching. If $r$ squeezes an interval, the same probability sits on less length, so the density goes up.
 
@@ -306,19 +326,25 @@ Differentiating: $f_S(s) = s$ on $[0, 1]$ and $f_S(s) = 2 - s$ on $[1, 2]$, a tr
 
 ![Unit square with the region below the line x + y = 0.7 shaded, next to the triangular density of the sum](figures/sum-of-two-uniforms.svg)
 
-*Left: the event S ≤ 0.7 inside the unit square, with area 0.7²/2 = 0.245. Right: the same probability as an area under the density of S.*
+*Left: the event $S \le 0.7$ inside the unit square, with area $0.7^2/2 = 0.245$. Right: the same probability as an area under the density of $S$.*
 
 **Jacobian method.** If $(U, V) = r(X, Y)$ is one-to-one with inverse $x = x(u, v)$, $y = y(u, v)$, then
 
-$$f_{U,V}(u, v) = f_{X,Y}\big(x(u, v), y(u, v)\big)\,|J|, \qquad J = \det\begin{pmatrix} \partial x/\partial u & \partial x/\partial v \\ \partial y/\partial u & \partial y/\partial v \end{pmatrix}.$$
+$$
+f_{U,V}(u, v) = f_{X,Y}\big(x(u, v), y(u, v)\big)\,|J|, \qquad J = \det\begin{pmatrix} \partial x/\partial u & \partial x/\partial v \\ \partial y/\partial u & \partial y/\partial v \end{pmatrix}.
+$$
 
 **Example.** $X, Y$ independent $N(0, 1)$, $U = X + Y$, $V = X - Y$. The inverse is $x = (u + v)/2$, $y = (u - v)/2$, so
 
-$$J = \det\begin{pmatrix} 1/2 & 1/2 \\ 1/2 & -1/2 \end{pmatrix} = -\frac12, \qquad |J| = \frac12.$$
+$$
+J = \det\begin{pmatrix} 1/2 & 1/2 \\ 1/2 & -1/2 \end{pmatrix} = -\frac12, \qquad |J| = \frac12.
+$$
 
 Since $x^2 + y^2 = (u^2 + v^2)/2$,
 
-$$f_{U,V}(u, v) = \frac{1}{2\pi} e^{-(u^2 + v^2)/4} \cdot \frac12 = \Big(\frac{1}{\sqrt{4\pi}} e^{-u^2/4}\Big)\Big(\frac{1}{\sqrt{4\pi}} e^{-v^2/4}\Big).$$
+$$
+f_{U,V}(u, v) = \frac{1}{2\pi} e^{-(u^2 + v^2)/4} \cdot \frac12 = \Big(\frac{1}{\sqrt{4\pi}} e^{-u^2/4}\Big)\Big(\frac{1}{\sqrt{4\pi}} e^{-v^2/4}\Big).
+$$
 
 It factors on all of $\mathbb{R}^2$, so $U$ and $V$ are independent, each $N(0, 2)$.
 
@@ -332,11 +358,15 @@ Let $X_1, \dots, X_n$ be IID with CDF $F$ and density $f$.
 
 **Maximum.** $\max_i X_i \le x$ exactly when every $X_i \le x$. By independence,
 
-$$F_{\max}(x) = F(x)^n, \qquad f_{\max}(x) = n\,F(x)^{n-1} f(x).$$
+$$
+F_{\max}(x) = F(x)^n, \qquad f_{\max}(x) = n\,F(x)^{n-1} f(x).
+$$
 
 **Minimum.** $\min_i X_i \gt x$ exactly when every $X_i \gt x$. So
 
-$$F_{\min}(x) = 1 - \big(1 - F(x)\big)^n, \qquad f_{\min}(x) = n\big(1 - F(x)\big)^{n-1} f(x).$$
+$$
+F_{\min}(x) = 1 - \big(1 - F(x)\big)^n, \qquad f_{\min}(x) = n\big(1 - F(x)\big)^{n-1} f(x).
+$$
 
 The trick is always the same: turn a statement about the max (or min) into a statement about *all* the variables.
 
@@ -344,7 +374,9 @@ The trick is always the same: turn a statement about the max (or min) into a sta
 
 **Order statistics (a step beyond the lectures).** Sort the sample: $X_{(1)} \le X_{(2)} \le \cdots \le X_{(n)}$. So $X_{(1)}$ is the minimum and $X_{(n)}$ is the maximum. The $k$-th one has density
 
-$$f_{X_{(k)}}(x) = \frac{n!}{(k-1)!\,(n-k)!}\,F(x)^{k-1}\big(1 - F(x)\big)^{n-k} f(x).$$
+$$
+f_{X_{(k)}}(x) = \frac{n!}{(k-1)!\,(n-k)!}\,F(x)^{k-1}\big(1 - F(x)\big)^{n-k} f(x).
+$$
 
 Reading: choose which observation sits at $x$, which $k - 1$ fall below it, and which $n - k$ fall above. The lectures only needed the minimum and the maximum. Setting $k = 1$ or $k = n$ in this formula gives back the two densities above.
 
@@ -357,4 +389,4 @@ Reading: choose which observation sits at $x$, which $k - 1$ fall below it, and 
 - Know the named distributions by their stories, and check the scale vs rate convention.
 - Independence means the joint factors, on a rectangular support.
 - Transformations: the CDF method always works. The monotone and Jacobian formulas are shortcuts.
-- Max and min: rewrite as "all variables are below (or above) $x$".
+- Max and min: rewrite as "all variables are below (or above) $x$”.

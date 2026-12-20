@@ -55,7 +55,9 @@ The asymmetry is deliberate. We control the chance of convicting an innocent $H_
 
 Partition the parameter space as $\Theta = \Theta_0 \cup \Theta_1$ (disjoint) and test
 
-$$H_0 : \theta \in \Theta_0 \qquad \text{vs} \qquad H_1 : \theta \in \Theta_1.$$
+$$
+H_0 : \theta \in \Theta_0 \qquad \text{vs} \qquad H_1 : \theta \in \Theta_1.
+$$
 
 **Simple hypothesis**: a single value, like $\theta = \theta_0$. **Composite hypothesis**: a set of values, like $\theta \gt \theta_0$.
 
@@ -97,7 +99,9 @@ Let $X_1, \dots, X_n \sim N(\mu, \sigma^2)$ with $\sigma$ known. Test $H_0 : \mu
 
 **Power.** If the true mean is $\mu$, then $Z \sim N(\sqrt n\mu/\sigma,\, 1)$, so
 
-$$\beta(\mu) = P\big(Z' \gt z_{\alpha/2} - \tfrac{\sqrt n\mu}{\sigma}\big) + P\big(Z' \lt -z_{\alpha/2} - \tfrac{\sqrt n\mu}{\sigma}\big), \qquad Z' \sim N(0, 1).$$
+$$
+\beta(\mu) = P\big(Z' \gt z_{\alpha/2} - \tfrac{\sqrt n\mu}{\sigma}\big) + P\big(Z' \lt -z_{\alpha/2} - \tfrac{\sqrt n\mu}{\sigma}\big), \qquad Z' \sim N(0, 1).
+$$
 
 **Numbers.** With $\sigma = 1$, $n = 25$, $\alpha = 0.05$:
 
@@ -107,7 +111,7 @@ $$\beta(\mu) = P\big(Z' \gt z_{\alpha/2} - \tfrac{\sqrt n\mu}{\sigma}\big) + P\b
 
 ![U-shaped power curve of the two-sided test, with minimum 0.05 at the null](figures/power-curve.svg)
 
-*Power of the two-sided test of μ = 0 with n = 25, σ = 1 and α = 0.05. The two marked points are entries of the table above.*
+*Power of the two-sided test of $\mu = 0$ with $n = 25$, $\sigma = 1$ and $\alpha = 0.05$. The two marked points are entries of the table above.*
 
 Observations:
 
@@ -123,15 +127,21 @@ The large-sample version of 8.3 works for any asymptotically Normal estimator.
 
 **Wald test**: for $H_0 : \theta = \theta_0$ vs $H_1 : \theta \ne \theta_0$, with $\hat\theta$ asymptotically Normal,
 
-$$W = \frac{\hat\theta - \theta_0}{\widehat{\text{se}}}, \qquad \text{reject } H_0 \text{ if } |W| \gt z_{\alpha/2}.$$
+$$
+W = \frac{\hat\theta - \theta_0}{\widehat{\text{se}}}, \qquad \text{reject } H_0 \text{ if } |W| \gt z_{\alpha/2}.
+$$
 
 Its size tends to $\alpha$ as $n \to \infty$, by the CLT and Slutsky.
 
 **Example (comparing two proportions).** An A/B test: the old button gets 48 buyers out of 1,000, the new one gets 66 out of 1,000. Test $H_0 : p_B - p_A = 0$.
 
-$$\hat\delta = 0.066 - 0.048 = 0.018, \qquad \widehat{\text{se}} = \sqrt{\frac{0.048 \times 0.952}{1000} + \frac{0.066 \times 0.934}{1000}} \approx 0.0104.$$
+$$
+\hat\delta = 0.066 - 0.048 = 0.018, \qquad \widehat{\text{se}} = \sqrt{\frac{0.048 \times 0.952}{1000} + \frac{0.066 \times 0.934}{1000}} \approx 0.0104.
+$$
 
-$$W = \frac{0.018}{0.0104} \approx 1.74 \lt 1.96.$$
+$$
+W = \frac{0.018}{0.0104} \approx 1.74 \lt 1.96.
+$$
 
 We do not reject at the 5% level.
 
@@ -151,7 +161,9 @@ A yes/no decision at one level hides how strong the evidence is. The p-value rep
 
 **p-value**: the smallest level $\alpha$ at which the test would reject. Equivalently, for a test that rejects for large $T$:
 
-$$\text{p-value} = P_{\theta_0}\big(T \ge t_{\text{obs}}\big),$$
+$$
+\text{p-value} = P_{\theta_0}\big(T \ge t_{\text{obs}}\big),
+$$
 
 the probability, **assuming $H_0$ is true**, of a statistic at least as extreme as the one observed.
 
@@ -181,7 +193,9 @@ the probability, **assuming $H_0$ is true**, of a statistic at least as extreme 
 
 **Pearson's $\chi^2$ test** for counts. Data: counts $X = (X_1, \dots, X_k) \sim$ Multinomial($n, p$). Test $H_0 : p = p_0$.
 
-$$T = \sum_{j=1}^k \frac{(X_j - np_{0j})^2}{np_{0j}} = \sum \frac{(\text{observed} - \text{expected})^2}{\text{expected}}.$$
+$$
+T = \sum_{j=1}^k \frac{(X_j - np_{0j})^2}{np_{0j}} = \sum \frac{(\text{observed} - \text{expected})^2}{\text{expected}}.
+$$
 
 Under $H_0$, $T \rightsquigarrow \chi^2_{k-1}$. Reject for large $T$; the p-value is $P(\chi^2_{k-1} \gt t)$.
 
@@ -189,7 +203,9 @@ Why $k - 1$? The counts must add to $n$, so only $k - 1$ of them are free.
 
 **Example (is a die fair?).** 60 rolls give counts $(5, 8, 9, 8, 10, 20)$. Under fairness each face expects 10.
 
-$$T = \frac{25 + 4 + 1 + 4 + 0 + 100}{10} = 13.4, \qquad p = P(\chi^2_5 \gt 13.4) \approx 0.020.$$
+$$
+T = \frac{25 + 4 + 1 + 4 + 0 + 100}{10} = 13.4, \qquad p = P(\chi^2_5 \gt 13.4) \approx 0.020.
+$$
 
 Reject fairness at the 5% level. Most of $T$ comes from face 6.
 
@@ -201,7 +217,9 @@ Reject fairness at the 5% level. Most of $T$ comes from face 6.
 
 **Likelihood ratio statistic** for $H_0 : \theta \in \Theta_0$ vs $H_1 : \theta \notin \Theta_0$:
 
-$$\lambda = 2\log\frac{\sup_{\theta \in \Theta}\mathcal{L}(\theta)}{\sup_{\theta \in \Theta_0}\mathcal{L}(\theta)} = 2\big(\ell(\hat\theta) - \ell(\hat\theta_0)\big),$$
+$$
+\lambda = 2\log\frac{\sup_{\theta \in \Theta}\mathcal{L}(\theta)}{\sup_{\theta \in \Theta_0}\mathcal{L}(\theta)} = 2\big(\ell(\hat\theta) - \ell(\hat\theta_0)\big),
+$$
 
 where $\hat\theta$ is the unrestricted MLE and $\hat\theta_0$ is the MLE within $\Theta_0$.
 
@@ -209,13 +227,17 @@ Idea: how much better does the best unrestricted model explain the data than the
 
 **Theorem.** Under regularity, if $\Theta$ has $r$ free parameters and $\Theta_0$ has $q$, then under $H_0$
 
-$$\lambda \rightsquigarrow \chi^2_{r - q}.$$
+$$
+\lambda \rightsquigarrow \chi^2_{r - q}.
+$$
 
 Reject for large $\lambda$; the p-value is $P(\chi^2_{r-q} \gt \lambda_{\text{obs}})$.
 
 **Example (Poisson).** Errors per hour $3, 1, 4, 2$, so $n = 4$ and $\hat\lambda = 2.5$. Test $H_0 : \lambda = 1$. Up to constants that cancel, $\ell(\lambda) = (\sum x_i)\log\lambda - n\lambda$, so
 
-$$\lambda_{\text{LR}} = 2\Big[\textstyle\sum x_i\,\log\frac{\hat\lambda}{1} - n(\hat\lambda - 1)\Big] = 2\,[10\log 2.5 - 6] \approx 6.33.$$
+$$
+\lambda_{\text{LR}} = 2\Big[\textstyle\sum x_i\,\log\frac{\hat\lambda}{1} - n(\hat\lambda - 1)\Big] = 2\,[10\log 2.5 - 6] \approx 6.33.
+$$
 
 With $r - q = 1 - 0 = 1$: $p = P(\chi^2_1 \gt 6.33) \approx 0.012$.
 
@@ -237,7 +259,9 @@ For comparison, the Wald test gives $W = (2.5 - 1)/\sqrt{2.5/4} \approx 1.90$ an
 
 **Example.** A new process gives $(7, 9)$, the old one gives $(3, 4, 5)$. Observed difference in means: $8 - 4 = 4$. There are $\binom{5}{2} = 10$ ways to choose which two values are "new". Only the real labelling gives a difference of 4 or more in absolute value, so
 
-$$p = \frac{1}{10} = 0.1.$$
+$$
+p = \frac{1}{10} = 0.1.
+$$
 
 Note that with 5 data points the smallest possible p-value is $0.1$, so this test can *never* reject at 5%. Small samples have little power whatever method you use.
 
@@ -271,7 +295,9 @@ If the p-values are independent, BH controls the FDR at level $\alpha$.
 
 **Example.** Ten tests, $\alpha = 0.05$, sorted p-values
 
-$$0.001,\ 0.008,\ 0.039,\ 0.041,\ 0.042,\ 0.060,\ 0.074,\ 0.205,\ 0.212,\ 0.216.$$
+$$
+0.001,\ 0.008,\ 0.039,\ 0.041,\ 0.042,\ 0.060,\ 0.074,\ 0.205,\ 0.212,\ 0.216.
+$$
 
 - **No correction**: 5 rejections (all below 0.05).
 - **Bonferroni** (threshold $0.005$): 1 rejection.
@@ -291,7 +317,9 @@ Which test is *best*? For the simplest case there is a complete answer.
 
 **Neyman–Pearson lemma.** For a simple null vs a simple alternative, $H_0 : \theta = \theta_0$ vs $H_1 : \theta = \theta_1$, let
 
-$$T = \frac{\mathcal{L}(\theta_1)}{\mathcal{L}(\theta_0)}.$$
+$$
+T = \frac{\mathcal{L}(\theta_1)}{\mathcal{L}(\theta_0)}.
+$$
 
 The test that rejects when $T \gt k$, with $k$ chosen so that $P_{\theta_0}(T \gt k) = \alpha$, has the **highest power** among all tests of size $\alpha$.
 

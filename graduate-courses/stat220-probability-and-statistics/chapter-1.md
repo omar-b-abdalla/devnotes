@@ -50,9 +50,11 @@ It is the forward half of the subject: given a description of a random process, 
 
 **Example.** Flip a coin three times.
 
-$$\Omega = \lbrace HHH, HHT, HTH, THH, HTT, THT, TTH, TTT\rbrace .$$
+$$
+\Omega = \lbrace \text{HHH}, \text{HHT}, \text{HTH}, \text{THH}, \text{HTT}, \text{THT}, \text{TTH}, \text{TTT}\rbrace .
+$$
 
-The event "exactly two heads" is $A = \lbrace HHT, HTH, THH\rbrace$.
+The event "exactly two heads" is $A = \lbrace \text{HHT}, \text{HTH}, \text{THH}\rbrace$.
 
 Sample spaces can be infinite. The time until a light bulb fails has $\Omega = [0, \infty)$.
 
@@ -82,7 +84,9 @@ A **probability** (probability measure) is a function $P$ that assigns a number 
 2. **Normalization**: $P(\Omega) = 1$.
 3. **Countable additivity**: if $A_1, A_2, \dots$ are disjoint, then
 
-$$P\Big(\bigcup_{i=1}^{\infty} A_i\Big) = \sum_{i=1}^{\infty} P(A_i).$$
+$$
+P\Big(\bigcup_{i=1}^{\infty} A_i\Big) = \sum_{i=1}^{\infty} P(A_i).
+$$
 
 Two ways to read $P(A)$:
 
@@ -106,7 +110,7 @@ Each rule below comes from splitting an event into disjoint pieces and applying 
 
 ### Which subsets get a probability
 
-For finite or countable $\Omega$, every subset can be an event. For $\Omega = [0, 1]$ it can be proved that no probability can be assigned to *every* subset while keeping the axioms and "length" as probability. The fix is to only assign probabilities to a well-behaved collection of subsets, called a **σ-algebra** (closed under complements and countable unions). Every set you will meet in practice is in it, so in this course we can mostly ignore the issue.
+For finite or countable $\Omega$, every subset can be an event. For $\Omega = [0, 1]$ it can be proved that no probability can be assigned to *every* subset while keeping the axioms and "length" as probability. The fix is to only assign probabilities to a well-behaved collection of subsets, called a **$\sigma$-algebra** (closed under complements and countable unions). Every set you will meet in practice is in it, so in this course we can mostly ignore the issue.
 
 ---
 
@@ -128,7 +132,9 @@ For finite or countable $\Omega$, every subset can be an event. For $\Omega = [0
 
 If $\Omega$ is finite and every outcome is equally likely, then
 
-$$P(A) = \frac{|A|}{|\Omega|},$$
+$$
+P(A) = \frac{|A|}{|\Omega|},
+$$
 
 where $|A|$ is the number of outcomes in $A$. Probability becomes counting.
 
@@ -146,7 +152,9 @@ where $|A|$ is the number of outcomes in $A$. Probability becomes counting.
 
 Count ordered birthday lists. Without restriction there are $365^{23}$. With all birthdays different there are $365 \times 364 \times \cdots \times 343$. So
 
-$$P(\text{no match}) = \frac{365 \times 364 \times \cdots \times 343}{365^{23}} \approx 0.493.$$
+$$
+P(\text{no match}) = \frac{365 \times 364 \times \cdots \times 343}{365^{23}} \approx 0.493.
+$$
 
 The chance of at least one shared birthday is slightly above $1/2$. The reason: there are $\binom{23}{2} = 253$ pairs of people, and each pair is a chance for a match.
 
@@ -160,7 +168,9 @@ The chance of at least one shared birthday is slightly above $1/2$. The reason: 
 
 **Independent events**: $A$ and $B$ are independent if
 
-$$P(A \cap B) = P(A)\,P(B).$$
+$$
+P(A \cap B) = P(A)\,P(B).
+$$
 
 Intuition: learning that $B$ happened does not change the chance of $A$ (made precise in 1.7).
 
@@ -170,7 +180,9 @@ Independence is either **assumed** (separate coin flips, unrelated users) or **c
 
 **Mutual independence**: a collection $A_1, \dots, A_n$ is independent if for *every* sub-collection $A_{i_1}, \dots, A_{i_k}$,
 
-$$P(A_{i_1} \cap \cdots \cap A_{i_k}) = P(A_{i_1}) \cdots P(A_{i_k}).$$
+$$
+P(A_{i_1} \cap \cdots \cap A_{i_k}) = P(A_{i_1}) \cdots P(A_{i_k}).
+$$
 
 **Pairwise independence is not enough.** Flip two fair coins. Let $A$ = "first is heads", $B$ = "second is heads", $C$ = "the two coins match".
 
@@ -186,7 +198,9 @@ $$P(A_{i_1} \cap \cdots \cap A_{i_k}) = P(A_{i_1}) \cdots P(A_{i_k}).$$
 
 **Conditional probability**: if $P(B) \gt 0$, the probability of $A$ given $B$ is
 
-$$P(A \mid B) = \frac{P(A \cap B)}{P(B)}.$$
+$$
+P(A \mid B) = \frac{P(A \cap B)}{P(B)}.
+$$
 
 Picture: once we know $B$ happened, $B$ becomes the new sample space. We keep only the part of $A$ inside $B$ and rescale so that $B$ has total probability 1.
 
@@ -204,7 +218,9 @@ Facts worth remembering:
 
 Rearranging the definition: $P(A \cap B) = P(A \mid B)\,P(B)$. For more events, chain it:
 
-$$P(A_1 \cap A_2 \cap A_3) = P(A_1)\,P(A_2 \mid A_1)\,P(A_3 \mid A_1 \cap A_2).$$
+$$
+P(A_1 \cap A_2 \cap A_3) = P(A_1)\,P(A_2 \mid A_1)\,P(A_3 \mid A_1 \cap A_2).
+$$
 
 **Example.** Draw two cards without replacement. $P(\text{both aces}) = \frac{4}{52} \times \frac{3}{51} = \frac{1}{221}$.
 
@@ -212,13 +228,17 @@ $$P(A_1 \cap A_2 \cap A_3) = P(A_1)\,P(A_2 \mid A_1)\,P(A_3 \mid A_1 \cap A_2).$
 
 If $A_1, \dots, A_k$ partition $\Omega$ and each has positive probability, then for any $B$
 
-$$P(B) = \sum_{i=1}^{k} P(B \mid A_i)\,P(A_i).$$
+$$
+P(B) = \sum_{i=1}^{k} P(B \mid A_i)\,P(A_i).
+$$
 
 Split $B$ into the pieces $B \cap A_i$, which are disjoint, and use the multiplication rule on each.
 
 **Example.** A factory has two machines. Machine 1 makes 70% of the parts with a 2% defect rate. Machine 2 makes 30% with a 5% defect rate. The overall defect rate is
 
-$$0.02 \times 0.7 + 0.05 \times 0.3 = 0.014 + 0.015 = 0.029.$$
+$$
+0.02 \times 0.7 + 0.05 \times 0.3 = 0.014 + 0.015 = 0.029.
+$$
 
 ---
 
@@ -226,7 +246,9 @@ $$0.02 \times 0.7 + 0.05 \times 0.3 = 0.014 + 0.015 = 0.029.$$
 
 **Bayes' theorem**: if $A_1, \dots, A_k$ partition $\Omega$, each $P(A_i) \gt 0$, and $P(B) \gt 0$, then
 
-$$P(A_i \mid B) = \frac{P(B \mid A_i)\,P(A_i)}{\sum_{j=1}^{k} P(B \mid A_j)\,P(A_j)}.$$
+$$
+P(A_i \mid B) = \frac{P(B \mid A_i)\,P(A_i)}{\sum_{j=1}^{k} P(B \mid A_j)\,P(A_j)}.
+$$
 
 Names for the pieces:
 
@@ -238,13 +260,17 @@ The numerator is "prior times likelihood". The denominator is just the sum of th
 
 **Example (spam filter).** 20% of emails are spam. The word "free" appears in 60% of spam and 5% of normal emails. Given that an email contains "free":
 
-$$P(\text{spam} \mid \text{free}) = \frac{0.6 \times 0.2}{0.6 \times 0.2 + 0.05 \times 0.8} = \frac{0.12}{0.16} = 0.75.$$
+$$
+P(\text{spam} \mid \text{free}) = \frac{0.6 \times 0.2}{0.6 \times 0.2 + 0.05 \times 0.8} = \frac{0.12}{0.16} = 0.75.
+$$
 
 One word moved the probability from 20% to 75%.
 
 **Example (which machine?).** Back to the factory in 1.7: a part is defective. Which machine made it?
 
-$$P(\text{machine 2} \mid \text{defect}) = \frac{0.015}{0.029} \approx 0.517.$$
+$$
+P(\text{machine 2} \mid \text{defect}) = \frac{0.015}{0.029} \approx 0.517.
+$$
 
 Machine 2 makes only 30% of parts but more than half of the defects.
 

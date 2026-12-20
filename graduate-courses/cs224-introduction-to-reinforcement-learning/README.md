@@ -29,7 +29,7 @@ My notes for KAUST CS 224 (Fall 2026). They can be read without the course mater
 | 4 | [Finite-Horizon Dynamic Programming](chapter-4.md) | backward induction, principle of optimality, Bellman operator |
 | 5 | [Bellman Operators, Policy Evaluation and Value Iteration](chapter-5.md) | monotonicity, contraction, fixed points, greedy policies, stopping rules |
 | 6 | [Policy Iteration and the LP View](chapter-6.md) | policy improvement theorem, GPI, linear-programming formulation |
-| 7 | [Monte Carlo Methods](chapter-7.md) | first/every-visit, action values, ε-soft control, importance sampling |
+| 7 | [Monte Carlo Methods](chapter-7.md) | first/every-visit, action values, $\varepsilon$-soft control, importance sampling |
 | 8 | [TD Learning, SARSA and Q-Learning](chapter-8.md) | TD(0), TD vs MC, SARSA, Q-learning, Dyna |
 | 9 | [Linear Function Approximation and the Deadly Triad](chapter-9.md) | features, semi-gradient TD, linear Q-learning, divergence |
 | 10 | [Neural Networks and How to Train Them](chapter-10.md) | perceptrons, gradient descent, SGD, softmax and log loss, Adam, CNNs |

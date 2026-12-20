@@ -48,19 +48,19 @@ status: "published"
 
 1. **Conjunction**
    - *logical operation*: $\land$
-   - *example*: $p \land q$ read as " $p$ and $q$ "
+   - *example*: $p \land q$ read as “$p$ and $q$”
    - *explanation*: Only true when all operands are true.
 2. **Disjunction (Inclusive Or)**
    - *logical operation*: $\lor$
-   - *example*: $p \lor q$ read as " $p$ or $q$ "
+   - *example*: $p \lor q$ read as “$p$ or $q$”
    - *explanation*: Only false when all operands are false.
 3. **Exclusive Or (XOR)**
    - *logical operation*: $\oplus$
-   - *example*: $p \oplus q$ read as either " $p$ or $q$ "
+   - *example*: $p \oplus q$ read as either “$p$ or $q$”
    - *explanation*: Only true when an odd number of operands is true.
 4. **Negation**
    - *logical operation*: $\neg$
-   - *example*: $\neg\:p$ read as "not $p$"
+   - *example*: $\neg\:p$ read as "not $p$”
    - *explanation*: Flips the truth value of the variable after it.
 
 ---
@@ -93,7 +93,7 @@ $(p \land q) \lor (\neg p \land r) = \text{False}$
 ### 1.3 Conditional Statements
 
 - The **conditional operation** is written as $\rightarrow$.
-- $p \rightarrow q$ is read "if $p$, then $q$"
+- $p \rightarrow q$ is read "if $p$, then $q$”
 - It is only false if $p$ is true and $q$ is false.
 - A compound proposition that uses a conditional operation is a **conditional proposition**
 - $p$ is the **hypothesis** and $q$ is the **conclusion**.
@@ -204,18 +204,18 @@ $$
 - The **domain** of a variable in a predicate is the set of all possible values for the variable.
 - Even if it has a truth value, as long as it contains a variable, it is still a predicate.
 - Another way to change a predicate into a proposition is to use quantifiers.
-- $\forall$ is a **universal quantifier**, and $\forall xP(x)$ is a **universally quantified statement**.
+- $\forall$ is a **universal quantifier**, and $\forall x\, P(x)$ is a **universally quantified statement**.
 
 $$
-\forall xP(x) = P(a_{1}) \land P(a_{2}) \land \ldots \land P(a_k)
+\forall x\, P(x) \equiv P(a_{1}) \land P(a_{2}) \land \cdots \land P(a_k)
 $$
 
 - A **counterexample** for a universally quantified statement is an element in the domain for which the predicate is false.
-- A $\exists$ is an **existential quantifier**, and $\exists xP(x)$ is an **existentially quantified statement**.
+- A $\exists$ is an **existential quantifier**, and $\exists x\, P(x)$ is an **existentially quantified statement**.
 - *Both the exists and the forall are propositions.*
 
 $$
-\exists xP(x) = P(a_{1}) \lor P(a_{2}) \lor \ldots \lor P(a_k)
+\exists x\, P(x) \equiv P(a_{1}) \lor P(a_{2}) \lor \cdots \lor P(a_k)
 $$
 
 - An **example** for an existentially quantified statement is an element in the domain for which the predicate is true.
@@ -224,20 +224,20 @@ $$
 ### 1.7 Quantified Statements
 
 - Universally and existentially quantified statements could consist logical operations.
-- $\exists x(P(x) \land O(x))$ -> There exists an $x$ where $P(x)$ and $O(x)$ are both true.
+- $\exists x\, (P(x) \land O(x))$ → There exists an $x$ where $P(x)$ and $O(x)$ are both true.
 - Be aware of the parenthesis' placement after the quantifiers.
-- $P(x)$ -> **free variable** bcz variable can take any value in the domain
-- $\forall P(x)$ -> **bound variable** bcz variable is bound to quantifier
+- $P(x)$ → **free variable** bcz variable can take any value in the domain
+- $\forall x\, P(x)$ → **bound variable** bcz variable is bound to quantifier
 - A statement with no free variables is a proposition since we can determine its truth value.
 
 ### 1.8 De Morgan's law for quantified statements
 
 $$
-Domain = {a_1, a_2, \ldots, a_n}
-\\
-\neg \forall P(x) \equiv \exists x \neg P(x)
-\\
-\neg (P(a_1) \land P(a_2) \land \ldots \land P(a_n)) = \neg P(a_1) \lor \neg P(a_2) \lor \ldots \lor \neg P(a_n)
+\begin{gathered}
+\text{Domain} = \{a_1, a_2, \ldots, a_n\} \\
+\neg \forall x\, P(x) \equiv \exists x\, \neg P(x) \\
+\neg \big(P(a_1) \land P(a_2) \land \cdots \land P(a_n)\big) \equiv \neg P(a_1) \lor \neg P(a_2) \lor \cdots \lor \neg P(a_n)
+\end{gathered}
 $$
 
 - For both quantified statements, you enter the negation inside and switch the quantifier symbol.
@@ -254,16 +254,16 @@ $$
   - The **$\exists$ player** picks the values of the variables bound by $\exists$ and wants the statement to be true.
   - The **$\forall$ player** picks the values of the variables bound by $\forall$ and wants the statement to be false.
   - They pick in the order the quantifiers appear. The statement is true if the $\exists$ player can always win.
-  - e.g. $\forall x \exists y (x + y = 0)$ over the integers is true: whatever $x$ the $\forall$ player picks, the $\exists$ player answers with $y = -x$.
+  - e.g. $\forall x \exists y\, (x + y = 0)$ over the integers is true: whatever $x$ the $\forall$ player picks, the $\exists$ player answers with $y = -x$.
 
 - De Morgan's law works the same way with nested quantifiers: push the negation in one quantifier at a time and flip each one.
 
 $$
 \begin{aligned}
-\neg \forall x \forall y P(x, y) &\equiv \exists x \exists y \neg P(x, y) \\
-\neg \forall x \exists y P(x, y) &\equiv \exists x \forall y \neg P(x, y) \\
-\neg \exists x \forall y P(x, y) &\equiv \forall x \exists y \neg P(x, y) \\
-\neg \exists x \exists y P(x, y) &\equiv \forall x \forall y \neg P(x, y)
+\neg \forall x \forall y\, P(x, y) &\equiv \exists x \exists y\, \neg P(x, y) \\
+\neg \forall x \exists y\, P(x, y) &\equiv \exists x \forall y\, \neg P(x, y) \\
+\neg \exists x \forall y\, P(x, y) &\equiv \forall x \exists y\, \neg P(x, y) \\
+\neg \exists x \exists y\, P(x, y) &\equiv \forall x \forall y\, \neg P(x, y)
 \end{aligned}
 $$
 
@@ -273,19 +273,19 @@ $$
 
 #### Using logic to express 'everyone else'
 
-- Let $M(x, y)$ mean "$x$ sent an email to $y$", where the domain is the people in a team.
-- "Everyone sent an email to everyone else" is $\forall x \forall y ((x \neq y) \rightarrow M(x, y))$.
-- Without the $(x \neq y)$ part, $\forall x \forall y M(x, y)$ would also need everyone to email themselves, so it can be false even when the first one is true.
+- Let $M(x, y)$ mean “$x$ sent an email to $y$”, where the domain is the people in a team.
+- "Everyone sent an email to everyone else" is $\forall x \forall y\, ((x \neq y) \rightarrow M(x, y))$.
+- Without the $(x \neq y)$ part, $\forall x \forall y\, M(x, y)$ would also need everyone to email themselves, so it can be false even when the first one is true.
 
 #### Expressing uniqueness
 
-$\exists x (L(x) \land \forall y ((x ≠ y) \to \neg L(y)))$
+$\exists x\, (L(x) \land \forall y\, ((x \neq y) \to \neg L(y)))$
 
 #### Moving quantifiers in logical statements
 
 You can move a quantifier to the beginning as long as it does not pass another quantifier.
 
-For example, $\forall x (A(x) \rightarrow \exists y M(x, y))$ is logically equivalent to $\forall x \exists y (A(x) \rightarrow M(x, y))$
+For example, $\forall x\, (A(x) \rightarrow \exists y\, M(x, y))$ is logically equivalent to $\forall x \exists y\, (A(x) \rightarrow M(x, y))$
 
 ---
 
@@ -296,18 +296,17 @@ An **argument** is a sequence of propositions, called **hypotheses**, followed b
 A **valid** argument is one where conclusion is true for every truth assignment to variables that cause the hypotheses to be true, otherwise it is **invalid**.
 
 $$
-h_1
-\\
-h_2
-\\
-\ldots
-\\
-h_{n}
-\\
+\begin{array}{l}
+h_1 \\
+h_2 \\
+\vdots \\
+h_n \\
+\hline
 \therefore c
+\end{array}
 $$
 
-This is valid whenever $( h_{1} \land h_{2} \land \ldots \land h_{n} )  \rightarrow c$ is a tautology.
+This is valid whenever $(h_1 \land h_2 \land \cdots \land h_n) \rightarrow c$ is a tautology.
 
 To use a truth table to establish the validity of an argument, a truth table is constructed for all the hypotheses and the conclusion. Each row in which all the hypotheses are true is examined.
 If the conclusion is true in each of the examined rows, then the argument is valid.
@@ -363,10 +362,10 @@ If introduced for first time in proof, the definition is labeled 'Element defini
 
 | Rule | From | Conclude |
 | --- | --- | --- |
-| Universal instantiation | $\forall x P(x)$, and $c$ is any element | $P(c)$ |
-| Universal generalization | $P(c)$ for an **arbitrary** element $c$ | $\forall x P(x)$ |
-| Existential instantiation | $\exists x P(x)$ | $P(c)$ for a **new** particular element $c$ |
-| Existential generalization | $P(c)$ for some element $c$ | $\exists x P(x)$ |
+| Universal instantiation | $\forall x\, P(x)$, and $c$ is any element | $P(c)$ |
+| Universal generalization | $P(c)$ for an **arbitrary** element $c$ | $\forall x\, P(x)$ |
+| Existential instantiation | $\exists x\, P(x)$ | $P(c)$ for a **new** particular element $c$ |
+| Existential generalization | $P(c)$ for some element $c$ | $\exists x\, P(x)$ |
 
 </div>
 

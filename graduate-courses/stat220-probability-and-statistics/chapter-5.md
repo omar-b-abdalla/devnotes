@@ -53,7 +53,9 @@ This chapter sets up the language for all three and covers the first two.
 
 **Parametric model**: the distributions are indexed by finitely many numbers.
 
-$$\mathfrak{F} = \lbrace f(x; \theta) : \theta \in \Theta\rbrace,$$
+$$
+\mathfrak{F} = \lbrace f(x; \theta) : \theta \in \Theta\rbrace,
+$$
 
 where $\theta$ is the **parameter** and $\Theta$ is the **parameter space**.
 
@@ -85,7 +87,7 @@ A useful picture: imagine 1,000 parallel worlds, each running the same experimen
 
 ![Eight simulated samples each with its estimate marked, above a histogram of the estimates from 1,000 simulated samples](figures/sampling-distribution-worlds.svg)
 
-*Simulated: every world draws 12 values from N(5, 2²) and estimates θ = 5 by the sample mean. Top: eight of the worlds. Bottom: the estimates from 1,000 worlds.*
+*Simulated: every world draws 12 values from $N(5, 2^2)$ and estimates $\theta = 5$ by the sample mean. Top: eight of the worlds. Bottom: the estimates from 1,000 worlds.*
 
 ---
 
@@ -101,7 +103,9 @@ A useful picture: imagine 1,000 parallel worlds, each running the same experimen
 
 **Theorem (bias–variance decomposition).**
 
-$$\text{MSE} = \text{bias}^2(\hat\theta_n) + V_\theta(\hat\theta_n).$$
+$$
+\text{MSE} = \text{bias}^2(\hat\theta_n) + V_\theta(\hat\theta_n).
+$$
 
 **Proof.** Write $\bar\theta = E_\theta(\hat\theta_n)$ and split the error as $(\hat\theta_n - \bar\theta) + (\bar\theta - \theta)$. Squaring gives three terms. The cross term is $2(\bar\theta - \theta)\,E(\hat\theta_n - \bar\theta) = 0$. What is left is $V(\hat\theta_n) + (\bar\theta - \theta)^2$. $\blacksquare$
 
@@ -149,7 +153,9 @@ Most estimators in this course are both consistent and asymptotically Normal. Th
 
 **$1 - \alpha$ confidence interval**: an interval $C_n = (a, b)$ whose endpoints are functions of the data, such that
 
-$$P_\theta(\theta \in C_n) \ge 1 - \alpha \quad \text{for every } \theta.$$
+$$
+P_\theta(\theta \in C_n) \ge 1 - \alpha \quad \text{for every } \theta.
+$$
 
 The left side is the **coverage**. Common choices are $\alpha = 0.05$ (95%) and $\alpha = 0.1$ (90%).
 
@@ -157,11 +163,11 @@ The left side is the **coverage**. Common choices are $\alpha = 0.05$ (95%) and 
 
 The interval is random. $\theta$ is fixed. "95%" describes the *recipe*: in 95% of the parallel worlds, the interval built by the recipe catches $\theta$.
 
-**Careful.** After you compute $(0.088, 0.152)$, it is wrong to say "there is a 95% probability that $p$ is in $(0.088, 0.152)$". Either it is or it is not. The 95% is a promise about the long run of intervals.
+**Careful.** After you compute $(0.088, 0.152)$, it is wrong to say "there is a 95% probability that $p$ is in $(0.088, 0.152)$”. Either it is or it is not. The 95% is a promise about the long run of intervals.
 
 ![Fifty horizontal confidence intervals around a vertical line at the true value; five of them miss it](figures/ci-coverage.svg)
 
-*Simulated: 50 worlds, each with n = 30 draws from N(0, 1) and the interval x̄ ± 1.96/√30. In the long run 95% of such intervals catch the true value; in this run 45 of 50 did.*
+*Simulated: 50 worlds, each with $n = 30$ draws from $N(0, 1)$ and the interval $\bar{x} \pm 1.96/\sqrt{30}$. In the long run 95% of such intervals catch the true value; in this run 45 of 50 did.*
 
 Confidence intervals are not unique. A one-sided interval, or one with unequal tails, can have the same coverage. Usually the shortest is preferred.
 
@@ -169,7 +175,9 @@ Confidence intervals are not unique. A one-sided interval, or one with unequal t
 
 If $\hat\theta_n$ is asymptotically Normal, then
 
-$$C_n = \big(\hat\theta_n - z_{\alpha/2}\,\widehat{\text{se}},\; \hat\theta_n + z_{\alpha/2}\,\widehat{\text{se}}\big)$$
+$$
+C_n = \big(\hat\theta_n - z_{\alpha/2}\,\widehat{\text{se}},\; \hat\theta_n + z_{\alpha/2}\,\widehat{\text{se}}\big)
+$$
 
 has coverage tending to $1 - \alpha$. For 95%, $z_{0.025} \approx 1.96$.
 
@@ -177,7 +185,9 @@ has coverage tending to $1 - \alpha$. For 95%, $z_{0.025} \approx 1.96$.
 
 **Example.** 400 users see an ad and 48 click, so $\hat p = 0.12$.
 
-$$\widehat{\text{se}} = \sqrt{\frac{0.12 \times 0.88}{400}} \approx 0.0162, \qquad 0.12 \pm 1.96 \times 0.0162 = (0.088,\; 0.152).$$
+$$
+\widehat{\text{se}} = \sqrt{\frac{0.12 \times 0.88}{400}} \approx 0.0162, \qquad 0.12 \pm 1.96 \times 0.0162 = (0.088,\; 0.152).
+$$
 
 ### Exact intervals from a pivot
 
@@ -187,7 +197,9 @@ Recipe: find a pivot $Q$, find numbers $q_1, q_2$ with $P(q_1 \le Q \le q_2) = 1
 
 **Example.** $X_1, \dots, X_n \sim$ Uniform(0, $\theta$) with maximum $X_{(n)}$. Then $Q = X_{(n)}/\theta$ is the maximum of $n$ Uniform(0, 1) variables, so $P(Q \le q) = q^n$ (Chapter 2), whatever $\theta$ is. Since $Q \le 1$ always, choose $P(\alpha^{1/n} \le Q \le 1) = 1 - \alpha$. Rearranging:
 
-$$\alpha^{1/n} \le \frac{X_{(n)}}{\theta} \le 1 \iff X_{(n)} \le \theta \le \frac{X_{(n)}}{\alpha^{1/n}}.$$
+$$
+\alpha^{1/n} \le \frac{X_{(n)}}{\theta} \le 1 \iff X_{(n)} \le \theta \le \frac{X_{(n)}}{\alpha^{1/n}}.
+$$
 
 This interval has coverage exactly $1 - \alpha$ for every $n$, no CLT needed. With $n = 10$, $X_{(n)} = 4.2$ and $\alpha = 0.05$: $(4.2,\; 4.2/0.05^{0.1}) \approx (4.2,\; 5.67)$.
 
@@ -195,7 +207,9 @@ This interval has coverage exactly $1 - \alpha$ for every $n$, no CLT needed. Wi
 
 For Bernoulli data, setting the Hoeffding bound $2e^{-2n\varepsilon^2}$ equal to $\alpha$ gives
 
-$$\hat p \pm \varepsilon_n, \qquad \varepsilon_n = \sqrt{\frac{\log(2/\alpha)}{2n}}.$$
+$$
+\hat p \pm \varepsilon_n, \qquad \varepsilon_n = \sqrt{\frac{\log(2/\alpha)}{2n}}.
+$$
 
 Its coverage is at least $1 - \alpha$ for *every* $n$, not just large $n$. The price is width: with $n = 400$ and $\alpha = 0.05$, $\varepsilon_n \approx 0.068$, about twice the Normal interval's half-width of $0.032$.
 
@@ -211,7 +225,7 @@ A **hypothesis test** asks whether the data are compatible with a specific claim
 
 - A model is a set of candidate distributions; parametric models have finitely many parameters.
 - An estimator is a random variable; picture its histogram across parallel worlds.
-- MSE = bias² + variance. A biased estimator can win.
+- MSE = bias$^2$ + variance. A biased estimator can win.
 - Consistency: bias and se both shrinking to 0 is enough.
 - A 95% CI is a recipe that catches $\theta$ 95% of the time. The typical one is $\hat\theta \pm 1.96\,\widehat{\text{se}}$.
 - Pivots give exact intervals. Hoeffding gives finite-sample guarantees at the cost of width.

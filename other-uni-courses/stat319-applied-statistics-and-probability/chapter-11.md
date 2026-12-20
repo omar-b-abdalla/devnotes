@@ -168,7 +168,7 @@ $$
 ### Least Squares Regression Properties
 
 - The residuals of the least squares line sum to zero: $\sum (y - \hat{y}) = 0$.
-- The sum of squared residuals, $SSE = \sum (y - \hat{y})^2$, is the smallest possible for this data.
+- The sum of squared residuals, $\text{SSE} = \sum (y - \hat{y})^2$, is the smallest possible for this data.
 - The line always passes through $(\bar{x}, \bar{y})$.
 - $\hat{\beta}_0$ and $\hat{\beta}_1$ are unbiased estimates of $\beta_0$ and $\beta_1$.
 - Only predict **within the range** of the $x$ values in the data (interpolation). Outside that range (extrapolation), the line may no longer describe the relationship.
@@ -179,22 +179,22 @@ For each point, the distance from $\bar{y}$ splits into a part the line explains
 
 ![A regression line with one point, showing the total, explained and unexplained deviations from the mean](figures/variation-decomposition.svg)
 
-- **SST** (total sum of squares): how much the $y_i$ vary around $\bar{y}$. $SST = \sum (y_i - \bar{y})^2 = S_{yy}$.
-- **SSR** (regression sum of squares): the *explained* part, due to the relationship between $x$ and $y$. $SSR = \sum (\hat{y}_i - \bar{y})^2$.
-- **SSE** (error sum of squares): the *unexplained* part, due to everything else. $SSE = \sum (y_i - \hat{y}_i)^2$.
+- **SST** (total sum of squares): how much the $y_i$ vary around $\bar{y}$. $\text{SST} = \sum (y_i - \bar{y})^2 = S_{yy}$.
+- **SSR** (regression sum of squares): the *explained* part, due to the relationship between $x$ and $y$. $\text{SSR} = \sum (\hat{y}_i - \bar{y})^2$.
+- **SSE** (error sum of squares): the *unexplained* part, due to everything else. $\text{SSE} = \sum (y_i - \hat{y}_i)^2$.
 
 $$
-SST = SSR + SSE
+\text{SST} = \text{SSR} + \text{SSE}
 $$
 
 $$
-SST = S_{yy}, \qquad SSR = \hat{\beta}_1 S_{xy} = \frac{S_{xy}^2}{S_{xx}}, \qquad SSE = S_{yy} - \frac{S_{xy}^2}{S_{xx}}
+\text{SST} = S_{yy}, \qquad \text{SSR} = \hat{\beta}_1 S_{xy} = \frac{S_{xy}^2}{S_{xx}}, \qquad \text{SSE} = S_{yy} - \frac{S_{xy}^2}{S_{xx}}
 $$
 
 - The **coefficient of determination** $R^2$ (a measure of goodness of fit) is the share of the variation in $y$ that the variation in $x$ explains:
 
 $$
-R^2 = \frac{SSR}{SST}, \qquad 0 \le R^2 \le 1
+R^2 = \frac{\text{SSR}}{\text{SST}}, \qquad 0 \le R^2 \le 1
 $$
 
 - With a single $x$, $R^2 = r^2$, the square of the correlation coefficient.
@@ -210,10 +210,10 @@ $$
 - The variance of the points around the regression line is estimated by the **mean squared error**:
 
 $$
-\hat{\sigma}^2 = MSE = \frac{SSE}{n - 2}
+\hat{\sigma}^2 = \text{MSE} = \frac{\text{SSE}}{n - 2}
 $$
 
-- Judge it relative to the size of the $y$ values. Its square root is the **standard error of the estimate**, $s_e = \hat{\sigma} = \sqrt{MSE}$.
+- Judge it relative to the size of the $y$ values. Its square root is the **standard error of the estimate**, $s_e = \hat{\sigma} = \sqrt{\text{MSE}}$.
 - The standard errors of the slope and the intercept:
 
 $$
@@ -230,9 +230,9 @@ $$
 
 | Source | df | SS | MS | $F_0$ |
 | --- | --- | --- | --- | --- |
-| Regression | $k = 1$ | $SSR = S_{xy}^2 / S_{xx}$ | $MSR = SSR / k$ | $MSR / MSE$ |
-| Error | $n - k - 1 = n - 2$ | $SSE = SST - SSR$ | $MSE = SSE / (n - 2)$ | |
-| Total | $n - 1$ | $SST = S_{yy}$ | | |
+| Regression | $k = 1$ | $\text{SSR} = S_{xy}^2 / S_{xx}$ | $\text{MSR} = \text{SSR} / k$ | $\text{MSR} / \text{MSE}$ |
+| Error | $n - k - 1 = n - 2$ | $\text{SSE} = \text{SST} - \text{SSR}$ | $\text{MSE} = \text{SSE} / (n - 2)$ | |
+| Total | $n - 1$ | $\text{SST} = S_{yy}$ | | |
 
 </div>
 
@@ -254,7 +254,7 @@ $$
 ![Rejection regions of a t test: upper tail, lower tail, and both tails](figures/rejection-regions.svg)
 
 - The most important test is $H_0: \beta_1 = 0$ vs $H_1: \beta_1 \neq 0$: is there a significant linear relationship between $x$ and $y$? Then $T_0 = \hat{\beta}_1 / s_e(\hat{\beta}_1)$.
-- "Estimate the average change in $y$ for a one-unit increase in $x$" means find $\hat{\beta}_1$. "Give a 95% CI for that average change" means build the CI for $\beta_1$ below.
+- "Estimate the average change in $y$ for a one-unit increase in $x$” means find $\hat{\beta}_1$. "Give a 95% CI for that average change" means build the CI for $\beta_1$ below.
 
 ## 11.5: Interval Estimate of the Slope and Intercept
 

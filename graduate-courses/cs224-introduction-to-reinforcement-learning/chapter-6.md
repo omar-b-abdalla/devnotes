@@ -60,7 +60,7 @@ Then $v_{\pi'} \ge v_\pi$. In particular this holds when $\pi'$ is greedy w.r.t.
 3. **Contraction**: $T_{\pi'}^k v_\pi \to v_{\pi'}$ as $k \to \infty$ (iterating $T_{\pi'}$ from any start reaches its fixed point).
 4. Taking the limit in step 2 gives $v_{\pi'} \ge v_\pi$. $\blacksquare$
 
-**Why greedy satisfies the hypothesis**: if $\pi'$ is greedy w.r.t. $v_\pi$, then $T_{\pi'}v_\pi = Tv_\pi \ge T_\pi v_\pi = v_\pi$. The inequality is "max ≥ average", and the last equality is the Bellman equation for $\pi$.
+**Why greedy satisfies the hypothesis**: if $\pi'$ is greedy w.r.t. $v_\pi$, then $T_{\pi'}v_\pi = Tv_\pi \ge T_\pi v_\pi = v_\pi$. The inequality is “$\max \ge$ average", and the last equality is the Bellman equation for $\pi$.
 
 **Interpretation**: $(T_{\pi'}v_\pi)(s)$ is the value of "take $\pi'$'s action now, then follow $\pi$ forever". If that is never worse than following $\pi$, then following $\pi'$ forever is never worse either.
 
@@ -172,7 +172,7 @@ $$
 v(s) \ge r(s,a) + \gamma\sum_{s'}p(s'\mid s,a)\,v(s').
 $$
 
-  The max disappears because "$\ge$ the max" means "$\ge$ every term". These are linear inequalities in $v$.
+  The max disappears because “$\ge$ the max" means “$\ge$ every term". These are linear inequalities in $v$.
 - **Any such $v$ is an upper bound on $v^\star$**: from $v \ge Tv$, monotonicity gives $v \ge Tv \ge T^2v \ge \cdots \to v^\star$.
 - And $v^\star$ itself satisfies the constraints (with equality for the best actions).
 - So $v^\star$ is the **smallest** feasible vector, and we can find it with a linear program. Pick any weights $\mu(s) > 0$:

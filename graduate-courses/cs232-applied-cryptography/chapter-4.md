@@ -534,7 +534,7 @@ These handle nonces, constant-time code and integrity for you.
 ## Key takeaways
 
 - **Computational security**: efficient attackers, negligible success. This lets short keys encrypt long data.
-- **Stream cipher** = message ⊕ PRG(key, nonce). The security proof is a reduction to the PRG. **Never reuse** a keystream.
+- **Stream cipher** = message $\oplus$ PRG(key, nonce). The security proof is a reduction to the PRG. **Never reuse** a keystream.
 - **WEP** failed on all fronts: tiny IV (keystream reuse), linear CRC (no integrity), related-key weakness in RC4 (key recovery).
 - **CPA security requires randomized encryption.**
 - **Block cipher** = PRP. **Feistel** networks (DES) get invertibility for free; AES = SubBytes, ShiftRows, MixColumns, AddRoundKey.

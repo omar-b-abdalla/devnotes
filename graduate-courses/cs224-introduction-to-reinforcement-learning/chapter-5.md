@@ -86,7 +86,7 @@ v_\pi(s) = \underbrace{\mathbb{E}_\pi\Big[\sum_{t=0}^{K-1}\gamma^t R_t \,\Big|\,
 $$
 
   The tail is at most $\sum_{t \ge K}\gamma^t M = \gamma^K \frac{M}{1-\gamma}$ in absolute value (geometric series).
-- **Consequence**: $v_\pi = \lim_{K\to\infty} T_\pi^K 0$ and $v^\star = \lim_{K\to\infty} T^K 0$. So **infinite-horizon RL ≈ dynamic programming with a long horizon**, and the error shrinks geometrically.
+- **Consequence**: $v_\pi = \lim_{K\to\infty} T_\pi^K 0$ and $v^\star = \lim_{K\to\infty} T^K 0$. So **infinite-horizon RL $\approx$ dynamic programming with a long horizon**, and the error shrinks geometrically.
 - *Example*: $\gamma = 0.9$, $M = 1$. To be within $0.01$ you need $0.9^K \cdot 10 \le 0.01$, i.e. $K \ge \ln(1000)/\ln(1/0.9) \approx 66$ steps.
 
 ---

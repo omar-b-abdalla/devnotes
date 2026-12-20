@@ -44,7 +44,9 @@ status: "published"
 
 **Expectation** (mean) of $X$:
 
-$$E(X) = \sum_x x\,f(x) \quad \text{(discrete)}, \qquad E(X) = \int x\,f(x)\,dx \quad \text{(continuous)}.$$
+$$
+E(X) = \sum_x x\,f(x) \quad \text{(discrete)}, \qquad E(X) = \int x\,f(x)\,dx \quad \text{(continuous)}.
+$$
 
 Also written $\mu$ or $\mu_X$.
 
@@ -57,7 +59,9 @@ Two ways to picture it:
 
 **Example.** Exponential($\beta$): integrate by parts,
 
-$$E(X) = \int_0^\infty x\,\frac{1}{\beta}e^{-x/\beta}\,dx = \Big[-x e^{-x/\beta}\Big]_0^\infty + \int_0^\infty e^{-x/\beta}\,dx = 0 + \beta = \beta.$$
+$$
+E(X) = \int_0^\infty x\,\frac{1}{\beta}e^{-x/\beta}\,dx = \Big[-x e^{-x/\beta}\Big]_0^\infty + \int_0^\infty e^{-x/\beta}\,dx = 0 + \beta = \beta.
+$$
 
 ### When the expectation exists
 
@@ -65,7 +69,9 @@ $E(X)$ **exists** if $E|X| = \int |x|\,f(x)\,dx \lt \infty$. Otherwise the sum o
 
 **Example (no mean).** For the Cauchy density $\frac{1}{\pi(1 + x^2)}$,
 
-$$\int_{-\infty}^{\infty} \frac{|x|}{\pi(1 + x^2)}\,dx = \frac{2}{\pi}\int_0^\infty \frac{x}{1 + x^2}\,dx = \frac{1}{\pi}\Big[\log(1 + x^2)\Big]_0^\infty = \infty.$$
+$$
+\int_{-\infty}^{\infty} \frac{|x|}{\pi(1 + x^2)}\,dx = \frac{2}{\pi}\int_0^\infty \frac{x}{1 + x^2}\,dx = \frac{1}{\pi}\Big[\log(1 + x^2)\Big]_0^\infty = \infty.
+$$
 
 The tails are too heavy. Averages of Cauchy samples never settle down.
 
@@ -79,7 +85,9 @@ The tails are too heavy. Averages of Cauchy samples never settle down.
 
 **Rule of the lazy statistician**: for $Y = r(X)$,
 
-$$E\big(r(X)\big) = \sum_x r(x)\,f_X(x) \quad \text{or} \quad \int r(x)\,f_X(x)\,dx.$$
+$$
+E\big(r(X)\big) = \sum_x r(x)\,f_X(x) \quad \text{or} \quad \int r(x)\,f_X(x)\,dx.
+$$
 
 You do *not* need the distribution of $Y$ first. Weight $r(x)$ by the probabilities of $X$ directly. The same works for several variables: $E\,r(X, Y) = \iint r(x, y) f(x, y)\,dx\,dy$.
 
@@ -87,7 +95,9 @@ You do *not* need the distribution of $Y$ first. Weight $r(x)$ by the probabilit
 
 **Indicators turn probabilities into expectations.** The **indicator** of an event $A$ is $I_A = 1$ if $A$ happens and $0$ otherwise. Then
 
-$$E(I_A) = 1 \cdot P(A) + 0 \cdot P(A^c) = P(A).$$
+$$
+E(I_A) = 1 \cdot P(A) + 0 \cdot P(A^c) = P(A).
+$$
 
 **Moments**: $E(X^k)$ is the $k$-th moment. If the $k$-th moment exists, all lower moments exist too, because $|x|^j \le 1 + |x|^k$ for $j \lt k$.
 
@@ -97,7 +107,9 @@ $$E(I_A) = 1 \cdot P(A) + 0 \cdot P(A^c) = P(A).$$
 
 **Linearity**: for constants $a_i$,
 
-$$E\Big(\sum_i a_i X_i\Big) = \sum_i a_i\,E(X_i).$$
+$$
+E\Big(\sum_i a_i X_i\Big) = \sum_i a_i\,E(X_i).
+$$
 
 This holds **always**, even when the $X_i$ depend on each other.
 
@@ -105,13 +117,17 @@ This holds **always**, even when the $X_i$ depend on each other.
 
 Let $I_j$ indicate that letter $j$ is in its own envelope. $P(I_j = 1) = 1/n$. The number of matches is $M = I_1 + \cdots + I_n$, so
 
-$$E(M) = n \times \frac{1}{n} = 1.$$
+$$
+E(M) = n \times \frac{1}{n} = 1.
+$$
 
 The $I_j$ are dependent, yet linearity does not care. The answer is 1 for every $n$.
 
 **Products**: if $X_1, \dots, X_n$ are **independent**, then
 
-$$E\Big(\prod_i X_i\Big) = \prod_i E(X_i).$$
+$$
+E\Big(\prod_i X_i\Big) = \prod_i E(X_i).
+$$
 
 This one *needs* independence (or at least zero covariance, see 3.6).
 
@@ -125,7 +141,9 @@ This one *needs* independence (or at least zero covariance, see 3.6).
 
 **Shortcut formula**: expand the square and use linearity,
 
-$$V(X) = E(X^2) - \mu^2.$$
+$$
+V(X) = E(X^2) - \mu^2.
+$$
 
 **Example.** Uniform(0, 1): $V(X) = \frac13 - \frac14 = \frac{1}{12}$.
 
@@ -149,13 +167,17 @@ For data $X_1, \dots, X_n$:
 
 **Theorem.** If $X_1, \dots, X_n$ are IID with mean $\mu$ and variance $\sigma^2$, then
 
-$$E(\bar X_n) = \mu, \qquad V(\bar X_n) = \frac{\sigma^2}{n}, \qquad E(S_n^2) = \sigma^2.$$
+$$
+E(\bar X_n) = \mu, \qquad V(\bar X_n) = \frac{\sigma^2}{n}, \qquad E(S_n^2) = \sigma^2.
+$$
 
 **Proof.** The first is linearity. The second uses independence: $V(\bar X_n) = \frac{1}{n^2} \cdot n\sigma^2$.
 
 For the third, expand: $\sum_i (X_i - \bar X_n)^2 = \sum_i X_i^2 - n\bar X_n^2$. Using $E(W^2) = V(W) + (E W)^2$ on each term,
 
-$$E\Big(\sum_i X_i^2 - n\bar X_n^2\Big) = n(\sigma^2 + \mu^2) - n\Big(\frac{\sigma^2}{n} + \mu^2\Big) = (n - 1)\sigma^2.$$
+$$
+E\Big(\sum_i X_i^2 - n\bar X_n^2\Big) = n(\sigma^2 + \mu^2) - n\Big(\frac{\sigma^2}{n} + \mu^2\Big) = (n - 1)\sigma^2.
+$$
 
 Divide by $n - 1$. $\blacksquare$
 
@@ -181,7 +203,9 @@ Correlation has no units and always lies in $[-1, 1]$ (proved with Cauchy–Schw
 
 **Random vectors.** For $X = (X_1, \dots, X_k)$, the **mean vector** is $\mu = (E X_1, \dots, E X_k)$ and the **covariance matrix** $\Sigma$ has entries $\Sigma_{ij} = \text{Cov}(X_i, X_j)$. For a constant vector $a$,
 
-$$E(a^\top X) = a^\top \mu, \qquad V(a^\top X) = a^\top \Sigma\, a.$$
+$$
+E(a^\top X) = a^\top \mu, \qquad V(a^\top X) = a^\top \Sigma\, a.
+$$
 
 ---
 
@@ -213,13 +237,17 @@ The negative multinomial covariance makes sense: the counts share a fixed total 
 
 **Conditional expectation** of $Y$ given $X = x$: the mean of the conditional distribution,
 
-$$E(Y \mid X = x) = \sum_y y\,f(y \mid x) \quad \text{or} \quad \int y\,f(y \mid x)\,dy.$$
+$$
+E(Y \mid X = x) = \sum_y y\,f(y \mid x) \quad \text{or} \quad \int y\,f(y \mid x)\,dy.
+$$
 
 This is a number for each $x$, so it is a function of $x$. Plugging in the random $X$ gives a **random variable** $E(Y \mid X)$.
 
 **Rule of iterated expectations** (tower rule):
 
-$$E\big[E(Y \mid X)\big] = E(Y).$$
+$$
+E\big[E(Y \mid X)\big] = E(Y).
+$$
 
 Average the group averages, weighting each group by how likely it is, and you get the overall average.
 
@@ -229,7 +257,9 @@ Average the group averages, weighting each group by how likely it is, and you ge
 
 **Law of total variance**:
 
-$$V(Y) = E\big[V(Y \mid X)\big] + V\big[E(Y \mid X)\big].$$
+$$
+V(Y) = E\big[V(Y \mid X)\big] + V\big[E(Y \mid X)\big].
+$$
 
 Total spread = average spread *within* groups + spread *between* group means.
 
@@ -237,7 +267,9 @@ Total spread = average spread *within* groups + spread *between* group means.
 
 Given $N = k$, $T$ is a sum of $k$ terms, so $E(T \mid N) = Nm$ and $V(T \mid N) = Ns^2$. Then
 
-$$E(T) = E(Nm) = \lambda m, \qquad V(T) = E(Ns^2) + V(Nm) = \lambda s^2 + \lambda m^2.$$
+$$
+E(T) = E(Nm) = \lambda m, \qquad V(T) = E(Ns^2) + V(Nm) = \lambda s^2 + \lambda m^2.
+$$
 
 With $\lambda = 20$, $m = 8$ and $s = 3$ dollars: $E(T) = 160$ and $V(T) = 20(9 + 64) = 1460$, so the standard deviation is about 38.2 dollars.
 
@@ -258,7 +290,9 @@ Point 3 is what makes MGFs a tool for identifying distributions. Compute the MGF
 
 **Example (Poisson).**
 
-$$\psi(t) = \sum_{x=0}^\infty e^{tx}\frac{e^{-\lambda}\lambda^x}{x!} = e^{-\lambda}\sum_{x=0}^\infty \frac{(\lambda e^t)^x}{x!} = e^{-\lambda}e^{\lambda e^t} = e^{\lambda(e^t - 1)}.$$
+$$
+\psi(t) = \sum_{x=0}^\infty e^{tx}\frac{e^{-\lambda}\lambda^x}{x!} = e^{-\lambda}\sum_{x=0}^\infty \frac{(\lambda e^t)^x}{x!} = e^{-\lambda}e^{\lambda e^t} = e^{\lambda(e^t - 1)}.
+$$
 
 Then $\psi'(t) = \lambda e^t\,\psi(t)$, so $E(X) = \psi'(0) = \lambda$.
 
@@ -293,7 +327,9 @@ Often we cannot compute $P(X \text{ is far from its mean})$ exactly. Inequalitie
 
 **Markov's inequality**: if $X \ge 0$ and $t \gt 0$, then
 
-$$P(X \ge t) \le \frac{E(X)}{t}.$$
+$$
+P(X \ge t) \le \frac{E(X)}{t}.
+$$
 
 **Proof.** Since $X \ge 0$, $E(X) \ge \int_t^\infty x f(x)\,dx \ge t\int_t^\infty f(x)\,dx = t\,P(X \ge t)$. $\blacksquare$
 
@@ -305,7 +341,9 @@ Picture: if average income is 50k, at most 1 person in 10 can earn 500k or more,
 
 **Chebyshev's inequality**: if $X$ has mean $\mu$ and variance $\sigma^2$, then for $t \gt 0$
 
-$$P(|X - \mu| \ge t) \le \frac{\sigma^2}{t^2}.$$
+$$
+P(|X - \mu| \ge t) \le \frac{\sigma^2}{t^2}.
+$$
 
 **Proof.** Apply Markov to the nonnegative variable $(X - \mu)^2$ at level $t^2$. $\blacksquare$
 
@@ -315,19 +353,25 @@ With $t = k\sigma$: at most $1/k^2$ of the probability lies more than $k$ standa
 
 **Hoeffding's inequality**: let $Y_1, \dots, Y_n$ be independent with $E(Y_i) = 0$ and $a_i \le Y_i \le b_i$. Then for any $\varepsilon \gt 0$ and $t \gt 0$,
 
-$$P\Big(\sum_{i=1}^n Y_i \ge \varepsilon\Big) \le e^{-t\varepsilon}\prod_{i=1}^n e^{t^2(b_i - a_i)^2/8}.$$
+$$
+P\Big(\sum_{i=1}^n Y_i \ge \varepsilon\Big) \le e^{-t\varepsilon}\prod_{i=1}^n e^{t^2(b_i - a_i)^2/8}.
+$$
 
 **Idea of the proof.** Exponentiate, apply Markov to $e^{t\sum Y_i}$, split the expectation by independence, and bound each $E(e^{tY_i})$ using only the fact that $Y_i$ is bounded (this bound is called Hoeffding's lemma). Then choose $t$ to make the bound as small as possible.
 
 **Bernoulli version.** If $X_1, \dots, X_n \sim$ Bernoulli($p$), then for any $\varepsilon \gt 0$
 
-$$P\big(|\bar X_n - p| \gt \varepsilon\big) \le 2e^{-2n\varepsilon^2}.$$
+$$
+P\big(|\bar X_n - p| \gt \varepsilon\big) \le 2e^{-2n\varepsilon^2}.
+$$
 
 The bound falls *exponentially* in $n$, while Chebyshev's falls only like $1/n$.
 
 **Example.** How many trials so that $\bar X_n$ is within $0.02$ of $p$ with probability at least $0.95$? Set $2e^{-2n(0.02)^2} \le 0.05$:
 
-$$n \ge \frac{\log(2/0.05)}{2 \times 0.02^2} = \frac{3.689}{0.0008} \approx 4611.1,$$
+$$
+n \ge \frac{\log(2/0.05)}{2 \times 0.02^2} = \frac{3.689}{0.0008} \approx 4611.1,
+$$
 
 so $n = 4612$ is enough, whatever $p$ is. Setting the bound equal to $\alpha$ and solving for $\varepsilon$ also gives a confidence interval for $p$ (see Chapter 5).
 
@@ -335,7 +379,9 @@ so $n = 4612$ is enough, whatever $p$ is. Setting the bound equal to $\alpha$ an
 
 **Mill's inequality**: if $Z \sim N(0, 1)$ and $t \gt 0$,
 
-$$P(|Z| \gt t) \le \sqrt{\frac{2}{\pi}}\,\frac{e^{-t^2/2}}{t}.$$
+$$
+P(|Z| \gt t) \le \sqrt{\frac{2}{\pi}}\,\frac{e^{-t^2/2}}{t}.
+$$
 
 It shows that Normal tails die off extremely fast, like $e^{-t^2/2}$.
 
@@ -360,7 +406,9 @@ The more you assume, the tighter the bound. Markov uses only the mean, so it is 
 
 **Cauchy–Schwarz inequality**: if $X$ and $Y$ have finite variances,
 
-$$E|XY| \le \sqrt{E(X^2)\,E(Y^2)}.$$
+$$
+E|XY| \le \sqrt{E(X^2)\,E(Y^2)}.
+$$
 
 **Idea of the proof.** For every real $s$, $E\big[(|X| + s|Y|)^2\big] \ge 0$. This is a quadratic in $s$ that never goes negative, so its discriminant is $\le 0$, which is exactly the inequality.
 
@@ -372,7 +420,9 @@ $$E|XY| \le \sqrt{E(X^2)\,E(Y^2)}.$$
 
 **Jensen's inequality**: if $g$ is convex, then
 
-$$E\big(g(X)\big) \ge g\big(E(X)\big).$$
+$$
+E\big(g(X)\big) \ge g\big(E(X)\big).
+$$
 
 If $g$ is concave, the inequality flips.
 
@@ -380,7 +430,7 @@ If $g$ is concave, the inequality flips.
 
 ![A convex curve with a chord between two points and the tangent at the mean](figures/jensen-tangent.svg)
 
-*X takes the values x₁ and x₂ with equal chance. The average of the two heights (square) lies on the chord, above the curve at the average (dot). The tangent at the mean stays below the curve, which is the whole proof.*
+*$X$ takes the values $x_1$ and $x_2$ with equal chance. The average of the two heights (square) lies on the chord, above the curve at the average (dot). The tangent at the mean stays below the curve, which is the whole proof.*
 
 **Examples.**
 

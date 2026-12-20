@@ -54,13 +54,17 @@ Running example: the four values $(2, 5, 5, 9)$.
 
 **Empirical distribution function (ECDF)**: for data $X_1, \dots, X_n$,
 
-$$\hat F_n(x) = \frac{1}{n}\sum_{i=1}^n I(X_i \le x) = \frac{\#\lbrace i : X_i \le x\rbrace}{n}.$$
+$$
+\hat F_n(x) = \frac{1}{n}\sum_{i=1}^n I(X_i \le x) = \frac{\#\lbrace i : X_i \le x\rbrace}{n}.
+$$
 
 It is the CDF of a distribution that puts mass $1/n$ on each data point. Repeated values get repeated mass.
 
 **Example.** For $(2, 5, 5, 9)$:
 
-$$\hat F_4(x) = \begin{cases} 0 & x \lt 2 \\ 1/4 & 2 \le x \lt 5 \\ 3/4 & 5 \le x \lt 9 \\ 1 & x \ge 9 \end{cases}$$
+$$
+\hat F_4(x) = \begin{cases} 0 & x \lt 2 \\ 1/4 & 2 \le x \lt 5 \\ 3/4 & 5 \le x \lt 9 \\ 1 & x \ge 9 \end{cases}
+$$
 
 ![Staircase empirical CDF of the four data points](figures/ecdf-four-points.svg)
 
@@ -70,13 +74,17 @@ $$\hat F_4(x) = \begin{cases} 0 & x \lt 2 \\ 1/4 & 2 \le x \lt 5 \\ 3/4 & 5 \le 
 
 Fix a point $x$. Each $I(X_i \le x)$ is Bernoulli with success probability $F(x)$. So $n\hat F_n(x) \sim$ Binomial($n, F(x)$), and
 
-$$E\big(\hat F_n(x)\big) = F(x), \qquad V\big(\hat F_n(x)\big) = \frac{F(x)\big(1 - F(x)\big)}{n}.$$
+$$
+E\big(\hat F_n(x)\big) = F(x), \qquad V\big(\hat F_n(x)\big) = \frac{F(x)\big(1 - F(x)\big)}{n}.
+$$
 
 So at each $x$, $\hat F_n(x)$ is unbiased and its MSE goes to 0. By the LLN it is consistent.
 
 **Glivenko–Cantelli theorem.** The convergence is uniform over all $x$ at once:
 
-$$\sup_x \big|\hat F_n(x) - F(x)\big| \xrightarrow{as} 0.$$
+$$
+\sup_x \big|\hat F_n(x) - F(x)\big| \xrightarrow{as} 0.
+$$
 
 Pointwise convergence says each $x$ is eventually fine. Glivenko–Cantelli says the *worst* $x$ is eventually fine.
 
@@ -84,11 +92,15 @@ Pointwise convergence says each $x$ is eventually fine. Glivenko–Cantelli says
 
 **Dvoretzky–Kiefer–Wolfowitz (DKW) inequality.** For any $\varepsilon \gt 0$,
 
-$$P\Big(\sup_x \big|\hat F_n(x) - F(x)\big| \gt \varepsilon\Big) \le 2e^{-2n\varepsilon^2}.$$
+$$
+P\Big(\sup_x \big|\hat F_n(x) - F(x)\big| \gt \varepsilon\Big) \le 2e^{-2n\varepsilon^2}.
+$$
 
 Set the right side equal to $\alpha$ and solve: $\varepsilon_n = \sqrt{\log(2/\alpha)/(2n)}$. Then
 
-$$L(x) = \max\big(\hat F_n(x) - \varepsilon_n,\, 0\big), \qquad U(x) = \min\big(\hat F_n(x) + \varepsilon_n,\, 1\big)$$
+$$
+L(x) = \max\big(\hat F_n(x) - \varepsilon_n,\, 0\big), \qquad U(x) = \min\big(\hat F_n(x) + \varepsilon_n,\, 1\big)
+$$
 
 form a **$1 - \alpha$ confidence band**: with probability at least $1 - \alpha$, the *entire* true CDF lies between $L$ and $U$.
 
@@ -135,7 +147,9 @@ Its plug-in estimator is an average: $T(\hat F_n) = \frac{1}{n}\sum_i r(X_i)$. S
 
 Plug-in estimators are often approximately Normal, which gives
 
-$$T(\hat F_n) \pm z_{\alpha/2}\,\widehat{\text{se}}.$$
+$$
+T(\hat F_n) \pm z_{\alpha/2}\,\widehat{\text{se}}.
+$$
 
 For the mean, $\widehat{\text{se}} = \hat\sigma/\sqrt n$, using the plug-in $\hat\sigma$. But for the median, what is $\widehat{\text{se}}$? There is no simple formula. This is the gap the bootstrap fills.
 
@@ -158,7 +172,9 @@ The standard error of a statistic $T_n = g(X_1, \dots, X_n)$ is the spread of it
 
 **Two approximations**:
 
-$$V_F(T_n) \;\overset{\text{(1)}}{\approx}\; V_{\hat F_n}(T_n) \;\overset{\text{(2)}}{\approx}\; \frac{1}{B}\sum_{b=1}^{B}\big(T_{n,b}^{\ast} - \bar T^{\ast}\big)^2.$$
+$$
+V_F(T_n) \;\overset{\text{(1)}}{\approx}\; V_{\hat F_n}(T_n) \;\overset{\text{(2)}}{\approx}\; \frac{1}{B}\sum_{b=1}^{B}\big(T_{n,b}^{\ast} - \bar T^{\ast}\big)^2.
+$$
 
 - (1) is **statistical error**: $\hat F_n$ is not $F$. It shrinks only with more data.
 - (2) is **simulation error**: finite $B$. It shrinks by making $B$ bigger, which is just computer time.
@@ -205,13 +221,17 @@ Let $\hat\theta_n = T(\hat F_n)$ and let $\theta^{\ast}_{\beta}$ be the $\beta$ 
 
 **Pivotal interval**:
 
-$$\big(2\hat\theta_n - \theta^{\ast}_{1-\alpha/2},\;\; 2\hat\theta_n - \theta^{\ast}_{\alpha/2}\big).$$
+$$
+\big(2\hat\theta_n - \theta^{\ast}_{1-\alpha/2},\;\; 2\hat\theta_n - \theta^{\ast}_{\alpha/2}\big).
+$$
 
 Idea: the bootstrap estimates the distribution of the error $\hat\theta_n - \theta$ by the distribution of $\hat\theta^{\ast}_n - \hat\theta_n$. If the replications tend to land *above* $\hat\theta_n$, the real estimate probably landed above $\theta$, so the interval shifts *down*. That is why the quantiles appear flipped.
 
 **Percentile interval**:
 
-$$\big(\theta^{\ast}_{\alpha/2},\;\; \theta^{\ast}_{1-\alpha/2}\big).$$
+$$
+\big(\theta^{\ast}_{\alpha/2},\;\; \theta^{\ast}_{1-\alpha/2}\big).
+$$
 
 The most intuitive: take the middle $1 - \alpha$ of the bootstrap replications. It is justified when some transformation of $\hat\theta_n$ is roughly Normal and symmetric.
 
@@ -230,7 +250,9 @@ The bootstrap needs $\hat F_n$ to imitate $F$ well *for the statistic in questio
 - **Real world**: $X_{(n)}$ has a continuous distribution, so $P(\hat\theta_n = \theta) = 0$.
 - **Bootstrap world**: the resample maximum equals the data maximum unless the largest point is missed in all $n$ draws. So
 
-$$P\big(\hat\theta^{\ast}_n = \hat\theta_n\big) = 1 - \Big(1 - \frac1n\Big)^n \to 1 - e^{-1} \approx 0.632.$$
+$$
+P\big(\hat\theta^{\ast}_n = \hat\theta_n\big) = 1 - \Big(1 - \frac1n\Big)^n \to 1 - e^{-1} \approx 0.632.
+$$
 
 For $n = 20$ this is already about $0.642$. The bootstrap distribution has a big spike at one value, while the real sampling distribution has none. No amount of $B$ fixes it.
 

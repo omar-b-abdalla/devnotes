@@ -97,10 +97,10 @@ In strong induction, we assume that the fact to be proven holds for all values l
 - **Inductive step**: for $k \ge 1$, assume $f_j \le 2^{j}$ for **every** $j$ from $0$ to $k$. Since $k$ and $k - 1$ are both in that range:
 
 $$
-f_{k+1} = f_k + f_{k-1} \le 2^{k} + 2^{k-1} \le 2^{k} + 2^{k} = 2^{k+1}
+f_{k+1} = f_k + f_{k-1} \le 2^{k} + 2^{k-1} \le 2^{k} + 2^{k} = 2^{k+1} \quad \blacksquare
 $$
 
-$\blacksquare$ Plain induction would only let us assume $f_k \le 2^k$, which isn't enough here because $f_{k+1}$ also needs $f_{k-1}$.
+Plain induction would only let us assume $f_k \le 2^k$, which isn't enough here because $f_{k+1}$ also needs $f_{k-1}$.
 
 #### The Principle
 

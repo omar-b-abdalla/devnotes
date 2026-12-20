@@ -121,7 +121,10 @@ $$
 - **Bound** (Kakade & Langford 2002; Schulman et al. 2015):
 
 $$
-J(\pi') \;\ge\; L_\pi(\pi') - C\,\max_s\mathrm{KL}\big(\pi(\cdot\mid s)\,\|\,\pi'(\cdot\mid s)\big), \qquad C = \frac{4\epsilon\gamma}{(1-\gamma)^2},\quad \epsilon = \max_{s,a}|A_\pi(s,a)|.
+\begin{gathered}
+J(\pi') \;\ge\; L_\pi(\pi') - C\,\max_s\mathrm{KL}\big(\pi(\cdot\mid s)\,\|\,\pi'(\cdot\mid s)\big), \\
+C = \frac{4\epsilon\gamma}{(1-\gamma)^2}, \qquad \epsilon = \max_{s,a}|A_\pi(s,a)|.
+\end{gathered}
 $$
 
   (This constant is the one in Schulman et al., 2015. Other sources state it differently; the structure is what matters.)
@@ -234,7 +237,7 @@ $$
 \hat A_t = \delta_t + \gamma\lambda\,\hat A_{t+1}, \qquad \hat A_T = 0 \text{ past the end (or at a terminal state)}.
 $$
 
-- **Critic targets**: $\hat A_t + v(S_t)$ serve as regression targets for $v$ (they are "$\lambda$-returns").
+- **Critic targets**: $\hat A_t + v(S_t)$ serve as regression targets for $v$ (they are “$\lambda$-returns").
 
 ### Worked Example: GAE Backwards
 

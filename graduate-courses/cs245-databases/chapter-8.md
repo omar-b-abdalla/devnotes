@@ -167,7 +167,7 @@ for many natural data distributions.
 
 10,000 points drawn uniformly at random in the unit cube $[0,1]^d$, and one random query point. A simulation (seed 0) gives:
 
-| $d$ | farthest ÷ nearest distance |
+| $d$ | farthest distance / nearest distance |
 |----:|----:|
 | 2 | about 256 |
 | 10 | about 5.1 |

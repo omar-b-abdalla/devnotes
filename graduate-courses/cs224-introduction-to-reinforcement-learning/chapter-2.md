@@ -43,7 +43,7 @@ status: "published"
 ## 2.2 Random Variables and Distributions
 
 - A **random variable** is a quantity whose value is not known until an experiment is run. We write it with a capital letter: $X$, $S_t$, $R_t$.
-- A specific value it might take is written with a lowercase letter: $x$, $s$, $r$. So $\{S_3 = s\}$ is the **event** "the state at time 3 turned out to be $s$".
+- A specific value it might take is written with a lowercase letter: $x$, $s$, $r$. So $\{S_3 = s\}$ is the **event** "the state at time 3 turned out to be $s$”.
 - **Convention that matters most:** capital = random, lowercase = a fixed value. $v(s)$ is a number; $v(S_t)$ is a random variable, because it depends on which state you land in.
 - A **discrete** random variable takes values in a finite or countable set. Its **distribution** lists $P\{X = x\}$ for every $x$. These numbers are nonnegative and sum to 1.
 - **Probability zero is not the same as impossible.** For a continuous random variable every single value has probability zero, yet one of them happens. For finite state spaces this subtlety rarely bites, but keep it in mind.
@@ -102,7 +102,10 @@ $$
 - **Why it holds** (discrete case), using the definition and then the law of total probability:
 
 $$
-\mathbb{E}\big[\mathbb{E}[X \mid Y]\big] = \sum_y \mathbb{E}[X \mid Y = y]\,P\{Y = y\} = \sum_y \sum_x x\,P\{X = x \mid Y = y\}P\{Y = y\} = \sum_x x\,P\{X = x\} = \mathbb{E}[X].
+\begin{aligned}
+\mathbb{E}\big[\mathbb{E}[X \mid Y]\big] &= \sum_y \mathbb{E}[X \mid Y = y]\,P\{Y = y\} = \sum_y \sum_x x\,P\{X = x \mid Y = y\}\,P\{Y = y\} \\
+&= \sum_x x\,P\{X = x\} = \mathbb{E}[X].
+\end{aligned}
 $$
 
 - **A conditional version** you will use in every Bellman derivation:
@@ -148,7 +151,7 @@ $$
 P_{ij} = P\{X_{t+1} = j \mid X_t = i\}.
 $$
 
-  Row $i$ = "from $i$"; column $j$ = "to $j$".
+  Row $i$ = "from $i$”; column $j$ = "to $j$”.
 - **Symbols**:
   - $P_{ij}$: a fixed number in $[0,1]$, not random.
   - $i, j$: states, ranging over $\{1, \dots, n\}$.

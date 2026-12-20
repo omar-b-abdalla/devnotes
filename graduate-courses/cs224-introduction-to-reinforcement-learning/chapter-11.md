@@ -111,7 +111,7 @@ $$
 
 1. Initialize $q_\theta$ randomly, set $\theta^- = \theta$, and start with an empty buffer.
 2. For each step:
-   1. In state $s$, choose $a$ ε-greedily w.r.t. $q_\theta$ (ε decays from 1 to about 0.1 early in training).
+   1. In state $s$, choose $a$ $\varepsilon$-greedily w.r.t. $q_\theta$ ($\varepsilon$ decays from 1 to about 0.1 early in training).
    2. Execute $a$; observe $r$, $s'$, done; store the transition.
    3. Sample a mini-batch from the buffer. For each sample compute $y$ with $\theta^-$.
    4. Take an SGD (or Adam) step on the loss

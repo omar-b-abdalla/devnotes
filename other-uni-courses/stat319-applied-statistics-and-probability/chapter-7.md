@@ -39,8 +39,8 @@ population of individuals based on info that is contained in a sample taken from
 The following info have been discussed before and are very logical but let us restate them.
 
 1. The sample mean $\bar{x}$ is an estimator of the population mean $\mu$.
-2. The sample standard deviation $s =\sqrt{\frac{\sum x^2 - n \bar{x}^2}{n-1}}$ is an estimator of the population $\sigma$.
-3. The sample proportion $\hat{p} = \frac{x}{n}$ is an estimator of the population $P$.
+2. The sample standard deviation $s = \sqrt{\dfrac{\sum x^2 - n \bar{x}^2}{n-1}}$ is an estimator of the population $\sigma$.
+3. The sample proportion $\hat{p} = x/n$ is an estimator of the population proportion $p$.
 
 Simply, **the sample statistics are estimators of the population parameters**.
 
@@ -50,13 +50,15 @@ Since different samples provide different estimates, the sampling error exists.
 
 The difference between a statistic and a parameter is the *sampling error*.
 
-$Sampling \ error = \bar{x} - \mu$
+$$
+\text{Sampling error} = \bar{x} - \mu
+$$
 
 It is very clear that:
 
 1. different samples have different errors
 2. the error may be positive (overestimate) or negative (underestimate)
-3. The expected sampling error as the sample size increases.
+3. the error tends to get smaller as the sample size increases.
 
 Our goal is to find the mean (expected value) and the variance of the sample statistic.
 
@@ -72,15 +74,18 @@ Note the following steps to create a sampling distribution that estimates the po
 
 If we assume our population to be normally distributed, then the means and standard deviations above will be:
 
-$\mu_{\bar{x}} = \mu$
-$\sigma_{\bar{x}} = \frac{\sigma}{\sqrt{n}}$ Known as the standard error
+$$
+\mu_{\bar{x}} = \mu, \qquad \sigma_{\bar{x}} = \frac{\sigma}{\sqrt{n}}
+$$
 
-The Z score is also straightforward:
+$\sigma_{\bar{x}}$ is known as the **standard error**. The Z score is also straightforward:
 
-$Z = \frac{\bar{x} - \mu_{\bar{x}}}{\sigma_{\bar{x}}} = \frac{(\bar{x} - \mu) \sqrt{n}}{\sigma}$
+$$
+Z = \frac{\bar{x} - \mu_{\bar{x}}}{\sigma_{\bar{x}}} = \frac{(\bar{x} - \mu) \sqrt{n}}{\sigma}
+$$
 
 ### Central Limit Theorem
 
-Given a normally distributed population and a fairly large sample size ($\ge 30$), the sampling distribution of the sample mean will be approximately normal with the above mean and standard deviation.
+Whatever the shape of the population, if the sample size is fairly large ($n \ge 30$), the sampling distribution of the sample mean will be approximately normal with the above mean and standard deviation.
 
-For fairly symmetric distributions, $\ge 5$ is even enough.
+For fairly symmetric distributions, $n \ge 5$ is even enough. If the population itself is normal, the sample mean is normal for any $n$.
