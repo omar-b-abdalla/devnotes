@@ -76,6 +76,8 @@ A loaded die with $p(6) = 1/2$ and $p(1) = \cdots = p(5) = 1/10$: the probabilit
 
 **Example (birthdays).** In a room of $n$ people (365 equally likely birthdays, ignoring leap years), the probability that no two share a birthday is $\dfrac{365 \cdot 364 \cdots (365 - n + 1)}{365^n}$. It drops below $1/2$ at $n = 23$, so with 23 people a shared birthday is more likely than not.
 
+<div data-figure="birthday"></div>
+
 **Example.** A card drawn from a deck is a heart or a face card (J, Q, K): $\dfrac{13}{52} + \dfrac{12}{52} - \dfrac{3}{52} = \dfrac{22}{52} = \dfrac{11}{26}$.
 
 ---
@@ -145,6 +147,8 @@ Most positives are false because healthy people vastly outnumber sick ones.
 $$
 b(k; n, p) = \binom{n}{k} p^k q^{\,n-k}
 $$
+
+<div data-figure="binomial"></div>
 
 - Why: one particular sequence with $k$ successes and $n - k$ failures has probability $p^k q^{n-k}$ (independence lets us multiply), and there are $\binom{n}{k}$ such sequences (choose where the successes go).
 - The number of successes $X$ has the **binomial distribution**. By the binomial theorem, $\sum_{k=0}^{n} \binom{n}{k}p^kq^{n-k} = (p + q)^n = 1$, as it must.

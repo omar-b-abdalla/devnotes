@@ -181,6 +181,8 @@ $$
 
 Equivalent ways to write it: $\bar X_n \approx N(\mu, \sigma^2/n)$, or $\sqrt n(\bar X_n - \mu) \rightsquigarrow N(0, \sigma^2)$.
 
+<div data-figure="clt"></div>
+
 Read it carefully: the LLN says $\bar X_n - \mu \to 0$. The CLT zooms in by the factor $\sqrt n$ and finds a bell curve. Errors shrink like $1/\sqrt n$, and they are Normal-shaped *whatever* the shape of the original distribution.
 
 **Idea of the proof.** Use MGFs. For standardized variables, the MGF of $Z_n$ is $\big(\psi(t/\sqrt n)\big)^n$. A second-order Taylor expansion gives $\psi(s) \approx 1 + s^2/2$ near 0, so the MGF behaves like $\big(1 + \frac{t^2}{2n}\big)^n \to e^{t^2/2}$, the $N(0,1)$ MGF. (This sketch assumes the MGF exists. The theorem does not need it.)

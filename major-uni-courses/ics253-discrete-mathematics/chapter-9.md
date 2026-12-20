@@ -231,8 +231,8 @@ Why the signs alternate: an element in all three sets is added 3 times, subtract
 
 $$
 \begin{aligned}
-\Big|\bigcup_{i=1}^{n} A_i\Big| = {} & \sum_{i} |A_i| - \sum_{i<j} |A_i \cap A_j| + \sum_{i<j<k} |A_i \cap A_j \cap A_k| \\
-& - \cdots + (-1)^{n+1} |A_1 \cap \cdots \cap A_n|
+\Big|\bigcup_{i=1}^{n} A_i\Big| &= \sum_{i} |A_i| - \sum_{i<j} |A_i \cap A_j| + \sum_{i<j<k} |A_i \cap A_j \cap A_k| \\
+&\quad - \cdots + (-1)^{n+1} |A_1 \cap \cdots \cap A_n|
 \end{aligned}
 $$
 

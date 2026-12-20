@@ -226,6 +226,8 @@ $$
 
 It converges to $v^\star$ at rate $\gamma^t$ from any start, because $T$ is a contraction.
 
+<div data-figure="value-iteration"></div>
+
 ### When to Stop
 
 You can't measure $\|v_t - v^\star\|$ directly because $v^\star$ is unknown, but you can measure the change between iterates. By the triangle inequality and the contraction:
