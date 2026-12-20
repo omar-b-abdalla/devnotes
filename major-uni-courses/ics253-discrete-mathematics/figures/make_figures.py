@@ -166,6 +166,5 @@ if __name__ == "__main__":
     for name, make in FIGURES.items():
         fig = make()
         fig.savefig(HERE / f"{name}.svg")
-        fig.savefig(f"/tmp/{name}.png", dpi=110)
         plt.close(fig)
         print("wrote", name)
