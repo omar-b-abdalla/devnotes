@@ -4,10 +4,11 @@ status: "published"
 
 # Chapter 2: Proofs
 
-## Table Of Contents
+## Table of Contents
 
 - [Chapter 2: Proofs](#chapter-2-proofs)
-  - [Table Of Contents](#table-of-contents)
+  - [Table of Contents](#table-of-contents)
+  - [Objectives](#objectives)
   - [2.1 Mathematical Definitions](#21-mathematical-definitions)
     - [Even and odd integers](#even-and-odd-integers)
     - [Rational Numbers](#rational-numbers)
@@ -33,6 +34,14 @@ status: "published"
   - [2.6 Proof by contradiction](#26-proof-by-contradiction)
   - [2.7 Proof by Cases](#27-proof-by-cases)
     - [Without loss of generality](#without-loss-of-generality)
+  - [Key Takeaways](#key-takeaways)
+
+## Objectives
+
+1. Use the definitions of even, odd, rational, divides, prime and composite in proofs.
+2. Prove universal statements in general, and existential ones with an example.
+3. Write direct proofs, proofs by contrapositive, by contradiction and by cases.
+4. Spot the common mistakes in proofs.
 
 ---
 
@@ -175,13 +184,35 @@ Things you can use in a proof without proving them again:
 
 ## 2.4 Writing Direct Proofs
 
-The hypothesis is assumed to be true and the conclusion is proven as a result
+The hypothesis is assumed to be true and the conclusion is proven as a result.
 
 Typically, the first few sentences of a direct proof names one or more generic objects, states all assumptions about it, and then states what will be proven.
+
+To prove $p \to q$ directly: assume $p$, then reach $q$ by a chain of steps, each one a definition, an earlier fact or algebra.
+
+**Theorem.** The sum of two odd integers is even.
+
+*Proof.* Let $x$ and $y$ be odd integers. Then $x = 2k + 1$ and $y = 2m + 1$ for some integers $k$ and $m$. So
+
+$$
+x + y = 2k + 1 + 2m + 1 = 2(k + m + 1)
+$$
+
+Since $k + m + 1$ is an integer, $x + y$ is even. $\blacksquare$
+
+Note how the definitions of odd and even (section 2.1) do all the work: unpack the hypothesis into its definition, do algebra, and pack the result back into the definition of the conclusion.
 
 ## 2.5 Proof by contrapositive
 
 The conclusion is assumed false and the hypotheses are proven to be false.
+
+This works because $p \to q$ is logically equivalent to $\lnot q \to \lnot p$ (Chapter 1). It helps when $\lnot q$ gives you something concrete to work with and $p$ doesn't.
+
+**Theorem.** For every integer $n$, if $n^2$ is even, then $n$ is even.
+
+*Proof.* We prove the contrapositive: if $n$ is odd, then $n^2$ is odd. Let $n = 2k + 1$ for an integer $k$. Then $n^2 = 4k^2 + 4k + 1 = 2(2k^2 + 2k) + 1$, which is odd. $\blacksquare$
+
+A direct proof would start from "$n^2 = 2m$" and have no easy way to get at $n$ itself.
 
 ## 2.6 Proof by contradiction
 
@@ -192,12 +223,44 @@ Often starts with "Suppose that the theorem is not correct"
 
 The contrapositive is a special case of the contradiction.
 
+**Theorem.** $\sqrt{2}$ is irrational.
+
+*Proof.* Suppose, for contradiction, that $\sqrt{2}$ is rational. Then $\sqrt2 = a/b$ for integers $a, b$ with $b \ne 0$, and we can take the fraction in lowest terms, so $a$ and $b$ have no common factor other than 1. Squaring, $a^2 = 2b^2$, so $a^2$ is even, so $a$ is even (section 2.5). Write $a = 2c$. Then $4c^2 = 2b^2$, so $b^2 = 2c^2$ is even, so $b$ is even too. Now $a$ and $b$ are both even, which contradicts lowest terms. So $\sqrt2$ is irrational. $\blacksquare$
+
+**Theorem.** There is no largest integer.
+
+*Proof.* Suppose $N$ is the largest integer. Then $N + 1$ is an integer and $N + 1 > N$, a contradiction. $\blacksquare$
+
 ## 2.7 Proof by Cases
 
 Breaking domain into different classes and giving a different proof for every class, aka **case**.
+
+The cases must cover every possibility (they often form a partition of the domain, Chapter 3).
+
+**Theorem.** For every integer $n$, $n^2 + n$ is even.
+
+*Proof.* Two cases.
+- $n$ even, $n = 2k$: $n^2 + n = 4k^2 + 2k = 2(2k^2 + k)$, even.
+- $n$ odd, $n = 2k + 1$: $n^2 + n = (2k+1)(2k+2) = 2(2k+1)(k+1)$, even.
+
+Every integer is even or odd, so the claim holds for all $n$. $\blacksquare$
 
 ### Without loss of generality
 
 Sometimes the proofs for two different cases are so similar that including both cases is repetitive.
 When this happens, the two cases can be merged into one case.
 
+The words "without loss of generality" (WLOG) say: the other case is the same argument with the names swapped.
+
+**Theorem.** For all real numbers $x$ and $y$, $\min(x, y) + \max(x, y) = x + y$.
+
+*Proof.* Without loss of generality, $x \le y$ (otherwise swap the names $x$ and $y$; both sides of the equation stay the same). Then $\min(x, y) = x$ and $\max(x, y) = y$, so the sum is $x + y$. $\blacksquare$
+
+---
+
+## Key Takeaways
+
+- Start from the definitions: most proofs unpack the hypothesis into a definition, do algebra, and pack the result into the definition of the conclusion.
+- A universal statement needs a general proof; an example proves only an existential statement. One counterexample disproves a universal statement.
+- Direct proof: assume $p$, derive $q$. Contrapositive: assume $\lnot q$, derive $\lnot p$. Contradiction: assume the statement is false, derive something impossible.
+- Proof by cases needs cases that cover everything; WLOG skips a case that is the same argument with names swapped.

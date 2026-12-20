@@ -8,6 +8,7 @@ status: "published"
 
 - [Chapter 1: Logic](#chapter-1-logic)
   - [Table of Contents](#table-of-contents)
+  - [Objectives](#objectives)
     - [1.1 Propositions and Logical Operations](#11-propositions-and-logical-operations)
       - [Compound Propositions](#compound-propositions)
     - [1.2 Evaluating Compound Propositions](#12-evaluating-compound-propositions)
@@ -29,6 +30,15 @@ status: "published"
     - [1.11: Logical Reasoning](#111-logical-reasoning)
     - [1.12: Rules of inference with propositions](#112-rules-of-inference-with-propositions)
     - [1.13 Rules of Inference with Quantifiers](#113-rules-of-inference-with-quantifiers)
+  - [Key Takeaways](#key-takeaways)
+
+## Objectives
+
+1. Tell propositions from other sentences and build compound propositions with $\lnot$, $\land$, $\lor$, $\oplus$, $\to$ and $\leftrightarrow$.
+2. Evaluate compound propositions with truth tables.
+3. Show two propositions are logically equivalent, by truth table or by the laws of logic.
+4. Translate between English and predicate logic with quantifiers, including nested ones, and negate quantified statements.
+5. Check an argument with the rules of inference.
 
 ---
 
@@ -375,3 +385,13 @@ Be aware of mistakes in proofs.
 You should not assume that two variables introduced in the proof are the same unless there is a valid reason.
 
 To show that an argument is invalid, we need a value where the hypotheses are true but conclusion is false.
+
+---
+
+## Key Takeaways
+
+- A proposition is a statement that is true or false. A truth table with $n$ variables has $2^n$ rows.
+- $p \to q$ is false only when $p$ is true and $q$ is false; it is equivalent to its contrapositive $\lnot q \to \lnot p$, not to its converse.
+- The laws of logic (De Morgan's, distributive, and so on) prove equivalences one step at a time.
+- $\lnot \forall x\, P(x) \equiv \exists x\, \lnot P(x)$ and $\lnot \exists x\, P(x) \equiv \forall x\, \lnot P(x)$. The order of nested quantifiers of different kinds matters.
+- A valid argument follows from the rules of inference; one counterexample shows an argument form is invalid.

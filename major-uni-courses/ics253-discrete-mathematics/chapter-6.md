@@ -4,10 +4,11 @@ status: "published"
 
 # Chapter 6: Induction and Recursion
 
-## Table of Content
+## Table of Contents
 
 - [Chapter 6: Induction and Recursion](#chapter-6-induction-and-recursion)
-  - [Table of Content](#table-of-content)
+  - [Table of Contents](#table-of-contents)
+  - [Objectives](#objectives)
   - [6.1: Mathematical Induction](#61-mathematical-induction)
     - [Components of an Inductive Proof](#components-of-an-inductive-proof)
     - [The Idea](#the-idea)
@@ -24,6 +25,18 @@ status: "published"
     - [Binary String](#binary-string)
     - [Recursive Definition of Length of Binary String](#recursive-definition-of-length-of-binary-string)
     - [Recursive Definition for the Set of Perfect Binary Trees](#recursive-definition-for-the-set-of-perfect-binary-trees)
+  - [6.5 Structural Induction](#65-structural-induction)
+  - [6.6 Recursive Algorithms](#66-recursive-algorithms)
+  - [Key Takeaways](#key-takeaways)
+
+## Objectives
+
+1. Write a proof by induction with a clear base case, inductive hypothesis and inductive step.
+2. Use strong induction when a step needs more than the previous case.
+3. Use the well-ordering principle.
+4. Give recursive definitions of sequences, functions and sets.
+5. Prove facts about recursively defined sets by structural induction.
+6. Read a recursive algorithm and prove it correct by induction.
 
 ## 6.1: Mathematical Induction
 
@@ -166,3 +179,55 @@ e.g. `(())()` is built as: `()` → `(())` by the first rule, then `(())` and `(
 - **Recursive rule**: if $T$ is a perfect binary tree, take two copies of $T$ and a new vertex $v$, and add an edge from $v$ to the root of each copy. The result is a perfect binary tree with root $v$.
 - So every level is completely full: a perfect binary tree of height $h$ has $2^{h+1} - 1$ vertices.
 
+## 6.5 Structural Induction
+
+Induction on the integers walks up $1, 2, 3, \ldots$ For a recursively defined set, **structural induction** walks up the way the set was built.
+
+To prove that every element of a recursively defined set $S$ has a property $P$:
+
+1. **Base case**: show every element in the basis has $P$.
+2. **Inductive step**: for each recursive rule, show that if the elements it starts from have $P$, the new element it builds has $P$ too.
+
+The exclusion statement says every element is reached this way, so every element has $P$.
+
+**Example.** Every properly nested string of parentheses has as many `(` as `)`.
+
+*Proof* (structural induction). Let $L(w)$ and $R(w)$ count the left and right parentheses in $w$.
+- **Base case**: `()` has $L = R = 1$. ✓
+- **Rule 1**: if $L(u) = R(u)$, then $(u)$ adds one of each, so $L((u)) = L(u) + 1 = R(u) + 1 = R((u))$.
+- **Rule 2**: if $L(u) = R(u)$ and $L(v) = R(v)$, then $L(uv) = L(u) + L(v) = R(u) + R(v) = R(uv)$.
+
+$\blacksquare$
+
+**Example.** A perfect binary tree of height $h$ has $2^{h+1} - 1$ vertices.
+
+*Proof* (structural induction on the definition in 6.4).
+- **Base case**: a single vertex has height 0 and $1 = 2^{1} - 1$ vertex. ✓
+- **Recursive rule**: if $T$ has height $h$ and $2^{h+1} - 1$ vertices, the new tree has two copies of $T$ plus a root, so height $h + 1$ and $2(2^{h+1} - 1) + 1 = 2^{h+2} - 1$ vertices. ✓
+
+$\blacksquare$
+
+## 6.6 Recursive Algorithms
+
+- A **recursive algorithm** solves a problem by calling itself on a smaller input, and stops at a **base case** that it solves directly.
+- Its correctness is proved by induction on the input size: show the base case is right, then assume the calls on smaller inputs are right and show the whole call is right.
+
+```python
+def factorial(n):
+    # n! for an integer n >= 0
+    if n == 0:                     # base case: 0! = 1
+        return 1
+    return n * factorial(n - 1)    # recursive case: n! = n * (n-1)!
+```
+
+*Why it is correct.* For $n = 0$ it returns $1 = 0!$. If `factorial(n - 1)` returns $(n-1)!$, then `factorial(n)` returns $n \cdot (n-1)! = n!$. By induction it is right for every $n \ge 0$.
+
+The number of operations a recursive algorithm does is itself given by a recurrence. `factorial` does one multiplication per call, so $T(0) = 0$ and $T(n) = T(n-1) + 1$, which gives $T(n) = n$. Chapter 9 solves harder ones.
+
+## Key Takeaways
+
+- Induction: prove the base case, then prove "if true for $k$, then true for $k + 1$". Say clearly where the inductive hypothesis is used.
+- Strong induction assumes every case up to $k$; use it when the step looks back more than one place, and give enough base cases.
+- Well-ordering (every non-empty set of naturals has a least element) is equivalent to induction.
+- A recursive definition has a basis, rules and an exclusion statement; structural induction proves a property for every element by following the rules.
+- A recursive algorithm is proved correct by induction on the size of its input.
